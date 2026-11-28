@@ -9,7 +9,7 @@
 // See r202.html for the model. In short:
 //
 //   point   P̂(x, y) = (e12 + x e20 + y e01) + (y² e0 - xy e1 + (x² - y) e2) ∧ e3,
-//           a 2-blade whose e3-free part π(P̂) is the PGA2d point (x, y);
+//           a 2-blade whose e3-free part ↓(P̂) is the PGA2d point (x, y);
 //   line    L = ℓ ∧ e3, with ℓ = a e1 + b e2 + c e0 the PGA2d line ax + by + c = 0;
 //   conic   A x² + B xy + C y² + D x + E y + F
 //             ↔ A e01 + B e02 + C e12 + F e03 + D e13 + (A + E) e23,
@@ -72,7 +72,7 @@ CircleDivision.r202 = () => {
   // A point is always kept as the lift of its coordinates.
   const normalize = P => point(xOf(P), yOf(P));
 
-  // π(P̂): the PGA2d point; ↑: back to the 2-blade.
+  // ↓(P̂): the PGA2d point; ↑: back to the 2-blade.
   const pgaPoint = P => P[at.e12]*1e12 + P[at.e02]*1e02 + P[at.e01]*1e01;
   const liftPGA = p => point(-p[at.e02] / p[at.e12], p[at.e01] / p[at.e12]);
 
@@ -118,7 +118,7 @@ CircleDivision.r202 = () => {
     return named(point(x, y), n);
   };
 
-  // Straightedge: the line through A and B, the PGA2d join of π(A) and π(B)
+  // Straightedge: the line through A and B, the PGA2d join of ↓(A) and ↓(B)
   // (the cross product of their homogeneous coordinates), ∧ e3.
   const lineEnds = new WeakMap();
 
@@ -129,7 +129,7 @@ CircleDivision.r202 = () => {
 
   const lineThrough = (A, B, n) => {
     const name = tex(n || ("L_{" + nameOf(A) + nameOf(B) + "}"));
-    record(name + " = \\big(\\pi(" + nameOf(A) + ") \\vee \\pi(" + nameOf(B) + ")\\big) \\wedge e_3");
+    record(name + " = \\big({\\downarrow}(" + nameOf(A) + ") \\vee {\\downarrow}(" + nameOf(B) + ")\\big) \\wedge e_3");
     const L = named(lineFromCoeffs(join(A, B)), name);
     lineEnds.set(L, [A, B]);
     return L;
@@ -240,10 +240,10 @@ CircleDivision.r202 = () => {
 
   // The rotor about O taking V0 to V1: the product of the reflections in the
   // line L = O V0 (a) and in the line through O perpendicular to V0 - V1 (b).
-  // π(V0) - π(V1) is an ideal point, the direction v0 - v1, and its PGA2d
+  // ↓(V0) - ↓(V1) is an ideal point, the direction v0 - v1, and its PGA2d
   // dual is b.
   const rotorBetween = (V0, V1, L, n) => {
-    record(n + " = \\big(\\pi(" + nameOf(V0) + ") - \\pi(" + nameOf(V1) + ")\\big)^{*}\\, \\ell(" + nameOf(L) + "),\\qquad "
+    record(n + " = \\big({\\downarrow}(" + nameOf(V0) + ") - {\\downarrow}(" + nameOf(V1) + ")\\big)^{*}\\, \\ell(" + nameOf(L) + "),\\qquad "
       + n + " \\leftarrow " + n + " / \\sqrt{" + n + " \\tilde " + n + "}");
     const [a1, a2] = lineCoeffs(L);
     const a = (a1*1e1 + a2*1e2) * (1 / Math.hypot(a1, a2));
@@ -253,14 +253,14 @@ CircleDivision.r202 = () => {
     return named(R0 * (1 / Math.sqrt((R0 * ~R0)[0])), n);
   };
 
-  // Apply rotor R to the PGA2d point of X, and lift: ↑(R π(X̂) R̃).
+  // Apply rotor R to the PGA2d point of X, and lift: ↑(R ↓(X̂) R̃).
   const rotate = (R, X, n) => {
-    record(tex(n) + " = {\\uparrow}\\big(" + nameOf(R) + "\\, \\pi(" + nameOf(X) + ")\\, \\tilde " + nameOf(R) + "\\big)");
+    record(tex(n) + " = {\\uparrow}\\big(" + nameOf(R) + "\\, {\\downarrow}(" + nameOf(X) + ")\\, \\tilde " + nameOf(R) + "\\big)");
     return named(liftPGA(R >>> pgaPoint(X)), n);
   };
 
   // A reflection in a line, as LaTeX (for the towers' notes).
-  const reflectionTex = (L, X) => "{\\uparrow}\\big(\\ell(" + L + ")\\, \\pi(" + X + ")\\, \\ell(" + L + ")\\big)";
+  const reflectionTex = (L, X) => "{\\uparrow}\\big(\\ell(" + L + ")\\, {\\downarrow}(" + X + ")\\, \\ell(" + L + ")\\big)";
 
   // ---------------------------------------------------------------------------
   // Compound constructions and stages (construction_core.js)
@@ -272,7 +272,7 @@ CircleDivision.r202 = () => {
   const { frame, polygonFromCosine, regularPolygonConstruction } = CircleDivision.stages({
     beginOps, endOps, record, quietly, nameOf, tex, given, lineThrough, circleCenterRadius, circleCenterThrough,
     intersect, otherThan, fartherFrom, choose, bisect, rotorBetween, rotate,
-    rotationStepTex: "\\hat V_{k+1} = {\\uparrow}\\big(R\\, \\pi(\\hat V_{k})\\, \\tilde R\\big)" });
+    rotationStepTex: "\\hat V_{k+1} = {\\uparrow}\\big(R\\, {\\downarrow}(\\hat V_{k})\\, \\tilde R\\big)" });
 
   return { name: "ℝ(2,0,2)", point, normalize, trace, tex, nameOf, named, record, beginOps, endOps, quietly, given,
            lineEnds, lineThrough, circleCenterRadius, circleCenterThrough, centerOf, radiusOf, lineNormal,

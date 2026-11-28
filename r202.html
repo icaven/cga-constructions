@@ -135,7 +135,9 @@
     <span class="m">-2</span>: an inner product of signature <span class="m">(3,3)</span>, so the bivectors with it are the space
     <span class="m">\mathbb{R}^{3,3}</span>. It is built from the outer product alone, so it does not depend on the metric of
     <span class="m">\mathbb{R}(2,0,2)</span>: it is a metric of its own, on the bivectors, and the same whatever
-    <span class="m">e_0, \dots, e_3</span> square to.
+    <span class="m">e_0, \dots, e_3</span> square to. <a class="cite" href="#ref-gunn-thesis">Gunn (2011, section 7.2)</a>
+    calls it the Plücker inner product, and the projective space of bivectors with it the Cayley–Klein space
+    <span class="m">P(\mathbb{R}^{3,3})</span>.
     </p>
     <p>
     Being indefinite, it has null vectors, nonzero bivectors with <span class="m">\langle X, X\rangle = 0</span>; these are
@@ -195,7 +197,7 @@
   <ul>
     <li><span class="m">\hat P\wedge\hat P = 0</span>: the lift is a 2-blade, a line of <span class="m">\mathbb{P}^3</span>.</li>
     <li>Its part without <span class="m">e_3</span> is the PGA2D point <span class="m">(x, y)</span> itself; call it
-      <span class="m">\pi(\hat P)</span> (<a href="#dictionary">section 4</a> uses it, with the lift <span class="m">\uparrow</span> back).</li>
+      <span class="m">{\downarrow}(\hat P)</span> (<a href="#dictionary">section 4</a> uses it, with the lift <span class="m">\uparrow</span> back).</li>
     <li>The part with <span class="m">e_3</span> is a PGA2D line through that point. A bivector
       <span class="m">p + \ell\wedge e_3</span> is a 2-blade exactly when <span class="m">p\wedge\ell = 0</span>, so every lifted
       point is a point together with a line through it.</li>
@@ -242,7 +244,7 @@
     rises above <span class="m">K</span> to height <span class="m">t^3</span> (scaled) over the touch point of
     <span class="m">L_t</span>. The chord <span class="m">\hat P</span> (purple) joins <span class="m">c(s)</span> and
     <span class="m">c(t)</span> above P's touch points: <span class="m">\hat P</span> is a line here, not a point, and its two
-    parts are drawn on the floor. Its shadow, the blue line, is <span class="m">\pi(\hat P)</span>, the PGA2D point P: this
+    parts are drawn on the floor. Its shadow, the blue line, is <span class="m">{\downarrow}(\hat P)</span>, the PGA2D point P: this
     floor shows each line at its pole, so the lines through P make up the polar of P. Its <span class="m">e_3</span> part <span class="m">\ell</span> is the grey
     point where the chord crosses the floor, the pole of the grey line. Inside <span class="m">K</span> there are no real
     tangents and the chord misses the cubic, but it stays real. The blue dot is Figure 1's P, copied onto the floor; the dashed segment joins it to its polar,
@@ -300,8 +302,9 @@
     p_{03}p_{12})\,e_{0123}</span> vanishes, the Plücker relation. And two lines meet exactly when
     <span class="m">\langle L, M\rangle = 0</span>, the condition behind the chords meeting <span class="m">m_1</span> and
     <span class="m">m_2</span> in <a href="#figure-6">Figure 6</a>. See
-    <a href="https://en.wikipedia.org/wiki/Pl%C3%BCcker_coordinates">Plücker coordinates</a> (Wikipedia), or
-    <a class="cite" href="#ref-gunn-thesis">Gunn (2011)</a>, which treats lines as bivectors in the same way.
+    <a href="https://en.wikipedia.org/wiki/Pl%C3%BCcker_coordinates">Plücker coordinates</a> (Wikipedia), or section 7.2 of
+    <a class="cite" href="#ref-gunn-thesis">Gunn (2011)</a>, which treats lines as bivectors in the same way and calls this
+    pairing the Plücker inner product.
   </details>
   <p>
     A line of the plane is its own PGA2D vector wedged with <span class="m">e_3</span>, and incidence with it reduces to
@@ -332,26 +335,29 @@
   <h3>Between ℝ(2,0,2) and PGA2D</h3>
   <p>
     Several steps work in PGA2D, the subalgebra of <span class="m">e_0, e_1, e_2</span>, and three maps move between it and
-    the four-dimensional algebra: <span class="m">\pi</span> takes a lifted point to its PGA2D point, its part without
+    the four-dimensional algebra: <span class="m">{\downarrow}</span> takes a lifted point to its PGA2D point, its part without
     <span class="m">e_3</span>; <span class="m">{\uparrow}</span> lifts a PGA2D point; and <span class="m">\ell</span> takes a line
     <span class="m">L = \ell(L)\wedge e_3</span> to its PGA2D line,
   </p>
   <div class="md">\begin{aligned}
-    \pi(\hat P) &= e_{12} + x\,e_{20} + y\,e_{01},\\
+    {\downarrow}(\hat P) &= e_{12} + x\,e_{20} + y\,e_{01},\\
     {\uparrow}\big(w\,e_{12} + X e_{20} + Y e_{01}\big) &= \hat P\big(X/w,\ Y/w\big),\\
     \ell\big(c\,e_{03} + a\,e_{13} + b\,e_{23}\big) &= a\,e_1 + b\,e_2 + c\,e_0 .
   \end{aligned}</div>
   <p>
-    <span class="m">\pi</span> is a projection: it is linear, it keeps <span class="m">p</span> in
+    <span class="m">{\downarrow}</span> is a projection: it is linear, it keeps <span class="m">p</span> in
     <span class="m">X = p + \ell\wedge e_3</span>, and it sends every line <span class="m">\ell\wedge e_3</span> to zero. On a line of
     <span class="m">\mathbb{P}^3</span> it is central projection from the point <span class="m">e_3</span> onto the floor
-    <span class="m">e_3 = 0</span>, which in <a href="#figure-2">Figure 2</a> is the vertical shadow: <span class="m">\pi(\hat P)</span> is
+    <span class="m">e_3 = 0</span>, which in <a href="#figure-2">Figure 2</a> is the vertical shadow: <span class="m">{\downarrow}(\hat P)</span> is
     the shadow of the chord <span class="m">\hat P</span>. It is not a metric projection, since <span class="m">e_3</span> is null.
   </p>
   <p>
-    <span class="m">{\uparrow}</span> undoes <span class="m">\pi</span>, <span class="m">{\uparrow}(\pi(\hat P)) = \hat P</span>, but it is not
+    <span class="m">{\uparrow}</span> undoes <span class="m">{\downarrow}</span>, <span class="m">{\uparrow}({\downarrow}(\hat P)) = \hat P</span>, but it is not
     linear: it normalizes the point to <span class="m">w = 1</span> first, and the lift is quadratic in
-    <span class="m">x, y</span>. So a PGA2D computation on points, a meet or a rotation, is lifted again at the end.
+    <span class="m">x, y</span>. So the steps that use PGA2D work in three moves: go down to PGA2D (<span class="m">{\downarrow}</span>
+    for a point, <span class="m">\ell</span> for a line), compute there, for example a meet, a join or a rotation, and come
+    back up (<span class="m">{\uparrow}</span> for a point, <span class="m">\wedge e_3</span> for a line). Because
+    <span class="m">{\uparrow}</span> is not linear, the PGA2D operation cannot be applied to the lifted bivectors directly.
   </p>
 
   <h3>Straightedge: PGA2D</h3>
@@ -359,7 +365,7 @@
     The line through two points is the PGA2D join of their points, and two lines cross at the PGA2D meet of their lines,
     lifted:
   </p>
-  <div class="md">L_{AB} = \big(\pi(A)\vee\pi(B)\big)\wedge e_3, \qquad P = {\uparrow}\big(\ell(L_1)\wedge\ell(L_2)\big).</div>
+  <div class="md">L_{AB} = \big({\downarrow}(A)\vee{\downarrow}(B)\big)\wedge e_3, \qquad P = {\uparrow}\big(\ell(L_1)\wedge\ell(L_2)\big).</div>
 
   <h3>Compass: a point circle and a distance</h3>
   <p>
@@ -487,9 +493,9 @@
     one exception: its construction finds the edge <span class="m">V_5V_6</span> first, so its rotor is built from that edge,
     with the line <span class="m">OV_5</span> in place of the x-axis; it is the same rotation, by
     <span class="m">2\pi/15</span>.) The bisector is the
-    PGA2D dual of the ideal point <span class="m">\pi(V_0) - \pi(V_1)</span>, the direction of <span class="m">V_0V_1</span>:
+    PGA2D dual of the ideal point <span class="m">{\downarrow}(V_0) - {\downarrow}(V_1)</span>, the direction of <span class="m">V_0V_1</span>:
   </p>
-  <div class="md">R = \big(\pi(V_0) - \pi(V_1)\big)^{*}\,\ell(L_x), \qquad \hat V_{k+1} = {\uparrow}\big(R\,\pi(\hat V_k)\,\tilde R\big).</div>
+  <div class="md">R = \big({\downarrow}(V_0) - {\downarrow}(V_1)\big)^{*}\,\ell(L_x), \qquad \hat V_{k+1} = {\uparrow}\big(R\,{\downarrow}(\hat V_k)\,\tilde R\big).</div>
   <p>
     The rotor acts on the PGA2D point, which is then lifted again. <span class="m">R\hat P\tilde R</span> is still a 2-blade,
     but it is the chord of the <em>rotated</em> cubic, not the lift of the rotated point: the lift is built on
@@ -511,7 +517,7 @@
     Incidence is kept, <span class="m">\langle T\mathcal C\tilde T, T\hat P\tilde T\rangle = \langle\mathcal C, \hat P\rangle</span>,
     and <span class="m">T\hat P\tilde T</span> has the translated point as its shadow, but it is the lift built on the
     translated <span class="m">K</span>, not on <span class="m">K</span>. Points are translated as rotated, by
-    <span class="m">{\uparrow}(T\pi(\hat P)\tilde T)</span>; a conic's translation is linear in its six coefficients but is
+    <span class="m">{\uparrow}(T{\downarrow}(\hat P)\tilde T)</span>; a conic's translation is linear in its six coefficients but is
     not a sandwich, and is computed outside the products, like <span class="m">\sigma</span>, or by refitting through five
     translated points.
   </details>
@@ -520,14 +526,14 @@
 <aside class="col legend-box" id="legend-dictionary" aria-label="The dictionary at a glance">
   <h3>The dictionary at a glance</h3>
   <dl class="dict">
-    <dt>Point</dt><dd><span class="m">\hat P(x, y)</span>, a 2-blade; <span class="m">\pi(\hat P)</span> its PGA2D point.</dd>
-    <dt>Line through A, B</dt><dd><span class="m">(\pi(A)\vee\pi(B))\wedge e_3</span>.</dd>
+    <dt>Point</dt><dd><span class="m">\hat P(x, y)</span>, a 2-blade; <span class="m">{\downarrow}(\hat P)</span> its PGA2D point.</dd>
+    <dt>Line through A, B</dt><dd><span class="m">({\downarrow}(A)\vee{\downarrow}(B))\wedge e_3</span>.</dd>
     <dt>Circle</dt><dd><span class="m">\sigma(\hat C) - \langle\sigma(\hat P_1), \hat P_2\rangle\, e_{03}</span>.</dd>
     <dt>On</dt><dd><span class="m">X\wedge\hat P = 0</span>.</dd>
     <dt>Meet</dt><dd>the pencil <span class="m">X + \lambda Y</span>; <span class="m">\operatorname{line}(T)</span> its line;
       <span class="m">\operatorname{split}(T)</span> its points, by a square root.</dd>
     <dt>Lines cross</dt><dd><span class="m">\uparrow(\ell(L_1)\wedge\ell(L_2))</span>.</dd>
-    <dt>Rotor</dt><dd><span class="m">\uparrow(R\,\pi(\hat V)\,\tilde R)</span>, a PGA2D rotor.</dd>
+    <dt>Rotor</dt><dd><span class="m">\uparrow(R\,{\downarrow}(\hat V)\,\tilde R)</span>, a PGA2D rotor.</dd>
   </dl>
 </aside>
 
@@ -641,7 +647,8 @@
   <div class="md">(\mathcal P + \lambda\mathcal C)\wedge(\mathcal P + \lambda\mathcal C) = 0 \iff
     \langle\mathcal P, \mathcal P\rangle + 2\lambda\langle\mathcal P, \mathcal C\rangle + \lambda^2\langle\mathcal C, \mathcal C\rangle = 0,</div>
   <p>
-    a quadratic in <span class="m">\lambda</span>. As lines of <span class="m">\mathbb{P}^3</span>, a point lies on both conics exactly
+    a quadratic in <span class="m">\lambda</span>; finding the 2-blades of a bivector pencil this way is a standard step of
+    line geometry (<a class="cite" href="#ref-gunn-thesis">Gunn, 2011, section 7.2.1.1</a>). As lines of <span class="m">\mathbb{P}^3</span>, a point lies on both conics exactly
     when its chord meets both of those lines (<a href="#figure-6">Figure 6</a>). Since <span class="m">y = x^2</span> is a 2-blade,
     one of the two is <span class="m">\mathcal P</span> itself, at <span class="m">\lambda = 0</span>. The demo draws the other,
     which its panel calls <span class="m">m_1</span>: a second conic through the same four points (for the 7-gon, the ellipse
@@ -805,11 +812,11 @@
     two roots coincide, the discriminant <span class="m">x^2 = 4y</span>, where the chord touches the cubic. With the basis
     labelled so that the part without <span class="m">e_3</span> is the PGA2D point, the cubic's first three coordinates are the
     tangents of <span class="m">K</span>, <span class="m">L_t = e_2 - t\,e_1 + t^2 e_0</span>. The choice stayed for three
-    reasons: the lift's coefficients are small integer polynomials; <span class="m">\pi(\hat P)</span> is exactly the PGA2D
+    reasons: the lift's coefficients are small integer polynomials; <span class="m">{\downarrow}(\hat P)</span> is exactly the PGA2D
     point, which the straightedge uses; and the cubic's point at infinity is <span class="m">e_3</span> itself, so in
     <a href="#figure-2">Figure 2</a>'s chart the cubic is finite for every <span class="m">t</span>. The unit circle was the
     alternative: rotations about <span class="m">O</span> would act on the lifts directly, but the coefficients are messier and
-    <span class="m">\pi(\hat P)</span> is no longer the PGA2D point. That <span class="m">y = x^2</span> is a 2-blade for this
+    <span class="m">{\downarrow}(\hat P)</span> is no longer the PGA2D point. That <span class="m">y = x^2</span> is a 2-blade for this
     <span class="m">K</span> is a coincidence of scale.
   </p>
   <p>
@@ -901,7 +908,7 @@
     points whatever maps act on the model. It would matter only for moving a finished construction as a whole instead of
     recomputing it. The one place the polygons come close is rotor stepping about <span class="m">O</span>: with
     <span class="m">K</span> the unit circle, the rotations could act on the lifts directly, instead of on
-    <span class="m">\pi(\hat P)</span> lifted again, and give the same vertices.
+    <span class="m">{\downarrow}(\hat P)</span> lifted again, and give the same vertices.
   </p>
   <p>
     A PGA2D translator shows the same limit from the side of the algebra (the note under <a href="#rotors">Rotors</a> in

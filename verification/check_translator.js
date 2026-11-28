@@ -1,7 +1,7 @@
 // What the PGA2d translator T = 1 + ½(d_y e20 - d_x e01) does to ℝ(2,0,2)
 // bivectors under the sandwich T X T̃ (the note under "Rotors" in r202.html):
 //
-//   - the shadow π(T P̂ T̃) is the translated point, but T P̂ T̃ is not the lift
+//   - the shadow ↓(T P̂ T̃) is the translated point, but T P̂ T̃ is not the lift
 //     of the translated point (its e3 part is wrong); it is the lift built on
 //     the translated K;
 //   - on the basis bivectors: e01, e02, e03 fixed, e13 → e13 - d_x e03,
