@@ -17,11 +17,12 @@
 <header class="col">
   <div class="eyebrow">PGA2D plus one null vector · ganja.js</div>
   <h1>Compass constructions with conics as bivectors</h1>
-  <p class="byline">Ian Cavén, with Claude Opus 5.5 · <time datetime="2026-11-27">2026-11-27</time></p>
+  <p class="byline">Ian Cavén, with Claude Opus 5.5 · <time datetime="2026-11-27">2026-11-27</time>, updated <time datetime="2026-11-28">2026-11-28</time></p>
   <p class="lede">
-    Projective geometric algebra handles the straightedge in the plane but has no circles. Conformal geometric algebra
-    adds two vectors to get them. This page adds one, keeps the algebra four-dimensional, and finds every conic, not
-    only circles, among its bivectors. That is enough to build the same regular polygons as the
+    Projective geometric algebra (<a class="cite" href="#ref-gunn-thesis">Gunn, 2011</a>) handles the straightedge in the
+    plane but has no circles. Conformal geometric algebra
+    adds two vectors to get them. This page adds a single vector to PGA2D instead, so the algebra stays four-dimensional,
+    and finds every conic, not only circles, among its bivectors. That is enough to build the same regular polygons as the
     <a href="index.html">CGA page</a>, from the 17-gon by Carlyle circles to the 7-, 9-, 13- and 19-gons by Descartes' parabola.
   </p>
   <p>
@@ -55,7 +56,9 @@
 <section class="col" id="why">
   <h2><span class="no">1</span>Why bivectors</h2>
   <p>
-    In PGA2D (<span class="m">\mathbb{R}(2,0,1)</span>, with <span class="m">e_0^2 = 0</span>) the line
+    In PGA2D (<span class="m">\mathbb{R}(2,0,1)</span>, with <span class="m">e_0^2 = 0</span>; introduced in
+    <a class="cite" href="#ref-gunn-thesis">Gunn, 2011</a>, and set out more readably in
+    <a class="cite" href="#ref-gunn-pga">Gunn, 2016</a>) the line
     <span class="m">ax + by + c = 0</span> is the vector <span class="m">a\,e_1 + b\,e_2 + c\,e_0</span> and the point
     <span class="m">(x, y)</span> is the bivector <span class="m">e_{12} + x\,e_{20} + y\,e_{01}</span>. The outer product of two
     lines is the point where they cross, the regressive product <span class="m">\vee</span> of two points is the line through
@@ -136,13 +139,11 @@
     <span class="m">K</span>, P, its tangents and the grey line as in <a href="#figure-1">Figure 1</a>. The twisted cubic <span class="m">c(t)</span>
     rises above <span class="m">K</span> to height <span class="m">t^3</span> (scaled) over the touch point of
     <span class="m">L_t</span>. The chord <span class="m">\hat P</span> (purple) joins <span class="m">c(s)</span> and
-    <span class="m">c(t)</span> above P's touch points; its shadow, the light blue line, is where the lines through P land,
-    the polar of P, and it crosses the floor at the grey point, the pole of the grey line. Inside <span class="m">K</span>
-    there are no real tangents and the chord misses the cubic, but it stays real.
-    So <span class="m">\hat P</span> is a line here, not a point, and its two parts are drawn on the floor:
-    <span class="m">\pi(\hat P)</span>, the PGA2D point P, is the chord's shadow, the polar of P, and the
-    <span class="m">e_3</span> part <span class="m">\ell</span> is the grey point where the chord crosses the floor, the pole
-    of the grey line. The blue dot is Figure 1's P, copied onto the floor; the dashed segment joins it to its polar,
+    <span class="m">c(t)</span> above P's touch points: <span class="m">\hat P</span> is a line here, not a point, and its two
+    parts are drawn on the floor. Its shadow, the blue line, is <span class="m">\pi(\hat P)</span>, the PGA2D point P: this
+    floor shows each line at its pole, so the lines through P make up the polar of P. Its <span class="m">e_3</span> part <span class="m">\ell</span> is the grey
+    point where the chord crosses the floor, the pole of the grey line. Inside <span class="m">K</span> there are no real
+    tangents and the chord misses the cubic, but it stays real. The blue dot is Figure 1's P, copied onto the floor; the dashed segment joins it to its polar,
     parallel to <span class="m">K</span>'s axis, ending at the midpoint of P's touch points when they are real. P lies on
     its polar only when it is on <span class="m">K</span>, where the chord touches the cubic.
     The arrows at <span class="m">O</span> mark <span class="m">x</span> and <span class="m">y</span>, as in
@@ -172,12 +173,7 @@
     2-blade, so its coefficients satisfy the Plücker relation <span class="m">p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} = 0</span>,
     and no pairing of the six monomials <span class="m">1, x, y, x^2, xy, y^2</span> into three products makes it hold
     (<span class="m">1\cdot xy = x\cdot y</span> leaves <span class="m">x^2\cdot y^2</span> over). A different
-    <span class="m">K</span> moves the mixing elsewhere, but cannot remove it. The conics with no <span class="m">e_{23}</span>
-    term ignore the <span class="m">x^2 - y</span> coordinate, and Descartes' parabola <span class="m">y = x^2</span>, where it
-    vanishes, is the single basis 2-blade <span class="m">e_{01} = e_0\wedge e_1</span>. In PGA2D terms
-    <span class="m">e_0</span> is the line at infinity and <span class="m">e_1</span> the y-axis, so <span class="m">e_{01}</span> is
-    the line of <span class="m">\mathbb{P}^3</span> made of the plane's vertical lines, and a point lies on
-    <span class="m">y = x^2</span> exactly when its chord meets that line.
+    <span class="m">K</span> moves the mixing elsewhere, but cannot remove it.
   </p>
   <div class="table-wrap">
     <table>
@@ -200,6 +196,13 @@
     points are those whose chords meet <span class="m">m</span>. For a line of the plane this is classical: the pairs of
     tangent parameters <span class="m">\{s, t\}</span> of its points, with <span class="m">D(s + t) + E\,st + F = 0</span>, form an
     involution on the cubic, and the chords joining such pairs all meet one line, the involution's axis.
+  </p>
+  <p>
+    Descartes' parabola is the simplest example. Its equation <span class="m">x^2 - y = 0</span> is exactly the lift's
+    <span class="m">e_{23}</span> coordinate, so its bivector is the one basis bivector paired with that coordinate,
+    <span class="m">e_{01} = e_0\wedge e_1</span>, a 2-blade. In PGA2D terms <span class="m">e_0</span> is the line at infinity and
+    <span class="m">e_1</span> the y-axis, so <span class="m">e_{01}</span> is the line of <span class="m">\mathbb{P}^3</span> made of
+    the plane's vertical lines, and a point lies on <span class="m">y = x^2</span> exactly when its chord meets that line.
   </p>
 </section>
 
@@ -314,12 +317,13 @@
     other point of the plane passes exactly one member. Two conics share four points, counting complex ones and those at
     infinity, and the conics through four points in general position form exactly one pencil, so the pencil holds what the
     meet should: here it is the meet <span class="m">T = X\vee Y</span>, as the point pair is in CGA
-    (<a href="#figure-4">Figure 4</a>). Two circles' pencil holds a line, the member without the
+    (<a href="#figure-4">Figure 4</a>). (The symbol follows the CGA page's meet; on two PGA2D points, as in the straightedge,
+    <span class="m">\vee</span> is PGA2D's join.) Two circles' pencil holds a line, the member without the
     <span class="m">x^2 + y^2</span> terms,
   </p>
   <div class="md">\operatorname{line}(T) = A_Y X - A_X Y \qquad (A_X, A_Y \text{ the } e_{01} \text{ coefficients of } X, Y),</div>
   <p>
-    their radical axis; for a line and a circle it is the line. The pair's points are where that line meets the curve: with
+    their radical axis; for a line and a circle it is the line. The meet's points are where that line meets the curve: with
     <span class="m">p_0</span> the line's point nearest <span class="m">O</span> and <span class="m">d</span> its direction,
     <span class="m">\langle X, \hat P(p_0 + t\,d)\rangle = 0</span> is a quadratic in <span class="m">t</span>, and
     <span class="m">\operatorname{split}(T)</span> solves it with one square root. A negative discriminant means the objects do
@@ -384,7 +388,8 @@
 <section class="col" id="parabola">
   <h2><span class="no">5</span>Conics beyond circles</h2>
   <p>
-    Circles are not special here: every conic is a bivector, so Descartes' parabola needs no second algebra. The conic
+    Circles are not special here: every conic is a bivector, so Descartes' parabola <span class="m">\mathcal P: y = x^2</span>,
+    with which a circle solves a cubic (<a href="index.html#parabola">section 7 of the CGA page</a>), needs no second algebra. The conic
     through five points is the bivector whose pairing with each of them vanishes. Pair the five lifts with the six basis
     bivectors <span class="m">E_j</span>; the signed <span class="m">5\times 5</span> minors of that matrix are the conic's
     coefficients,
@@ -411,16 +416,18 @@
 <section class="col primer-cont">
   <h3>Two conics meet in a pencil too</h3>
   <p>
-    The meet of the parabola <span class="m">\mathcal P</span> and a circle <span class="m">\hat C</span> is again their pencil,
-    now with four common points (the second choice in <a href="#figure-4">Figure 4</a>). Its 2-blades solve
+    The meet of Descartes' parabola <span class="m">\mathcal P</span> and a circle <span class="m">\hat C</span> is again their
+    pencil, now with four common points (the second choice in <a href="#figure-4">Figure 4</a>). Its 2-blades
+    <span class="m">m_1, m_2</span> solve
   </p>
   <div class="md">(\mathcal P + \lambda\hat C)\wedge(\mathcal P + \lambda\hat C) = 0 \iff
     \langle\mathcal P, \mathcal P\rangle + 2\lambda\langle\mathcal P, \hat C\rangle + \lambda^2\langle\hat C, \hat C\rangle = 0,</div>
   <p>
     a quadratic in <span class="m">\lambda</span>. As lines of <span class="m">\mathbb{P}^3</span>, a point lies on both conics exactly
-    when its chord meets both of those lines (<a href="#figure-6">Figure 6</a>). Since <span class="m">y = x^2</span> is a 2-blade, <span class="m">\lambda = 0</span> is
-    always one root; the demo draws the other, <span class="m">m_1</span>, a second conic through the same four points (for the
-    7-gon, the ellipse <span class="m">x^2 + 3y^2 + 3x - 10y + 3 = 0</span>). The four points themselves are found as in GAC:
+    when its chord meets both of those lines (<a href="#figure-6">Figure 6</a>). Since <span class="m">y = x^2</span> is a 2-blade,
+    one of the two is <span class="m">\mathcal P</span> itself, at <span class="m">\lambda = 0</span>. The demo draws the other,
+    which its panel calls <span class="m">m_1</span>: a second conic through the same four points (for the 7-gon, the ellipse
+    <span class="m">x^2 + 3y^2 + 3x - 10y + 3 = 0</span>). The four points themselves are found as in GAC:
     along the parabola, <span class="m">\langle\hat C, \hat P(t, t^2)\rangle = 0</span> is Descartes' quartic, and its known root
     leaves the cubic to solve.
   </p>
@@ -535,20 +542,7 @@
     <span class="m">t \mapsto kt</span> gives <span class="m">(x, y) \mapsto (kx,\ k^2 y)</span>, and
     <span class="m">t \mapsto 1/t</span> gives <span class="m">(x, y) \mapsto (x/y,\ 1/y)</span>. Euclidean translations and rotations
     do not preserve the pairing, so they are not outermorphisms; on a conic they act as a <span class="m">6\times 6</span> linear map of
-    its coefficients, and the demo applies rotations to the PGA2D point and lifts again. With <span class="m">K</span>
-    chosen as the unit circle instead, the maps acting on the model would be the motions of the hyperbolic plane in the
-    Beltrami–Klein model.
-  </p>
-  <p>
-    Among those are the rotations about <span class="m">O</span> and the reflections in lines through <span class="m">O</span>,
-    the Euclidean motions that fix the circle, and a compass construction moves with exactly these
-    (<a href="#figure-8">Figure 8</a>). No <span class="m">K</span> does better: a translation fixes no nondegenerate conic, so
-    in this model a compass construction can move with at most the rotations and reflections about one point, where CGA's
-    versors give it every Euclidean motion. For constructing points this does not matter, since every step gives the same
-    points whatever maps act on the model. It would matter only for moving a finished construction as a whole instead of
-    recomputing it. The one place the polygons come close is rotor stepping about <span class="m">O</span>: with
-    <span class="m">K</span> the unit circle, the rotations could act on the lifts directly, instead of on
-    <span class="m">\pi(\hat P)</span> lifted again, and give the same vertices.
+    its coefficients, and the demo applies rotations to the PGA2D point and lifts again.
   </p>
   <p>
     In return, incidence never uses the metric: <span class="m">e_3</span> could as well square to <span class="m">\pm 1</span>.
@@ -587,7 +581,20 @@
     The choice of <span class="m">K</span> also sets the geometry of the maps that act on the model: they are the projective
     maps fixing <span class="m">K</span>, the motions of the hyperbolic plane inside <span class="m">K</span> and of the de Sitter
     plane outside it. Every real conic is projectively equivalent to every other, so each choice gives the same geometry,
-    drawn in a different picture. <a href="#figure-8">Figure 8</a> draws the lift for three choices, with the maps fixing each.
+    drawn in a different picture. With <span class="m">K</span> the unit circle, for example, they are the motions of the
+    hyperbolic plane in the Beltrami–Klein model. <a href="#figure-8">Figure 8</a> draws the lift for three choices, with the
+    maps fixing each.
+  </p>
+  <p>
+    Among the unit circle's maps are the rotations about <span class="m">O</span> and the reflections in lines through <span class="m">O</span>,
+    the Euclidean motions that fix the circle, and a compass construction moves with exactly these
+    (<a href="#figure-8">Figure 8</a>). No <span class="m">K</span> does better: a translation fixes no nondegenerate conic, so
+    in this model a compass construction can move with at most the rotations and reflections about one point, where CGA's
+    versors give it every Euclidean motion. For constructing points this does not matter, since every step gives the same
+    points whatever maps act on the model. It would matter only for moving a finished construction as a whole instead of
+    recomputing it. The one place the polygons come close is rotor stepping about <span class="m">O</span>: with
+    <span class="m">K</span> the unit circle, the rotations could act on the lifts directly, instead of on
+    <span class="m">\pi(\hat P)</span> lifted again, and give the same vertices.
   </p>
 </section>
 
@@ -645,6 +652,12 @@
     <li id="ref-gac">Jaroslav Hrdina, Aleš Návrat and Petr Vašík, “Geometric Algebra for Conics,”
       <i>Advances in Applied Clifford Algebras</i> 28 (2018), article 66.
       <a href="https://doi.org/10.1007/s00006-018-0879-2">doi:10.1007/s00006-018-0879-2</a>.</li>
+    <li id="ref-gunn-thesis">Charles Gunn, <i>Geometry, Kinematics, and Rigid Body Mechanics in Cayley-Klein Geometries</i>,
+      doctoral dissertation, Technische Universität Berlin (2011): projective geometric algebra, the Clifford algebras with a
+      degenerate metric used here for the plane.</li>
+    <li id="ref-gunn-pga">Charles Gunn, “Geometric Algebras for Euclidean Geometry,” <i>Advances in Applied Clifford Algebras</i>
+      (2016). <a href="https://doi.org/10.1007/s00006-016-0647-0">doi:10.1007/s00006-016-0647-0</a>,
+      <a href="https://arxiv.org/abs/1411.6502">arXiv:1411.6502</a>. Euclidean PGA, and how it compares with CGA.</li>
     <li id="ref-ganja">Steven De Keninck, <i>ganja.js</i>, a geometric algebra library for JavaScript, used for every figure
       on this page. <a href="https://github.com/enkimute/ganja.js">github.com/enkimute/ganja.js</a>.</li>
   </ol>
