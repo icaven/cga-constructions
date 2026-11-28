@@ -11,8 +11,10 @@ theory behind them.
 | Page | Content |
 |---|---|
 | [`index.html`](index.html) | The explainer: a primer on geometric algebra, the CGA dictionary for compass and straightedge, Carlyle-circle polygons, lifted spheres, the Platonic solids, what can be constructed, and polygons by a parabola in the geometric algebra for conics (GAC) |
+| [`r202.html`](r202.html) | The explainer for ℝ<sup>2,0,2</sup>, PGA2d plus one null vector: points as chords of a twisted cubic, conics as bivectors, the compass by a point circle, meets as pencils, and the polygons |
 | [`polygons.html`](polygons.html) | CGA2D: the regular 3-, 4-, 5-, 6-, 15- and 17-gons by Carlyle circles |
 | [`gac-polygons.html`](gac-polygons.html) | GAC ℝ<sup>5,3</sup>: the regular 7-, 9-, 13- and 19-gons (and 14, 18, 26, 38) by Descartes' parabola |
+| [`r202-polygons.html`](r202-polygons.html) | ℝ<sup>2,0,2</sup> throughout: all fourteen polygons (Carlyle circles and Descartes' parabola) with PGA2d for the straightedge and conic bivectors for the compass, no CGA |
 | [`gac-operations.html`](gac-operations.html) | GAC examples: conics through five points, rotors, reflections and translators acting on conics |
 | [`pentagon-lift.html`](pentagon-lift.html) | CGA3D: the 5-gon, with the Carlyle circle cut from a lifted sphere |
 | [`platonic-solids.html`](platonic-solids.html) | CGA3D: the five Platonic solids from stood-up lengths |

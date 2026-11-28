@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<HEAD>
+  <META charset="utf-8">
+  <SCRIPT SRC="https://cdn.jsdelivr.net/npm/ganja.js@1.0.204/ganja.js"></SCRIPT>
+  <LINK rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <SCRIPT SRC="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></SCRIPT>
+  <LINK rel="stylesheet" href="circle_division/circle_division.css">
+  <SCRIPT>
+    // Mark the page as embedded when it is shown inside a frame.
+    try {
+      if (window.self !== window.top) document.documentElement.classList.add("embedded");
+    } catch (e) {
+      document.documentElement.classList.add("embedded");
+    }
+  </SCRIPT>
+  <title>Regular polygons in ℝ(2,0,2)</title>
+</HEAD>
+<BODY>
+  <DIV id="controls">
+    <STRONG>ℝ(2,0,2) construction of the regular <SPAN id="titleN">17</SPAN>-gon: PGA2d with one more null vector</STRONG>
+
+    <LABEL>
+      Polygon:
+      <SELECT id="division">
+        <OPTGROUP label="Carlyle circles">
+          <OPTION value="3">3-gon</OPTION>
+          <OPTION value="4">4-gon</OPTION>
+          <OPTION value="5">5-gon</OPTION>
+          <OPTION value="6">6-gon</OPTION>
+          <OPTION value="15">15-gon</OPTION>
+          <OPTION value="17" selected>17-gon</OPTION>
+        </OPTGROUP>
+        <OPTGROUP label="Descartes' parabola">
+          <OPTION value="7">7-gon</OPTION>
+          <OPTION value="9">9-gon</OPTION>
+          <OPTION value="13">13-gon</OPTION>
+          <OPTION value="19">19-gon (two cubics)</OPTION>
+          <OPTION value="14">14-gon</OPTION>
+          <OPTION value="18">18-gon</OPTION>
+          <OPTION value="26">26-gon</OPTION>
+          <OPTION value="38">38-gon</OPTION>
+        </OPTGROUP>
+      </SELECT>
+    </LABEL>
+
+    <SPAN class="stepper">
+      <LABEL for="step">Step:</LABEL>
+      <BUTTON id="stepDown" type="button" title="Previous step" aria-label="Previous step">&minus;</BUTTON>
+      <INPUT id="step" type="range" min="0" max="6" value="6">
+      <BUTTON id="stepUp" type="button" title="Next step" aria-label="Next step">+</BUTTON>
+      <SPAN id="stepValue">6</SPAN>
+    </SPAN>
+
+    <LABEL><INPUT id="showConstruction" type="checkbox" checked> show auxiliary construction</LABEL>
+    <LABEL><INPUT id="showPrevious" type="checkbox" checked> show auxiliary construction of earlier steps</LABEL>
+    <LABEL><INPUT id="showPreviousPoints" type="checkbox" checked> show points of earlier steps</LABEL>
+    <LABEL><INPUT id="showLabels" type="checkbox" checked> show point labels</LABEL>
+    <LABEL><INPUT id="labelObjects" type="checkbox"> label geometric objects and radii of the current step</LABEL>
+    <LABEL><INPUT id="showRotor" type="checkbox" checked> show rotor-stepped vertices</LABEL>
+    <LABEL><INPUT id="showCompass" type="checkbox" checked> show compass chord-stepping circles</LABEL>
+
+    <DIV class="muted">
+      Scroll to zoom about the cursor, drag to pan, double-click to reset the view.
+    </DIV>
+  </DIV>
+
+  <DIV id="opsResize" title="Drag to resize; double-click to reset"></DIV>
+  <DIV id="ops">
+    <DIV class="legend">
+      <b>ℝ(2,0,2) operations</b> (ganja syntax in brackets)<br>
+      <span class="tex">e_0^2 = e_3^2 = 0,\ e_1^2 = e_2^2 = 1</span>; PGA2d is the subalgebra of <span class="tex">e_0, e_1, e_2</span>.
+      Every step works in this algebra (the graph is drawn by converting to CGA2d, for display only).<br>
+      <span class="tex">\wedge</span> outer product (<code>^</code>) &nbsp;
+      <span class="tex">\langle X, Y\rangle</span>: <span class="tex">X \wedge Y = \langle X, Y\rangle\, e_{0123}</span> &nbsp;
+      <span class="tex">X^{*}</span> PGA2d dual &nbsp;
+      <span class="tex">\tilde R</span> reverse (<code>~R</code>)<br>
+      Point, a 2-blade: <span class="tex">\hat P(x,y) = (e_{12} + x\,e_{20} + y\,e_{01}) + \big(y^2 e_0 - xy\,e_1 + (x^2-y)\,e_2\big)\wedge e_3</span>;
+      <span class="tex">\pi(\hat P)</span> is its PGA2d point, and <span class="tex">{\uparrow}</span> lifts a PGA2d point back.<br>
+      Line: <span class="tex">L = \ell \wedge e_3</span>, with <span class="tex">\ell(L)</span> the PGA2d line.
+      Through two points: <span class="tex">(\pi(A) \vee \pi(B)) \wedge e_3</span>, the PGA2d join. Two lines cross at <span class="tex">{\uparrow}(\ell(L_1) \wedge \ell(L_2))</span>.<br>
+      Conic: <span class="tex">Ax^2 + Bxy + Cy^2 + Dx + Ey + F \leftrightarrow A\,e_{01} + B\,e_{02} + C\,e_{12} + F\,e_{03} + D\,e_{13} + (A+E)\,e_{23}</span>,
+      with <span class="tex">\langle X, \hat P(x, y)\rangle = Q(x, y)</span>: incidence is one outer product.<br>
+      <span class="tex">\sigma(\hat P)</span>: the point circle <span class="tex">\lvert x - p\rvert^2 = 0</span>, linear in <span class="tex">\hat P</span>, so <span class="tex">\langle \sigma(\hat P_1), \hat P_2\rangle = \lvert p_1 - p_2\rvert^2</span>.<br>
+      Circle centred at C with radius |P₁P₂|: <span class="tex">\sigma(C) - \langle \sigma(P_1), P_2\rangle\, e_{03}</span>; <span class="tex">e_{03}</span>, the constant conic 1, plays the part of <span class="tex">n_\infty</span>.<br>
+      Meet <span class="tex">T = X \vee Y</span> of lines and circles: their pencil <span class="tex">X + \lambda Y</span>.
+      <span class="tex">\operatorname{line}(T)</span>: its line, <span class="tex">A_Y X - A_X Y</span> for two circles (the radical axis).<br>
+      <span class="tex">\operatorname{split}(T)</span>: the points of <span class="tex">\operatorname{line}(T)</span> on the pencil, <span class="tex">\langle X, \hat P(p_0 + t\,d)\rangle = 0</span>, a quadratic in <span class="tex">t</span>.<br>
+      Rotor: <span class="tex">R = (\pi(V_0) - \pi(V_1))^{*}\, \ell(L_x)</span>, a PGA2d rotor; <span class="tex">\hat V_{k+1} = {\uparrow}(R\, \pi(\hat V_k)\, \tilde R)</span>.
+      (<span class="tex">R \hat P \tilde R</span> is a 2-blade, but not the lift of the rotated point: the lift depends on the parabola <span class="tex">y = x^2/4</span>, which a rotation moves.)<br>
+      Conic through five points: <span class="tex">(\hat P_1 \wedge \dots \wedge \hat P_5)^{\star}</span>, the dual with bivectors as the vectors of <span class="tex">\mathbb{R}^{3,3}</span>.
+      The pencil <span class="tex">\mathcal{P} + \lambda\,\hat C</span> holds the 2-blades with <span class="tex">(\mathcal{P} + \lambda\,\hat C)^{\wedge 2} = 0</span>: <span class="tex">\mathcal{P}</span> itself (<span class="tex">\lambda = 0</span>) and <span class="tex">m_1</span>, drawn, another conic through the four points.<br>
+      Orange points: centres of the step's circles. Ringed points: the points of the step's pairs (violet) and of the conics' meet (pink).<br>
+      Names: <span class="tex">C_X(P)</span> circle centred X through P, <span class="tex">C_X(\lvert PQ\rvert)</span> with radius |PQ|,
+      <span class="tex">K_M</span> Carlyle circle, <span class="tex">\mathcal{P}</span> parabola, <span class="tex">L_{AB}</span> line, <span class="tex">B_{AB}</span> bisector,
+      <span class="tex">T</span> pencil of a line or circle with a circle, <span class="tex">Q_4</span> pencil of two conics, <span class="tex">\hat V_k</span> rotor-stepped vertex.<br>
+      See <a href="articles/description%20of%20conics%20in%20Cl(2,0,2).md">the note on this model</a>.
+    </DIV>
+    <DIV id="opsSteps"></DIV>
+  </DIV>
+
+<SCRIPT SRC="circle_division/colors.js"></SCRIPT>
+<SCRIPT SRC="circle_division/graph_view.js"></SCRIPT>
+<SCRIPT SRC="circle_division/numeric.js"></SCRIPT>
+<SCRIPT SRC="circle_division/construction_core.js"></SCRIPT>
+<SCRIPT SRC="circle_division/pga2d_conics.js"></SCRIPT>
+<SCRIPT SRC="circle_division/r202_constructions.js"></SCRIPT>
+<SCRIPT SRC="circle_division/cga2d_towers.js"></SCRIPT>
+<SCRIPT SRC="circle_division/cubic_towers.js"></SCRIPT>
+<SCRIPT SRC="circle_division/construction_view.js"></SCRIPT>
+<SCRIPT SRC="circle_division/r202_display.js"></SCRIPT>
+<SCRIPT SRC="circle_division/ops_resize.js"></SCRIPT>
+<SCRIPT>
+// Every construction step works in ℝ(2,0,2), PGA2d with a second null vector
+// e3 (see circle_division/r202_constructions.js). CGA2d is created only to
+// draw the scene with ganja's conformal graph (r202_display.js).
+const PC = Algebra({ metric: [0, 1, 1, 0], graded: false, baseType: Float64Array });
+const CGA2 = Algebra({ p: 3, q: 1, baseType: Float64Array });
+const K = PC.inline(CircleDivision.r202)();
+const G = CircleDivision.r202Conics(K, PC.inline(CircleDivision.pgaConics)());
+const divisions = { ...PC.inline(CircleDivision.cga2dTowers)()(K), ...PC.inline(CircleDivision.cubicTowers)()(K, G) };
+const display = CGA2.inline(CircleDivision.r202Display)()(K);
+CGA2.inline(CircleDivision.view)()(K, divisions, { display, scale: 0.75 });
+</SCRIPT>

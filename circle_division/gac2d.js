@@ -65,5 +65,14 @@ CircleDivision.gac = () => {
   // Is P̂ on X (or in the span X represents)? Relative size of P̂ ∧ X.
   const offBy = (P, X) => (P ^ X).Length / (normalize(P).Length * X.Length);
 
-  return { ni, nm, nt, o, om, ot, I, up, normalize, coords, conicThrough, fromCGA2, toCGA2, conicFromDual, meet, incidence, offBy };
+  // LaTeX for the towers' operation trace, in this model (pga2d_conics.js
+  // has the same fields).
+  const tex = {
+    conicThrough: (lhs, names) => lhs + " = " + names.join(" \\wedge ") + " \\wedge \\bar o_{-} \\wedge \\bar o_{\\times}",
+    fromCGA2: (lhs, cgaName) => lhs + " = \\iota\\big(" + cgaName + "^{*}\\big)\\, I",
+    meet: (lhs, a, b, M, note) => [lhs + " = " + a + " \\vee " + b + " \\qquad \\text{" + note + "}"],
+    fourPoints: "grade 6: four points"
+  };
+
+  return { name: "GAC", ni, nm, nt, o, om, ot, I, up, normalize, coords, conicThrough, fromCGA2, toCGA2, conicFromDual, meet, incidence, offBy, tex };
 };

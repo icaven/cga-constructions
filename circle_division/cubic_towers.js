@@ -1,11 +1,22 @@
 // Towers for divisions that need cubics: the regular 7-, 9-, 13- and 19-gon,
 // and by mirroring the 14-, 18-, 26- and 38-gon. Compass and straightedge
-// work in CGA2d; the conic steps work in GAC.
+// work in the construction model K; the conic steps work in a conic model G.
 //
-//   const divisions = CGA2.inline(CircleDivision.cubicTowers)()(K, G);
+//   const divisions = Alg.inline(CircleDivision.cubicTowers)()(K, G);
 //
-// K is CircleDivision.cga2d run in CGA2d; G is CircleDivision.gac run in
-// GAC (ℝ(5,3)). See gac2d.js for how CGA2d sits inside GAC.
+// Run through K's algebra (Alg). The pages combine them as:
+//
+//   gac-polygons.html         K = CircleDivision.cga2d in CGA2d,
+//                             G = CircleDivision.gac in GAC (ℝ(5,3); see
+//                             gac2d.js for how CGA2d sits inside it);
+//   r202-polygons.html        K = CircleDivision.r202 and G =
+//                             CircleDivision.r202Conics, both in ℝ(2,0,2), so
+//                             that no step uses CGA2d.
+//
+// G gives up, conicThrough, meet and incidence, and either conicFromDual and
+// toCGA2 (through CGA2d coefficients) or fromK and toK (when K's circles are
+// already G's conics); the LaTeX for its operations is in G.tex, and G.name
+// names the model in step titles.
 //
 // Descartes' method for any cubic t³ + a t² + b t + c = 0. On the parabola
 // y = x², a circle x² + y² + D x + E y + F = 0 cuts out
@@ -40,7 +51,17 @@ CircleDivision.cubicTowers = () => (K, G) => {
   // CGA2d coefficients [e1, e2, e3, e4] of a vector, and back.
   const coeffs = s => [s[1], s[2], s[3], s[4]];
   const vector = c => c[0]*1e1 + c[1]*1e2 + c[2]*1e3 + c[3]*1e4;
-  const fromGAC = P => normalize(vector(G.toCGA2(P)));
+  // Between the constructions and the conic model: through CGA2d
+  // coefficients, unless the model says otherwise (in ℝ(2,0,2) the
+  // construction's circles are already conics: G.fromK, G.toK).
+  const fromConic = P => G.toK ? G.toK(P) : normalize(vector(G.toCGA2(P)));
+  const toConic = X => G.fromK ? G.fromK(X) : G.conicFromDual(coeffs(!X));
+  // A conic model's point taken back to the construction, as LaTeX: π into
+  // CGA2d, unless the model words it otherwise (G.tex.toK).
+  const backTex = (lhs, rhs, note, big) => G.tex.toK ? G.tex.toK(lhs, rhs)
+    : lhs + " = \\pi" + (big ? "\\big(" + rhs + "\\big)" : "(" + rhs + ")") + (note ? " \\qquad \\text{" + note + "}" : "");
+  // A reflection of X in the line L, as LaTeX, in K's model.
+  const reflectionTex = K.reflectionTex || ((L, X) => L + "^{*}\\, " + X + "\\, " + L + "^{*}");
 
   // ---------------------------------------------------------------------------
   // Compass helpers
@@ -76,9 +97,9 @@ CircleDivision.cubicTowers = () => (K, G) => {
     const Pm2 = given(-2, 4, "P_{-2}"), Pm1 = given(-1, 1, "P_{-1}"), P2 = given(2, 4, "P_{2}");
     const pts = [[-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4]];
     const P = named(G.conicThrough(...pts.map(p => G.up(...p))), "\\mathcal{P}");
-    record("\\mathcal{P} = \\hat P_{-2} \\wedge \\hat P_{-1} \\wedge \\hat O \\wedge \\hat S \\wedge \\hat P_{2} \\wedge \\bar o_{-} \\wedge \\bar o_{\\times}");
+    [].concat(G.tex.conicThrough("\\mathcal{P}", ["\\hat P_{-2}", "\\hat P_{-1}", "\\hat O", "\\hat S", "\\hat P_{2}"])).forEach(record);
     record("\\hat P(t, t^2) \\wedge \\mathcal{P} = 0 \\ \\text{for all } t\\text{: the parabola } y = x^2");
-    // Drawn from the GAC object: the zero set of (P̂(x, y) ∧ 𝒫)/I, traced over
+    // Drawn from the conic object: the zero set of (P̂(x, y) ∧ 𝒫)/I, traced over
     // |x|, |y| < 6.4, far enough for the 26- and 38-gons' circles.
     const f = N.quadraticFit(G.incidence(P));
     const curve = N.contour(f, 6.4, 640).map(([a, b]) => [point(...a), point(...b)]);
@@ -88,20 +109,20 @@ CircleDivision.cubicTowers = () => (K, G) => {
   const parabolaLabel = { name: "𝒫", at: point(-1.55, 2.1), color: curveColor };
 
   // The point of 𝒫 above the point Gx of the x-axis: the vertical through Gx,
-  // carried into GAC, meets 𝒫 once (and again at infinity), so splitting
+  // carried into the conic model, meets 𝒫 once (and again at infinity), so splitting
   // that meet is linear.
   const aboveOnParabola = (F, par, Gx, n) => {
     const vert = perpendicularAt(F, Gx, F.xAxis, "x", "L_{" + nameOf(Gx) + "}");
-    const Lhat = named(G.conicFromDual(coeffs(!vert.line)), "\\hat L_{" + nameOf(Gx) + "}");
-    record(nameOf(Lhat) + " = \\iota\\big(" + nameOf(vert.line) + "^{*}\\big)\\, I");
+    const Lhat = named(toConic(vert.line), "\\hat L_{" + nameOf(Gx) + "}");
+    record(G.tex.fromCGA2(nameOf(Lhat), nameOf(vert.line)));
     const pairHat = named(G.meet(par.P, Lhat), "\\hat T_{" + nameOf(Gx) + "}");
-    record(nameOf(pairHat) + " = \\mathcal{P} \\vee " + nameOf(Lhat) + " \\qquad \\text{one point, and one at infinity}");
+    G.tex.meet(nameOf(pairHat), "\\mathcal{P}", nameOf(Lhat), pairHat, "one point, and one at infinity").forEach(record);
     const lin = N.polyFit(t => G.incidence(Lhat)(t, t*t), 2);
     const t = -lin[0] / lin[1];
     const Phat = G.up(t, t*t);
     record("\\hat P(t, t^2) \\wedge " + nameOf(Lhat) + " = 0 \\iff t = " + t.toFixed(6) + " \\qquad \\text{(linear)}");
-    const P = named(fromGAC(Phat), n);
-    record(nameOf(P) + " = \\pi\\big(\\hat P(t, t^2)\\big)");
+    const P = named(fromConic(Phat), n);
+    record(backTex(nameOf(P), "\\hat P(t, t^2)", "", true));
     return { P, vert };
   };
 
@@ -109,7 +130,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
   // The Descartes step
   // ---------------------------------------------------------------------------
 
-  // The circle at M through P_a (a point of 𝒫), carried into GAC; its meet
+  // The circle at M through P_a (a point of 𝒫), carried into G; its meet
   // with 𝒫 is four points: P_a and the roots of the cubic. Returns the root
   // spec.root ("largest", "middle" or "smallest") as the point X of 𝒫.
   //
@@ -117,10 +138,18 @@ CircleDivision.cubicTowers = () => (K, G) => {
   //         t, as LaTeX), cubicTex, root }
   const descartes = (par, M, Pa, spec) => {
     const circle = circleCenterThrough(M, Pa);
-    const C = named(G.conicFromDual(coeffs(!circle)), "\\hat C_{" + nameOf(M) + "}");
-    record(nameOf(C) + " = \\iota\\big(" + nameOf(circle) + "^{*}\\big)\\, I \\qquad \\text{the same circle, as a GAC conic}");
+    const C = named(toConic(circle), "\\hat C_{" + nameOf(M) + "}");
+    record(G.tex.fromCGA2(nameOf(C), nameOf(circle)) + " \\qquad \\text{the same circle, as a " + G.name + " conic}");
     const Q4 = named(G.meet(par.P, C), spec.quad);
-    record(spec.quad + " = \\mathcal{P} \\vee " + nameOf(C) + " \\qquad \\text{grade 6: four points}");
+    G.tex.meet(spec.quad, "\\mathcal{P}", nameOf(C), Q4, G.tex.fourPoints).forEach(record);
+    // Further conics of the meet, where the model has them: in ℝ(2,0,2), the
+    // 2-blades of the pencil 𝒫 + λĈ other than 𝒫 and Ĉ, which pass through
+    // the same four points. They are drawn with the parabola.
+    const extras = (G.extraBlades ? G.extraBlades(Q4) : []).map((B, i) => {
+      const name = "m_{" + (i + 1) + "}";
+      record(name + " \\wedge \\hat P = 0 \\ \\text{also at the four points (drawn)}");
+      return N.contour(N.quadraticFit(G.incidence(B)), 6.4, 640);
+    });
     // split₄: the points P̂(t, t²) of 𝒫 that also lie on Ĉ. P_a is one of
     // them; the other three are the roots of the cubic.
     const quartic = N.polyFit(t => G.incidence(C)(t, t*t), 4).map((c, i, a) => c / a[4]);
@@ -134,7 +163,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
     const roots = N.realRoots(cubic);
     const t = spec.root === "largest" ? roots[2] : spec.root === "middle" ? roots[1] : roots[0];
     const Xhat = G.up(t, t*t);
-    const X = named(fromGAC(Xhat), spec.name);
+    const X = named(fromConic(Xhat), spec.name);
     record("\\hat " + spec.name + " = \\hat P(t, t^2),\\ t = " + t.toFixed(6) + " \\ \\text{(" + spec.root + " root of the cubic)}");
     // Why numerically: splitting Q₄ is solving a cubic, as splitting a pair is
     // taking a square root. A closed form does not avoid it: with three real
@@ -143,16 +172,26 @@ CircleDivision.cubicTowers = () => (K, G) => {
     record("\\operatorname{split}_4 \\text{ needs a root of a cubic instead}");
     record("\\text{(three real roots: Cardano takes complex cube roots,}");
     record("\\text{e.g. } \\sqrt[3]{e^{2\\pi i/3}} = e^{2\\pi i/9}\\text{, which is trisection)}");
-    record(spec.name + " = \\pi(\\hat " + spec.name + ") \\qquad \\text{back to CGA2d}");
+    record(backTex(spec.name, "\\hat " + spec.name, "back to CGA2d", false));
+    // Each further conic is labelled at a point of it in view, away from the
+    // four points.
+    const quadPoints = [[a, a*a], ...roots.map(r => [r, r*r])];
+    const extraLabels = extras.map((segs, i) => {
+      const inView = segs.map(sg => sg[0]).filter(([x, y]) => Math.abs(x) < 3.5 && y > -1.5 && y < 5);
+      const clearance = ([x, y]) => Math.min(...quadPoints.map(([u, v]) => Math.hypot(x - u, y - v)));
+      const best = inView.reduce((b, q) => (b === null || clearance(q) > clearance(b)) ? q : b, null);
+      return best && { name: "m" + "₁₂"[i], at: point(best[0] + 0.05, best[1] + 0.05), color: curveColor };
+    }).filter(l => l);
+    const curves = extras.length ? [...par.curve, ...extras.flat().map(([p, q]) => [point(...p), point(...q)])] : par.curve;
     return {
       X, Xhat, Q4,
       objects: {
-        lines: [], circles: [circle], pointPairs: [], curves: par.curve,
+        lines: [], circles: [circle], pointPairs: [], curves,
         points: [{ p: X, label: spec.label }],
         // The meet's four points; it is named just below X.
         quads: [{ name: spec.quad, points: [Pa, ...roots.map(r => r === t ? X : point(r, r*r))],
                   at: point(t + 0.05, t*t - 0.3) }],
-        labels: [parabolaLabel]
+        labels: [parabolaLabel, ...extraLabels]
       }
     };
   };
@@ -169,7 +208,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
     const { O, xAxis } = F;
     beginOps();
     const mir = mirror(X, O, F.V0, { image: "X′", pair: "T_{X}", line: "L_{XX'}" });
-    record("\\text{equivalently } X' = L_x^{*}\\, X\\, L_x^{*} \\qquad \\text{reflection in the x-axis}");
+    record("\\text{equivalently } X' = " + reflectionTex("L_x", "X") + " \\qquad \\text{reflection in the x-axis}");
     const foot = pointOfLines(mir.line, xAxis, spec.mirror ? "H0" : "H");
     const points = [{ p: mir.image, label: "X′" }, { p: foot, label: spec.mirror ? "H0" : "H" }];
     const circles = [...mir.circles], pairs = [mir.pair];
@@ -178,7 +217,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
       const around = circleCenterThrough(O, foot);
       const back = intersect(xAxis, around, "T_{H_0}");
       H = otherThan(back.points, foot, "H");
-      record("\\text{equivalently } H = L_y^{*}\\, H_0\\, L_y^{*} \\qquad \\text{reflection in the y-axis}");
+      record("\\text{equivalently } H = " + reflectionTex("L_y", "H_0") + " \\qquad \\text{reflection in the y-axis}");
       circles.push(around);
       pairs.push(back.pair);
       points.push({ p: H, label: "H" });
@@ -208,7 +247,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
     return {
       par,
       step: {
-        title: "Given: the parabola y = x² through five points, a GAC conic (Descartes' method for cubics)",
+        title: "Given: the parabola y = x² through five points, a " + G.name + " conic (Descartes' method for cubics)",
         ...endOps(),
         objects: { lines: [], circles: [], pointPairs: [], curves: par.curve, labels: [parabolaLabel],
                    points: [{ p: par.S, label: "S" }, ...par.extra] }
@@ -253,7 +292,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
     const Pa = spec.through === "S" ? g.par.S : F.O;
     const d = descartes(g.par, cen.M, Pa, { quad: "Q_{4}", name: "X", label: "X", knownTex: spec.knownTex, cubicTex: spec.cubicTex, root: spec.root });
     steps.push({
-      title: "The circle at M through " + spec.through + " meets the parabola in four points (a GAC meet); X is the " + spec.root + " root",
+      title: "The circle at M through " + spec.through + " meets the parabola in four points (a " + G.name + " meet); X is the " + spec.root + " root",
       ...endOps(), check: { Xhat: d.Xhat, Q4: d.Q4 }, objects: d.objects
     });
 
@@ -317,7 +356,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
     const above = aboveOnParabola(F, g.par, Gm.point, "P_{a}");
     const Pa = above.P;
     steps.push({
-      title: "Pₐ = (−η, η²): the vertical through G (bisecting G⁻G⁺) meets the parabola at Pₐ (a GAC meet)",
+      title: "Pₐ = (−η, η²): the vertical through G (bisecting G⁻G⁺) meets the parabola at Pₐ (a " + G.name + " meet)",
       ...endOps(),
       objects: { lines: [above.vert.line], circles: above.vert.circles, pointPairs: above.vert.pairs,
                  curves: g.par.curve, labels: [parabolaLabel],
@@ -355,7 +394,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
     const root = twice ? "smallest" : "largest";
     const d = descartes(g.par, M, Pa, { quad: "Q_{4}", name: "X", label: "X", knownTex: "-\\eta", cubicTex: "t^3 - \\eta t^2 - t + \\eta - 1", root });
     steps.push({
-      title: "The circle at M through Pₐ meets the parabola in four points (a GAC meet); X is the " + root + " root",
+      title: "The circle at M through Pₐ meets the parabola in four points (a " + G.name + " meet); X is the " + root + " root",
       ...endOps(), check: { Xhat: d.Xhat, Q4: d.Q4 }, objects: d.objects
     });
 
@@ -406,7 +445,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
     // P_a = (-η, η²): X1 mirrored in the y-axis.
     beginOps();
     const mirY = mirror(d1.X, O, A, { image: "P_{a}", pair: "T_{X_1}", line: "L_{X_1P_a}" });
-    record("\\text{equivalently } P_{a} = L_y^{*}\\, X_{1}\\, L_y^{*}");
+    record("\\text{equivalently } P_{a} = " + reflectionTex("L_y", "X_{1}"));
     steps.push({
       title: "Pₐ = (−η, η²): the circles at O and A through X₁ meet again at its mirror image in the y-axis",
       ...endOps(),

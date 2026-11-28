@@ -93,6 +93,29 @@ CircleDivision.numeric.quadraticFit = f => {
   return (x, y) => q[0]*x*x + q[1]*x*y + q[2]*y*y + q[3]*x + q[4]*y + q[5];
 };
 
+// The vector orthogonal to the k rows of a k × (k+1) matrix: entry j is
+// (-1)^j times the determinant of the matrix without column j, so that each
+// row's dot product with it is a determinant with a repeated row, zero.
+CircleDivision.numeric.cofactorVector = rows => {
+  const det = M => {
+    const A = M.map(r => r.slice()), n = A.length;
+    let d = 1;
+    for (let c = 0; c < n; c++) {
+      let p = c;
+      for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      if (A[p][c] === 0) return 0;
+      if (p !== c) { [A[c], A[p]] = [A[p], A[c]]; d = -d; }
+      d *= A[c][c];
+      for (let r = c + 1; r < n; r++) {
+        const k = A[r][c] / A[c][c];
+        for (let j = c; j < n; j++) A[r][j] -= k * A[c][j];
+      }
+    }
+    return d;
+  };
+  return rows[0].map((_, j) => (j % 2 ? -1 : 1) * det(rows.map(r => r.filter((_, i) => i !== j))));
+};
+
 // Divide the polynomial c (c0 first) by (t - r).
 CircleDivision.numeric.deflate = (c, r) => {
   const out = [];

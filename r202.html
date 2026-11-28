@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compass Constructions in ℝ(2,0,2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ganja.js@1.0.204/ganja.js"></script>
+<link rel="stylesheet" href="explainer.css">
+</head>
+<body>
+
+<header class="col">
+  <div class="eyebrow">PGA2D plus one null vector · ganja.js</div>
+  <h1>Compass constructions with conics as bivectors</h1>
+  <p class="byline">Ian Cavén, with Claude Opus 5.5 · <time datetime="2026-11-27">2026-11-27</time></p>
+  <p class="lede">
+    Projective geometric algebra handles the straightedge in the plane but has no circles. Conformal geometric algebra
+    adds two vectors to get them. This page adds one, keeps the algebra four-dimensional, and finds every conic, not
+    only circles, among its bivectors. That is enough to build the same regular polygons as the
+    <a href="index.html">CGA page</a>, from the 17-gon by Carlyle circles to the 7-, 9-, 13- and 19-gons by Descartes' parabola.
+  </p>
+  <p>
+    The algebra is <span class="m">\mathbb{R}(2,0,2)</span>: PGA2D's <span class="m">e_0, e_1, e_2</span> and one more vector
+    <span class="m">e_3</span>, with <span class="m">e_0^2 = e_3^2 = 0</span> and <span class="m">e_1^2 = e_2^2 = 1</span>. A point
+    becomes a 2-blade, a conic becomes a bivector, and a point lies on a conic when their outer product vanishes. The
+    straightedge is PGA2D's, the compass is a bivector built from a distance, and two circles meet on a line of their <a href="#pencils">pencil</a>.
+  </p>
+  <p>
+    As on the CGA page, every construction starts from two given points, <span class="m">O</span> and
+    <span class="m">V_0</span>, coordinates are read only to choose a point of an intersection, and each demo step lists the
+    operations it ran. The derivations are in <a href="articles/description%20of%20conics%20in%20Cl(2,0,2).md">the note on this
+    model</a>; this page assumes the geometric algebra of <a href="index.html#primer">section 1 of the CGA page</a>.
+  </p>
+  <nav class="toc" aria-label="Contents">
+    <div class="eyebrow">Contents</div>
+    <ol>
+      <li><a href="#why">Why bivectors</a></li>
+      <li><a href="#points">Points as chords of a twisted cubic</a></li>
+      <li><a href="#conics">Conics as bivectors</a></li>
+      <li><a href="#dictionary">The ℝ(2,0,2) dictionary</a></li>
+      <li><a href="#parabola">Conics beyond circles</a></li>
+      <li><a href="#polygons">The polygons</a></li>
+      <li><a href="#theory">What can be constructed</a></li>
+      <li><a href="#compare">Compared with CGA and GAC</a></li>
+    </ol>
+    <p class="toc-extra"><a href="#references">References</a> · <a href="#further-reading">Further reading</a></p>
+  </nav>
+</header>
+
+<main>
+<section class="col" id="why">
+  <h2><span class="no">1</span>Why bivectors</h2>
+  <p>
+    In PGA2D (<span class="m">\mathbb{R}(2,0,1)</span>, with <span class="m">e_0^2 = 0</span>) the line
+    <span class="m">ax + by + c = 0</span> is the vector <span class="m">a\,e_1 + b\,e_2 + c\,e_0</span> and the point
+    <span class="m">(x, y)</span> is the bivector <span class="m">e_{12} + x\,e_{20} + y\,e_{01}</span>. The outer product of two
+    lines is the point where they cross, the regressive product <span class="m">\vee</span> of two points is the line through
+    them, and a point lies on a line when <span class="m">p \wedge \ell = 0</span>. Rotations are rotors. What PGA2D lacks
+    is the compass.
+  </p>
+  <p>
+    CGA gets circles by giving each point a fourth coordinate <span class="m">\tfrac12(x^2 + y^2)</span>, so that a circle,
+    whose equation is linear in <span class="m">1, x, y, x^2 + y^2</span>, becomes a vector. A general conic
+  </p>
+  <div class="md">A x^2 + B xy + C y^2 + D x + E y + F = 0</div>
+  <p>
+    has six coefficients, though, and a vector of a four-dimensional space has only four. GAC (<a class="cite"
+    href="#ref-gac">Hrdina, Návrat and Vašík, 2018</a>) solves this by going to eight dimensions. But the bivectors of a
+    four-dimensional space already form a six-dimensional space, the right size, and the outer product of two bivectors is
+    a multiple of the pseudoscalar,
+  </p>
+  <div class="md">X \wedge Y = \langle X, Y\rangle\, e_{0123},</div>
+  <p>
+    a symmetric pairing that needs no metric. So in <span class="m">\mathbb{R}(2,0,2)</span> a conic can be a bivector
+    <span class="m">\mathcal C</span>, a point a bivector <span class="m">\hat P</span> whose six coefficients are the six
+    monomials of its coordinates, and incidence the outer product: <span class="m">\langle \mathcal C, \hat P\rangle</span>
+    is the conic's equation evaluated at the point.
+  </p>
+</section>
+
+<section class="col" id="points">
+  <h2><span class="no">2</span>Points as chords of a twisted cubic</h2>
+  <p>
+    Which bivector should a point be? Fix the parabola <span class="m">K: y = x^2/4</span>. Its tangent at
+    <span class="m">(2t, t^2)</span> is the line <span class="m">y = tx - t^2</span>, the PGA2D vector
+    <span class="m">L_t = e_2 - t\,e_1 + t^2 e_0</span>, and lifting these tangents with the new vector,
+  </p>
+  <div class="md">c(t) = L_t + t^3 e_3,</div>
+  <p>
+    traces a twisted cubic in <span class="m">\mathbb{P}^3</span> (see <a href="#figure-2">Figure 2</a> below). Every point <span class="m">(x, y)</span> of the plane lies on
+    two tangents of <span class="m">K</span>, with parameters <span class="m">s, t</span> where <span class="m">s + t = x</span> and
+    <span class="m">st = y</span>: real outside <span class="m">K</span>, complex conjugates inside it. The point's lift is the
+    chord of the cubic through <span class="m">c(s)</span> and <span class="m">c(t)</span>,
+  </p>
+  <div class="md">\begin{aligned} \hat P(x, y) &= \frac{c(s)\wedge c(t)}{t - s} \\ &= \big(e_{12} + x\,e_{20} + y\,e_{01}\big) + \big(y^2 e_0 - xy\,e_1 + (x^2 - y)\,e_2\big)\wedge e_3 . \end{aligned}</div>
+  <p>
+    The right-hand side is a polynomial in <span class="m">x, y</span>, so the lift is real for every point, inside
+    <span class="m">K</span> too. Three things can be read off it.
+  </p>
+  <ul>
+    <li><span class="m">\hat P\wedge\hat P = 0</span>: the lift is a 2-blade, a line of <span class="m">\mathbb{P}^3</span>.</li>
+    <li>Its part without <span class="m">e_3</span> is the PGA2D point <span class="m">(x, y)</span> itself; call it
+      <span class="m">\pi(\hat P)</span> (<a href="#dictionary">section 4</a> uses it, with the lift <span class="m">\uparrow</span> back).</li>
+    <li>The part with <span class="m">e_3</span> is a PGA2D line through that point. A bivector
+      <span class="m">p + \ell\wedge e_3</span> is a 2-blade exactly when <span class="m">p\wedge\ell = 0</span>, so every lifted
+      point is a point together with a line through it.</li>
+  </ul>
+  <p>
+    <a href="#figure-1">Figures 1</a> and <a href="#figure-2">2</a> show the same point twice: in the plane, with its tangents to <span class="m">K</span>, and in
+    <span class="m">\mathbb{P}^3</span>, where the plane's lines are points of the floor <span class="m">e_3 = 0</span> and
+    <span class="m">\hat P</span> is a chord of the cubic above them.
+  </p>
+</section>
+
+<figure class="widget col" id="figure-1" aria-label="Interactive figure: a point and its two tangents to K">
+  <div class="wframe" id="w-lift"></div>
+  <figcaption>
+    <b>Figure 1.</b> Drag P. The green parabola is <span class="m">K: y = x^2/4</span>; outside it, the two tangents from P
+    touch <span class="m">K</span> at <span class="m">(2s, s^2)</span> and <span class="m">(2t, t^2)</span>. The grey line is the
+    <span class="m">e_3</span> part of <span class="m">\hat P</span>, which passes through P. Inside <span class="m">K</span>
+    the tangents are complex, but <span class="m">\hat P</span> stays real.
+    <output id="w-lift-out" class="readout"></output>
+  </figcaption>
+</figure>
+
+<figure class="widget col" id="figure-2" aria-label="Interactive figure: the lift of P in projective 3-space">
+  <div class="wframe" id="w-lift3d"></div>
+  <figcaption>
+    <b>Figure 2.</b> The same P in <span class="m">\mathbb{P}^3</span>, driven by Figure 1. The floor,
+    <span class="m">e_3 = 0</span>, holds PGA2D vectors, the lines of <a href="#figure-1">Figure 1</a>'s plane; drawing each line at its pole with
+    respect to <span class="m">K</span>, a linear change of coordinates, makes the floor that plane, with
+    <span class="m">K</span>, P, its tangents and the grey line as in <a href="#figure-1">Figure 1</a>. The twisted cubic <span class="m">c(t)</span>
+    rises above <span class="m">K</span> to height <span class="m">t^3</span> (scaled) over the touch point of
+    <span class="m">L_t</span>. The chord <span class="m">\hat P</span> (purple) joins <span class="m">c(s)</span> and
+    <span class="m">c(t)</span> above P's touch points; its shadow, the light blue line, is where the lines through P land,
+    the polar of P, and it crosses the floor at the grey point, the pole of the grey line. Inside <span class="m">K</span>
+    there are no real tangents and the chord misses the cubic, but it stays real.
+    So <span class="m">\hat P</span> is a line here, not a point, and its two parts are drawn on the floor:
+    <span class="m">\pi(\hat P)</span>, the PGA2D point P, is the chord's shadow, the polar of P, and the
+    <span class="m">e_3</span> part <span class="m">\ell</span> is the grey point where the chord crosses the floor, the pole
+    of the grey line. The blue dot is Figure 1's P, copied onto the floor; the dashed segment joins it to its polar,
+    parallel to <span class="m">K</span>'s axis, ending at the midpoint of P's touch points when they are real. P lies on
+    its polar only when it is on <span class="m">K</span>, where the chord touches the cubic.
+    The arrows at <span class="m">O</span> mark <span class="m">x</span> and <span class="m">y</span>, as in
+    <a href="#figure-1">Figure 1</a>, and the height, the <span class="m">e_3</span> coefficient.
+    Drag in this view to turn it; drag P in <a href="#figure-1">Figure 1</a> to move it.
+  </figcaption>
+</figure>
+
+<section class="col" id="conics">
+  <h2><span class="no">3</span>Conics as bivectors</h2>
+  <p>
+    With the lift fixed, the conic <span class="m">Q(x, y) = Ax^2 + Bxy + Cy^2 + Dx + Ey + F</span> is the bivector
+  </p>
+  <div class="md">\begin{aligned} \mathcal C &= A\,e_{01} + B\,e_{02} + C\,e_{12} + F\,e_{03} + D\,e_{13} + (A + E)\,e_{23}, \\
+    \mathcal C\wedge\hat P(x, y) &= Q(x, y)\, e_{0123} . \end{aligned}</div>
+  <p>
+    Every bivector is a conic (up to scale), degenerate ones included, and a point lies on it exactly when
+    <span class="m">\mathcal C\wedge\hat P = 0</span>.
+  </p>
+  <p>
+    The <span class="m">A + E</span> comes from the lift's coordinates, not from the conic. In
+    <span class="m">\mathcal C\wedge\hat P</span>, each coefficient of <span class="m">\mathcal C</span> multiplies the lift's
+    coefficient on the complementary pair of indices, and the lift's <span class="m">e_{23}</span> coefficient is
+    <span class="m">x^2 - y</span>, not <span class="m">x^2</span>. So <span class="m">A\,e_{01}</span> contributes
+    <span class="m">A(x^2 - y)</span>, and an extra <span class="m">A</span> on <span class="m">e_{23}</span>, which pairs with the
+    lift's <span class="m">y</span>, restores <span class="m">Ax^2</span>. Some such mixing is unavoidable: the lift must be a
+    2-blade, so its coefficients satisfy the Plücker relation <span class="m">p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} = 0</span>,
+    and no pairing of the six monomials <span class="m">1, x, y, x^2, xy, y^2</span> into three products makes it hold
+    (<span class="m">1\cdot xy = x\cdot y</span> leaves <span class="m">x^2\cdot y^2</span> over). A different
+    <span class="m">K</span> moves the mixing elsewhere, but cannot remove it. The conics with no <span class="m">e_{23}</span>
+    term ignore the <span class="m">x^2 - y</span> coordinate, and Descartes' parabola <span class="m">y = x^2</span>, where it
+    vanishes, is the single basis 2-blade <span class="m">e_{01} = e_0\wedge e_1</span>. In PGA2D terms
+    <span class="m">e_0</span> is the line at infinity and <span class="m">e_1</span> the y-axis, so <span class="m">e_{01}</span> is
+    the line of <span class="m">\mathbb{P}^3</span> made of the plane's vertical lines, and a point lies on
+    <span class="m">y = x^2</span> exactly when its chord meets that line.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Conic</th><th>Equation</th><th>Bivector</th></tr></thead>
+      <tbody>
+        <tr><td>Circle of radius <span class="m">r</span> about <span class="m">O</span></td><td><span class="m">x^2 + y^2 - r^2 = 0</span></td><td><span class="m">e_{01} + e_{12} - r^2 e_{03} + e_{23}</span></td></tr>
+        <tr><td>Hyperbola</td><td><span class="m">xy - 1 = 0</span></td><td><span class="m">e_{02} - e_{03}</span></td></tr>
+        <tr><td>Descartes' parabola</td><td><span class="m">x^2 - y = 0</span></td><td><span class="m">e_{01}</span></td></tr>
+        <tr><td>The parabola <span class="m">K</span></td><td><span class="m">x^2 - 4y = 0</span></td><td><span class="m">e_{01} - 3e_{23}</span></td></tr>
+        <tr><td>Line <span class="m">\ell: Dx + Ey + F = 0</span></td><td>(with the line at infinity)</td><td><span class="m">(D\,e_1 + E\,e_2 + F\,e_0)\wedge e_3 = \ell\wedge e_3</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A line of the plane is its own PGA2D vector wedged with <span class="m">e_3</span>, and incidence with it reduces to
+    PGA2D's <span class="m">p\wedge\ell = 0</span>. The self-pairing
+    <span class="m">\langle \mathcal C, \mathcal C\rangle = 2(A^2 + AE - BD + CF)</span> tells which conics are 2-blades
+    themselves: every line, and also Descartes' parabola <span class="m">y = x^2</span> (<span class="m">A = 1, E = -1</span>),
+    but not <span class="m">K</span>.
+  </p>
+</section>
+
+<section class="col" id="dictionary">
+  <h2><span class="no">4</span>The ℝ(2,0,2) dictionary</h2>
+  <p>
+    Each compass-and-straightedge step of the CGA page has a counterpart here. The demo's helpers implement exactly these,
+    with the same names as the CGA helpers, so the same construction code runs on either algebra.
+  </p>
+
+  <h3>Between ℝ(2,0,2) and PGA2D</h3>
+  <p>
+    Several steps work in PGA2D, the subalgebra of <span class="m">e_0, e_1, e_2</span>, and three maps move between it and
+    the four-dimensional algebra: <span class="m">\pi</span> takes a lifted point to its PGA2D point, its part without
+    <span class="m">e_3</span>; <span class="m">{\uparrow}</span> lifts a PGA2D point; and <span class="m">\ell</span> takes a line
+    <span class="m">L = \ell(L)\wedge e_3</span> to its PGA2D line,
+  </p>
+  <div class="md">\begin{aligned}
+    \pi(\hat P) &= e_{12} + x\,e_{20} + y\,e_{01},\\
+    {\uparrow}\big(w\,e_{12} + X e_{20} + Y e_{01}\big) &= \hat P\big(X/w,\ Y/w\big),\\
+    \ell\big(c\,e_{03} + a\,e_{13} + b\,e_{23}\big) &= a\,e_1 + b\,e_2 + c\,e_0 .
+  \end{aligned}</div>
+  <p>
+    <span class="m">\pi</span> is a projection: it is linear, it keeps <span class="m">p</span> in
+    <span class="m">X = p + \ell\wedge e_3</span>, and it sends every line <span class="m">\ell\wedge e_3</span> to zero. On a line of
+    <span class="m">\mathbb{P}^3</span> it is central projection from the point <span class="m">e_3</span> onto the floor
+    <span class="m">e_3 = 0</span>, which in <a href="#figure-2">Figure 2</a> is the vertical shadow: <span class="m">\pi(\hat P)</span> is
+    the shadow of the chord <span class="m">\hat P</span>. It is not a metric projection, since <span class="m">e_3</span> is null.
+  </p>
+  <p>
+    <span class="m">{\uparrow}</span> undoes <span class="m">\pi</span>, <span class="m">{\uparrow}(\pi(\hat P)) = \hat P</span>, but it is not
+    linear: it normalizes the point to <span class="m">w = 1</span> first, and the lift is quadratic in
+    <span class="m">x, y</span>. So a PGA2D computation on points, a meet or a rotation, is lifted again at the end.
+  </p>
+
+  <h3>Straightedge: PGA2D</h3>
+  <p>
+    The line through two points is the PGA2D join of their points, and two lines cross at the PGA2D meet of their lines,
+    lifted:
+  </p>
+  <div class="md">L_{AB} = \big(\pi(A)\vee\pi(B)\big)\wedge e_3, \qquad P = {\uparrow}\big(\ell(L_1)\wedge\ell(L_2)\big).</div>
+
+  <h3>Compass: a point circle and a distance</h3>
+  <p>
+    The point circle <span class="m">\lvert x - p\rvert^2 = 0</span> of a point is linear in its lift, because
+    <span class="m">\lvert p\rvert^2 = x^2 + y^2</span> is a sum of the lift's coefficients
+    (<span class="m">y + y^2 + (x^2 - y)</span>). Call this linear map <span class="m">\sigma</span>; on coefficients
+    <span class="m">X_{ij}</span> of a bivector <span class="m">X</span>,
+  </p>
+  <div class="md">\sigma(X) = X_{12}\,(e_{01} + e_{12} + e_{23}) + (X_{01} + X_{03} + X_{23})\,e_{03} + 2X_{02}\,e_{13} - 2X_{01}\,e_{23}.</div>
+  <p>
+    Pairing a point circle with a point evaluates it there, so a squared distance is a pairing, and the circle centred at
+    <span class="m">C</span> with radius <span class="m">\lvert P_1P_2\rvert</span> follows:
+  </p>
+  <div class="md">\langle\sigma(\hat P_1), \hat P_2\rangle = \lvert p_1 - p_2\rvert^2, \qquad
+    C_C(\lvert P_1P_2\rvert) = \sigma(\hat C) - \langle\sigma(\hat P_1), \hat P_2\rangle\, e_{03}.</div>
+  <p>
+    This is CGA's <span class="m">\big(C + (P_1\cdot P_2)\,n_\infty\big)^{*}</span> term for term: <span class="m">\sigma(\hat C)</span>
+    plays the point <span class="m">C</span>, the pairing plays <span class="m">-2P_1\cdot P_2</span>, and
+    <span class="m">e_{03}</span>, the constant conic 1, plays <span class="m">n_\infty</span>. As <span class="m">n_\infty</span>
+    and <span class="m">n_o</span> carry the Euclidean metric in CGA, <span class="m">\sigma</span> carries it here; it is built
+    from <span class="m">x^2 + y^2</span>.
+  </p>
+  <p>
+    The difference matters. In CGA the metric is the inner product, so the compass is made of the algebra's own
+    operations, and a versor that moves the given points moves every circle and meet with them: constructing and then
+    moving gives the same as moving and then constructing. Here <span class="m">\sigma</span> cannot be made from products
+    alone, even with the metric of <span class="m">e_1, e_2</span>: <span class="m">e_0</span> is orthogonal to every vector, so
+    no product with fixed elements removes a factor <span class="m">e_0</span>, and <span class="m">\sigma(e_{02}) = 2e_{13}</span>
+    does. With the dual allowed as well, as PGA2D's join uses it, every linear map becomes expressible, so what sets
+    <span class="m">\sigma</span> apart is not its form but its symmetry: the maps that act on the model
+    (<a href="#compare">section 8</a>) preserve <span class="m">\wedge</span> and the pairing, so incidence moves with them,
+    but not distance, so a compass construction does not. In return the metric can be exchanged without touching the rest:
+    the point circles of <span class="m">x^2 - y^2</span>, also linear in the lift, give Minkowski circles instead, and
+    those of <span class="m">x^2</span> alone the Galilean plane's. <a href="#figure-3">Figure 3</a> has a menu to swap them.
+  </p>
+</section>
+
+<figure class="widget col" id="figure-3" aria-label="Interactive figure: the compass as a bivector, for a chosen metric">
+  <div class="widget-controls">
+    <label>Point circle:
+      <select id="w-compass-metric">
+        <option value="euclidean" selected>Euclidean, x² + y²</option>
+        <option value="minkowski">Minkowski, x² − y²</option>
+        <option value="galilean">Galilean, x²</option>
+      </select>
+    </label>
+  </div>
+  <div class="wframe" id="w-compass"></div>
+  <figcaption>
+    <b>Figure 3.</b> Drag C, A and B, and choose the metric. The orange curve is the bivector
+    <span class="m">\sigma(\hat C) - \langle\sigma(\hat A), \hat B\rangle\, e_{03}</span>, drawn from its coefficients,
+    with <span class="m">\sigma</span> the point circle of the chosen form <span class="m">\alpha x^2 + \beta y^2</span>, which
+    is linear in the lift for every <span class="m">\alpha, \beta</span>. Euclidean: circles. Minkowski: rectangular
+    hyperbolas, opening left and right when A and B are spacelike (<span class="m">\Delta x^2 &gt; \Delta y^2</span>), up and
+    down when they are timelike, and the light cone of C (grey) when they are lightlike. Galilean: a pair of vertical
+    lines, since the distance is then <span class="m">\lvert\Delta x\rvert</span>. Only <span class="m">\sigma</span>
+    changes; the pairing, the meets and the straightedge stay the same.
+    <output id="w-compass-out" class="readout"></output>
+  </figcaption>
+</figure>
+
+<section class="col primer-cont">
+  <h3 id="pencils">Meets: pencils</h3>
+  <p>
+    Two curves <span class="m">X, Y</span>, as bivectors, span a <em>pencil</em>: the conics <span class="m">X + \lambda Y</span>
+    for every <span class="m">\lambda</span>, with <span class="m">Y</span> itself at <span class="m">\lambda = \infty</span>. Since
+  </p>
+  <div class="md">\langle X + \lambda Y, \hat P\rangle = \langle X, \hat P\rangle + \lambda\,\langle Y, \hat P\rangle,</div>
+  <p>
+    every member passes through every common point of <span class="m">X</span> and <span class="m">Y</span>, and through any
+    other point of the plane passes exactly one member. Two conics share four points, counting complex ones and those at
+    infinity, and the conics through four points in general position form exactly one pencil, so the pencil holds what the
+    meet should: here it is the meet <span class="m">T = X\vee Y</span>, as the point pair is in CGA
+    (<a href="#figure-4">Figure 4</a>). Two circles' pencil holds a line, the member without the
+    <span class="m">x^2 + y^2</span> terms,
+  </p>
+  <div class="md">\operatorname{line}(T) = A_Y X - A_X Y \qquad (A_X, A_Y \text{ the } e_{01} \text{ coefficients of } X, Y),</div>
+  <p>
+    their radical axis; for a line and a circle it is the line. The pair's points are where that line meets the curve: with
+    <span class="m">p_0</span> the line's point nearest <span class="m">O</span> and <span class="m">d</span> its direction,
+    <span class="m">\langle X, \hat P(p_0 + t\,d)\rangle = 0</span> is a quadratic in <span class="m">t</span>, and
+    <span class="m">\operatorname{split}(T)</span> solves it with one square root. A negative discriminant means the objects do
+    not meet, as <span class="m">T\cdot T &lt; 0</span> does in CGA. Bisectors and mirror lines are radical axes: the
+    circles about <span class="m">A</span> through <span class="m">B</span> and about <span class="m">B</span> through
+    <span class="m">A</span> have the perpendicular bisector as <span class="m">\operatorname{line}(T)</span>.
+  </p>
+</section>
+
+<figure class="widget col" id="figure-4" aria-label="Interactive figure: the pencil of two curves">
+  <div class="widget-controls">
+    <label>Curves:
+      <select id="w-pencil-curves">
+        <option value="circles" selected>two circles</option>
+        <option value="parabola">a circle and the parabola y = x²</option>
+      </select>
+    </label>
+    <label>λ: <input id="w-pencil-lambda" type="range" min="-4" max="4" step="0.05" value="0.5"></label>
+  </div>
+  <div class="wframe" id="w-pencil"></div>
+  <figcaption>
+    <b>Figure 4.</b> Drag the points. <span class="m">X</span> (orange) is the circle about C₁ through P₁, and
+    <span class="m">Y</span> (green) the circle about C₂ through P₂, or the parabola <span class="m">y = x^2</span>; both are
+    scaled so their <span class="m">x^2</span> coefficient is 1. The grey curves are members <span class="m">X + \lambda Y</span> of
+    their pencil, and the purple one is the member for the slider's <span class="m">\lambda</span>. Every member passes through
+    the common points (dark). For two circles, <span class="m">\lambda = -1</span> is the line of the pencil (blue), the radical
+    axis, and it is there even when the circles do not meet. With the parabola there is no line in the pencil, and up to four
+    real common points.
+    <output id="w-pencil-out" class="readout"></output>
+  </figcaption>
+</figure>
+
+<section class="col primer-cont">
+  <h3>Rotors: PGA2D, then lift again</h3>
+  <p>
+    The rotor taking <span class="m">V_0</span> to <span class="m">V_1</span> about <span class="m">O</span> is a PGA2D rotor, the
+    product of the reflections in the x-axis and in the line through <span class="m">O</span> perpendicular to
+    <span class="m">V_0V_1</span>. That second line is the PGA2D dual of the ideal point <span class="m">\pi(V_0) - \pi(V_1)</span>:
+  </p>
+  <div class="md">R = \big(\pi(V_0) - \pi(V_1)\big)^{*}\,\ell(L_x), \qquad \hat V_{k+1} = {\uparrow}\big(R\,\pi(\hat V_k)\,\tilde R\big).</div>
+  <p>
+    The rotor acts on the PGA2D point, which is then lifted again. <span class="m">R\hat P\tilde R</span> is still a 2-blade,
+    but it is the chord of the <em>rotated</em> cubic, not the lift of the rotated point: the lift is built on
+    <span class="m">K</span>, and a rotation moves <span class="m">K</span>. Section 8 says which maps do act on lifts directly.
+  </p>
+</section>
+
+<aside class="col legend-box" id="legend-dictionary" aria-label="The dictionary at a glance">
+  <h3>The dictionary at a glance</h3>
+  <dl class="dict">
+    <dt>Point</dt><dd><span class="m">\hat P(x, y)</span>, a 2-blade; <span class="m">\pi(\hat P)</span> its PGA2D point.</dd>
+    <dt>Line through A, B</dt><dd><span class="m">(\pi(A)\vee\pi(B))\wedge e_3</span>.</dd>
+    <dt>Circle</dt><dd><span class="m">\sigma(\hat C) - \langle\sigma(\hat P_1), \hat P_2\rangle\, e_{03}</span>.</dd>
+    <dt>On</dt><dd><span class="m">X\wedge\hat P = 0</span>.</dd>
+    <dt>Meet</dt><dd>the pencil <span class="m">X + \lambda Y</span>; <span class="m">\operatorname{line}(T)</span> its line;
+      <span class="m">\operatorname{split}(T)</span> its points, by a square root.</dd>
+    <dt>Lines cross</dt><dd><span class="m">\uparrow(\ell(L_1)\wedge\ell(L_2))</span>.</dd>
+    <dt>Rotor</dt><dd><span class="m">\uparrow(R\,\pi(\hat V)\,\tilde R)</span>, a PGA2D rotor.</dd>
+  </dl>
+</aside>
+
+<section class="col" id="parabola">
+  <h2><span class="no">5</span>Conics beyond circles</h2>
+  <p>
+    Circles are not special here: every conic is a bivector, so Descartes' parabola needs no second algebra. The conic
+    through five points is the bivector whose pairing with each of them vanishes. Pair the five lifts with the six basis
+    bivectors <span class="m">E_j</span>; the signed <span class="m">5\times 5</span> minors of that matrix are the conic's
+    coefficients,
+  </p>
+  <div class="md">\mathcal C_j = (-1)^j \det\big(\langle\hat P_i, E_k\rangle\big)_{k \ne j},</div>
+  <p>
+    since pairing <span class="m">\mathcal C</span> with any <span class="m">\hat P_i</span> gives a determinant with a repeated row.
+    With the bivectors taken as the vectors of <span class="m">\mathbb{R}^{3,3}</span>, this is the dual of
+    <span class="m">\hat P_1\wedge\dots\wedge\hat P_5</span> there; in the four-dimensional algebra it is a small linear solve,
+    where GAC needs one outer product.
+  </p>
+</section>
+
+<figure class="widget col" id="figure-5" aria-label="Interactive figure: the conic through five points">
+  <div class="wframe" id="w-conic"></div>
+  <figcaption>
+    <b>Figure 5.</b> Drag the five points. The curve is the bivector <span class="m">\mathcal C</span> from the minors, drawn
+    where <span class="m">\langle\mathcal C, \hat P(x, y)\rangle = 0</span>. The readout gives its type and whether it is a
+    2-blade.
+    <output id="w-conic-out" class="readout"></output>
+  </figcaption>
+</figure>
+
+<section class="col primer-cont">
+  <h3>Two conics meet in a pencil too</h3>
+  <p>
+    The meet of the parabola <span class="m">\mathcal P</span> and a circle <span class="m">\hat C</span> is again their pencil,
+    now with four common points (the second choice in <a href="#figure-4">Figure 4</a>). Its 2-blades solve
+  </p>
+  <div class="md">(\mathcal P + \lambda\hat C)\wedge(\mathcal P + \lambda\hat C) = 0 \iff
+    \langle\mathcal P, \mathcal P\rangle + 2\lambda\langle\mathcal P, \hat C\rangle + \lambda^2\langle\hat C, \hat C\rangle = 0,</div>
+  <p>
+    a quadratic in <span class="m">\lambda</span>. As lines of <span class="m">\mathbb{P}^3</span>, a point lies on both conics exactly
+    when its chord meets both of those lines. Since <span class="m">y = x^2</span> is a 2-blade, <span class="m">\lambda = 0</span> is
+    always one root; the demo draws the other, <span class="m">m_1</span>, a second conic through the same four points (for the
+    7-gon, the ellipse <span class="m">x^2 + 3y^2 + 3x - 10y + 3 = 0</span>). The four points themselves are found as in GAC:
+    along the parabola, <span class="m">\langle\hat C, \hat P(t, t^2)\rangle = 0</span> is Descartes' quartic, and its known root
+    leaves the cubic to solve.
+  </p>
+</section>
+
+<section class="col" id="polygons">
+  <h2><span class="no">6</span>The polygons</h2>
+  <p>
+    The demo runs the CGA page's constructions unchanged, the Carlyle towers for the 3-, 4-, 5-, 6-, 15- and 17-gons and
+    Descartes' method for the 7-, 9-, 13- and 19-gons and their doubles, on <span class="m">\mathbb{R}(2,0,2)</span> helpers. Every
+    point it constructs agrees with the CGA2D and GAC constructions to nine decimals (617 points over the fourteen
+    polygons), and none of its recorded operations uses CGA. The graph itself is drawn with ganja's conformal renderer, by
+    converting each element for display only.
+  </p>
+  <p>
+    The 17-gon shows the dictionary at work: each Carlyle circle is <span class="m">\sigma(\hat M) - \langle\sigma(\hat M), \hat A\rangle e_{03}</span>,
+    each bisector is the line of a pencil, and each root is a split. For the 7-gon, step 4 shows the parabola, the circle and
+    <span class="m">m_1</span> through their four common points.
+  </p>
+</section>
+
+<aside class="col legend-box" id="legend-demo" aria-label="Legend for the demo panel">
+  <h3>Reading the demo panel</h3>
+  <p>The panel lists each step's operations in the notation of section 4, plus:</p>
+  <dl class="dict">
+    <dt>Given points</dt><dd><span class="m">O = \hat P(0, 0)</span>; <span class="m">\hat P(t, t^2)</span> runs along the parabola <span class="m">\mathcal P</span>.</dd>
+    <dt>Pencils</dt><dd><span class="m">T</span> the pencil of a line or circle with a circle; <span class="m">Q_4</span> that of two conics,
+      with its <span class="m">\lambda</span> for unit-size members.</dd>
+    <dt>Five points</dt><dd><span class="m">(\hat P_1\wedge\dots\wedge\hat P_5)^{\star}</span>, the dual in <span class="m">\mathbb{R}^{3,3}</span> by minors.</dd>
+    <dt>Rings</dt><dd>The points of the current step's pairs (violet) and of the conics' meet (pink) are ringed.</dd>
+  </dl>
+</aside>
+
+<figure class="demo wide" id="figure-6" aria-label="Live demo: regular polygons in R(2,0,2)">
+  <div class="frame"><button type="button" class="close" hidden>Close</button><iframe src="r202-polygons.html#n17" title="Regular polygons in R(2,0,2)" loading="lazy"></iframe></div>
+  <figcaption>
+    <span><b>Figure 6.</b> Demo · <span class="m">\mathbb{R}(2,0,2)</span>. Opens on the 17-gon; choose any of the fourteen polygons,
+      step through the construction, and read the recorded operations on the right. Zoom out for the parabola's larger circles.</span>
+    <span class="actions"><button type="button" class="expand">Full screen</button> <a href="r202-polygons.html#n17">Open page</a></span>
+  </figcaption>
+</figure>
+
+<section class="col" id="theory">
+  <h2><span class="no">7</span>What can be constructed</h2>
+  <p>
+    Every step of a compass-and-straightedge construction has an <span class="m">\mathbb{R}(2,0,2)</span> form (section 4), and each
+    gives the same point as the classical step. So this algebra constructs every regular polygon that compass and straightedge do,
+    exactly the Gauss–Wantzel list <span class="m">n = 2^k p_1\cdots p_m</span> with distinct Fermat primes
+    <span class="m">p_i \in \{3, 5, 17, 257, 65537\}</span> (<a class="cite" href="#ref-gauss">Gauss, 1801</a>;
+    <a class="cite" href="#ref-wantzel">Wantzel, 1837</a>). The 17-gon is in the demo; the 257- and 65537-gons would need only
+    longer Carlyle towers, which neither this demo nor the CGA one implements.
+  </p>
+  <p>
+    Unlike CGA2D, the same algebra also holds the conic. With the parabola's meet, compass and straightedge reach towers of square
+    and cube roots, and so, as in GAC, the regular polygons of an angle trisector (<a class="cite" href="#ref-gleason">Gleason,
+    1988</a>): <span class="m">n = 2^r 3^s p_1\cdots p_k</span> with distinct Pierpont primes <span class="m">p_i = 2^u 3^v + 1 &gt; 3</span>.
+    The 11-gon stays out of reach, since <span class="m">2\cos\frac{2\pi}{11}</span> needs a quintic and two conics meet in at most
+    four points.
+  </p>
+  <p>
+    Constructing, here as on the CGA page, means computing points with these operations: a split takes a square root, as CGA's
+    does, and the four points of a conic meet take a root of a cubic, found numerically as in GAC.
+  </p>
+</section>
+
+<section class="col" id="compare">
+  <h2><span class="no">8</span>Compared with CGA and GAC</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>CGA2D, <span class="m">\mathbb{R}^{3,1}</span></th><th>GAC, <span class="m">\mathbb{R}^{5,3}</span></th><th><span class="m">\mathbb{R}(2,0,2)</span></th></tr></thead>
+      <tbody>
+        <tr><td>Dimension</td><td>4</td><td>8</td><td>4</td></tr>
+        <tr><td>Point</td><td>null vector</td><td>null vector</td><td>2-blade (a chord of the cubic)</td></tr>
+        <tr><td>Curves</td><td>circles and lines</td><td>all conics</td><td>all conics, as bivectors</td></tr>
+        <tr><td>Incidence</td><td><span class="m">X\cdot s = 0</span></td><td><span class="m">\hat P\wedge\mathcal C = 0</span></td><td><span class="m">\hat P\wedge\mathcal C = 0</span>, no metric used</td></tr>
+        <tr><td>Squared distance</td><td><span class="m">-2P\cdot Q</span></td><td><span class="m">-2\hat P\cdot\hat Q</span></td><td><span class="m">\langle\sigma(\hat P), \hat Q\rangle</span></td></tr>
+        <tr><td>Conic through five points</td><td>(circles: three points, one outer product)</td><td>one outer product</td><td><span class="m">5\times 5</span> minors</td></tr>
+        <tr><td>Meet of two curves</td><td>a point pair</td><td>a point quadruple</td><td>a pencil</td></tr>
+        <tr><td>Maps acting on the model</td><td>conformal maps, as versors</td><td>similarities, as versors</td><td>projective maps fixing <span class="m">K</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The last row is the price of the small dimension. A Möbius map <span class="m">t \mapsto (\alpha t + \beta)/(\gamma t + \delta)</span>
+    of the cubic's parameter is a linear map of <span class="m">\mathbb{R}^4</span>, and its outermorphism moves lifts to lifts and
+    conics to conics. On the plane these are exactly the projective maps that preserve <span class="m">K</span>, for example
+    <span class="m">(x, y) \mapsto (x + 2a,\ y + ax + a^2)</span>. Euclidean translations and rotations do not preserve the pairing,
+    so they are not outermorphisms; the demo applies rotations to the PGA2D point and lifts again. With <span class="m">K</span>
+    chosen as the unit circle instead, the maps acting on the model would be the motions of the hyperbolic plane in the
+    Beltrami–Klein model.
+  </p>
+  <p>
+    Among those are the rotations about <span class="m">O</span> and the reflections in lines through <span class="m">O</span>,
+    the Euclidean motions that fix the circle, and a compass construction moves with exactly these
+    (<a href="#figure-7">Figure 7</a>). No <span class="m">K</span> does better: a translation fixes no nondegenerate conic, so
+    in this model a compass construction can move with at most the rotations and reflections about one point, where CGA's
+    versors give it every Euclidean motion. For constructing points this does not matter, since every step gives the same
+    points whatever maps act on the model. It would matter only for moving a finished construction as a whole instead of
+    recomputing it. The one place the polygons come close is rotor stepping about <span class="m">O</span>: with
+    <span class="m">K</span> the unit circle, the rotations could act on the lifts directly, instead of on
+    <span class="m">\pi(\hat P)</span> lifted again, and give the same vertices.
+  </p>
+  <p>
+    In return, incidence never uses the metric: <span class="m">e_3</span> could as well square to <span class="m">\pm 1</span>.
+    The metric enters only through <span class="m">\sigma</span> and through PGA2D's rotors.
+  </p>
+  <p>
+    The lift itself is a choice, and it does not change what is constructed. Any lift is a linear change of coordinates on
+    the monomials, <span class="m">\hat P = M\,m(x, y)</span> with <span class="m">m = (1, x, y, x^2, xy, y^2)</span>, and a
+    conic's bivector changes by the dual matrix, so <span class="m">\langle\mathcal C, \hat P\rangle</span> stays the conic's
+    equation and every constructed point is the same for any lift, or any <span class="m">K</span>. What the choice does change
+    is how the steps are described: the formula for <span class="m">\sigma</span>; the PGA2D shortcuts, which work because
+    this lift's part without <span class="m">e_3</span> is the PGA2D point; and which conics are 2-blades (here every line and
+    <span class="m">y = x^2</span>), since <span class="m">\langle\cdot,\cdot\rangle</span> is set by <span class="m">K</span>.
+    So the 2-blades of a pencil depend on it too, and the conic <span class="m">m_1</span> that the demo draws at a four-point
+    meet is a genuine conic through the four points, but one chosen by <span class="m">K</span>, not by the problem.
+  </p>
+  <p>
+    The choice of <span class="m">K</span> also sets the geometry of the maps that act on the model: they are the projective
+    maps fixing <span class="m">K</span>, the motions of the hyperbolic plane inside <span class="m">K</span> and of the de Sitter
+    plane outside it. Every real conic is projectively equivalent to every other, so each choice gives the same geometry,
+    drawn in a different picture. <a href="#figure-7">Figure 7</a> draws the lift for three choices, with the maps fixing each.
+  </p>
+</section>
+
+<figure class="widget col" id="figure-7" aria-label="Interactive figure: the lift for a chosen conic K, and the maps fixing K">
+  <div class="widget-controls">
+    <label>K:
+      <select id="w-k-choice">
+        <option value="parabola" selected>parabola y = x²/4</option>
+        <option value="circle">unit circle</option>
+        <option value="hyperbola">hyperbola x² − y² = 1</option>
+      </select>
+    </label>
+    <label>P:
+      <select id="w-k-side">
+        <option value="outside" selected>outside K</option>
+        <option value="inside">inside K</option>
+      </select>
+    </label>
+    <label><span id="w-k-slider-label">a</span>: <input id="w-k-move" type="range" min="-1" max="1" step="0.01" value="0"></label>
+  </div>
+  <div class="wframe" id="w-k3d"></div>
+  <figcaption>
+    <b>Figure 7.</b> The lift of <a href="#figure-2">Figure 2</a> for a chosen <span class="m">K</span>. As there, the floor is
+    the plane, each line drawn at its pole with respect to <span class="m">K</span>; <span class="m">K</span> is green, and the
+    twisted cubic of its tangents rises above it. P's chord is purple, its shadow, the polar of P, blue, and it crosses the
+    floor at the grey point. The slider moves P by the maps fixing <span class="m">K</span>, a Möbius map of the cubic's
+    parameter: P runs along the dashed orbit, a level set of <span class="m">K</span>'s equation, and its chord moves with it,
+    by the outermorphism of a linear map of <span class="m">\mathbb{R}^4</span> (the readout checks this). Outside
+    <span class="m">K</span>, P has two real tangents and its chord meets the cubic; inside, none. Inside
+    <span class="m">K</span> these maps are hyperbolic motions whatever <span class="m">K</span> is: for the circle, the
+    Beltrami–Klein model, rotations about <span class="m">O</span> with circles as orbits; for the parabola, motions along
+    horocycles; for the hyperbola, translations along a line, with equidistant curves as orbits. The constructions use the
+    parabola; any <span class="m">K</span> gives the same constructed points. The orange circle is a compass's circle about
+    P, Euclidean, of fixed radius; the dashed magenta curve is the same circle about P's starting point, carried by the map.
+    They agree only when the map is a Euclidean motion, the circle's rotations: the parabola's and the hyperbola's maps
+    distort it, which is why a compass construction does not move with them (<a href="#dictionary">section 4</a>). Drag in
+    this view to turn it.
+    <output id="w-k-out" class="readout"></output>
+  </figcaption>
+</figure>
+
+<section class="col" id="references">
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref-gauss">Carl Friedrich Gauss, <i>Disquisitiones Arithmeticae</i> (1801), section VII: the Gauss periods and the
+      constructibility of the 17-gon.</li>
+    <li id="ref-wantzel">Pierre L. Wantzel, “Recherches sur les moyens de reconnaître si un problème de géométrie peut se
+      résoudre avec la règle et le compas,” <i>Journal de Mathématiques Pures et Appliquées</i> 2 (1837), 366–372.
+      <a href="https://www.numdam.org/item/JMPA_1837_1_2__366_0/">Numdam</a>.</li>
+    <li id="ref-gleason">Andrew M. Gleason, “Angle Trisection, the Heptagon, and the Triskaidecagon,”
+      <i>The American Mathematical Monthly</i> 95 (1988), 185–194.
+      <a href="https://doi.org/10.1080/00029890.1988.11971989">doi:10.1080/00029890.1988.11971989</a>.</li>
+    <li id="ref-descartes">René Descartes, <i>La Géométrie</i> (1637), book III: cubic and quartic equations solved with a
+      parabola and a circle.</li>
+    <li id="ref-gac">Jaroslav Hrdina, Aleš Návrat and Petr Vašík, “Geometric Algebra for Conics,”
+      <i>Advances in Applied Clifford Algebras</i> 28 (2018), article 66.
+      <a href="https://doi.org/10.1007/s00006-018-0879-2">doi:10.1007/s00006-018-0879-2</a>.</li>
+    <li id="ref-ganja">Steven De Keninck, <i>ganja.js</i>, a geometric algebra library for JavaScript, used for every figure
+      on this page. <a href="https://github.com/enkimute/ganja.js">github.com/enkimute/ganja.js</a>.</li>
+  </ol>
+</section>
+
+<section class="col" id="further-reading">
+  <h2>Further reading</h2>
+  <p>
+    <a href="index.html">Compass constructions in conformal geometric algebra</a>, the CGA and GAC version of these
+    constructions, with a primer on geometric algebra. <a href="articles/description%20of%20conics%20in%20Cl(2,0,2).md">The note on
+    this model</a> derives the lift and the conic map, and the scripts in <code>verification/</code> check them, symbolically
+    and against the CGA and GAC constructions.
+  </p>
+</section>
+</main>
+
+<footer class="col">
+  The demo is the page <a href="r202-polygons.html">r202-polygons</a>; its construction helpers are
+  <code>circle_division/r202_constructions.js</code>, and the source is at
+  <a href="https://github.com/icaven/cga-constructions">github.com/icaven/cga-constructions</a>.
+  The demo's operations panel is recorded by the construction helpers as they run, so it always matches what was computed.
+  Every figure is drawn with <a class="cite" href="#ref-ganja">ganja.js</a>.
+</footer>
+
+<script src="circle_division/numeric.js"></script>
+<script src="circle_division/construction_core.js"></script>
+<script src="circle_division/pga2d_conics.js"></script>
+<script src="circle_division/r202_constructions.js"></script>
+<script src="circle_division/k_conics.js"></script>
+<script>
+  // Live figures. The geometry is computed in ℝ(2,0,2) (R: the construction
+  // helpers, G: the conic helpers); each figure is a ganja.js conformal 2D
+  // graph, which draws the results converted to CGA2D, with draggable points.
+  const PC = Algebra({ metric: [0, 1, 1, 0], graded: false, baseType: Float64Array });
+  const R = PC.inline(CircleDivision.r202)();
+  const G = PC.inline(CircleDivision.pgaConics)();
+  const N = CircleDivision.numeric;
+
+  // Figure 2: the lift of P in ℙ³, drawn with ganja.js's WebGL graph (in CGA3D,
+  // for display only) and driven by Figure 1 through window.r202LiftView(x, y).
+  //
+  // Chart: a point of ℝ⁴ with coefficients (e0, e1, e2, e3) = (c, a, b, h) is
+  // drawn at (u, v, H) = (-2a/b, c/b, h/b). The floor H = 0 holds the vectors
+  // a e1 + b e2 + c e0, the lines ax + by + c = 0 of Figure 1's plane, and this
+  // chart draws each line at its pole with respect to K: x² = 4y (the pole of
+  // (a, b, c) is (a, -c/2, -b/2), homogeneously). That is a linear change of
+  // coordinates, so lines of ℙ³ stay straight, and it makes the floor Figure 1's
+  // plane: the tangent L_t = e2 - t e1 + t² e0 lands on its touch point
+  // (2t, t²), the cubic c(t) becomes (2t, t², t³) above K, and the lines through
+  // P land on the polar of P, the line through its two touch points.
+  //
+  // The chord P̂ is spanned by c(s) + c(t) = (x² - 2y, -x, 2, x³ - 3xy) and
+  // (c(s) - c(t))/(s - t) = (x, -1, 0, x² - y), both real even when s, t are
+  // complex: with A the first over 2 and D the second, it is the line A + λD.
+  // Display: the floor horizontal (ganja draws with y up), height scaled.
+  Algebra(4, 1, () => {
+    const host = document.getElementById("w-lift3d");
+    if (host === null) return;
+    const ni = 1e4 + 1e5, no = 0.5*(1e5 - 1e4);
+    const p3 = (x, y, z) => no + x*1e1 + y*1e2 + z*1e3 + 0.5*(x*x + y*y + z*z)*ni;
+    // A point of Figure 1's plane at height H, and a vector (c, a, b, h) of ℝ⁴.
+    const atUV = (u, v, H) => p3(0.55*u, 0.22*H, -0.55*(v - 0.7));
+    const atVec = (c, a, b, h) => atUV(-2*a/b, c/b, h/b);
+    const hidden = p3(0, -100, 0), hiddenSegment = [hidden, hidden];
+    const state = { x: 0.8, y: -0.9 };
+
+    // The floor: a frame and the axes of Figure 1's plane.
+    const U = 3.4, V0 = -1.6, V1 = 3.2;
+    const frame = [[-U, V0], [U, V0], [U, V1], [-U, V1]];
+    const floorEdges = frame.map((q, i) => [atUV(q[0], q[1], 0), atUV(frame[(i + 1) % 4][0], frame[(i + 1) % 4][1], 0)]);
+    const axes = [[atUV(-U, 0, 0), atUV(U, 0, 0)], [atUV(0, V0, 0), atUV(0, V1, 0)]];
+
+    // A line au + bv + c = 0 of the floor, clipped to the frame.
+    const floorLine = (a, b, c) => {
+      const ends = [];
+      if (Math.abs(b) > 1E-9) [-U, U].forEach(u => { const v = -(a*u + c)/b; if (v >= V0 && v <= V1) ends.push([u, v]); });
+      if (Math.abs(a) > 1E-9) [V0, V1].forEach(v => { const u = -(b*v + c)/a; if (u > -U && u < U) ends.push([u, v]); });
+      return ends.length >= 2 ? [atUV(...ends[0], 0), atUV(...ends[1], 0)] : hiddenSegment;
+    };
+
+    // Fixed curves, as segments: K on the floor and the cubic above it.
+    const polyline = (f, a, b, n) => [...Array(n)].map((_, i) =>
+      [atUV(...f(a + (b - a)*i/n)), atUV(...f(a + (b - a)*(i + 1)/n))]);
+
+    // The two tangents from P, when real.
+    const roots = () => {
+      const { x, y } = state, d = x*x - 4*y;
+      return d >= 0 ? [(x - Math.sqrt(d))/2, (x + Math.sqrt(d))/2] : null;
+    };
+    const onCubic = i => () => { const r = roots(); return r === null ? hidden : atUV(2*r[i], r[i]*r[i], r[i]*r[i]*r[i]); };
+    const touch = i => () => { const r = roots(); return r === null ? hidden : atUV(2*r[i], r[i]*r[i], 0); };
+    const drop = i => () => { const r = roots(); return r === null ? hiddenSegment
+      : [atUV(2*r[i], r[i]*r[i], r[i]*r[i]*r[i]), atUV(2*r[i], r[i]*r[i], 0)]; };
+    // The tangent at (2t, t²): tx - y - t² = 0.
+    const tangent = i => () => { const r = roots(); return r === null ? hiddenSegment : floorLine(r[i], -1, -r[i]*r[i]); };
+
+    // Figure 1 on the floor: P and the grey line, the e3 part of P̂.
+    const P = () => atUV(state.x, state.y, 0);
+    const grey = () => { const { x, y } = state; return floorLine(-x*y, x*x - y, y*y); };
+    // The lines through P, drawn at their poles: the polar of P, xu - 2v - 2y = 0.
+    const polar = () => { const { x, y } = state; return floorLine(x, -2, -2*y); };
+    // The chord A + λD, and where it crosses the floor (the pole of the grey line).
+    const chordAt = l => {
+      const { x, y } = state;
+      return atVec((x*x - 2*y)/2 + l*x, -x/2 - l, 1, (x*x*x - 3*x*y)/2 + l*(x*x - y));
+    };
+    const chord = () => [chordAt(-1.9), chordAt(1.9)];
+    const pierce = () => {
+      const { x, y } = state, w = x*x - y;
+      return Math.abs(w) < 1E-3 ? hidden : atUV(2*x*y/w, y*y/w, 0);
+    };
+
+    // Axis arrows at O: x and y along the floor (Figure 1's axes) and e3, the
+    // height. Each arrow is a shaft and two head strokes; a label follows a
+    // zero-length segment at the tip, so it sits there.
+    const arrow = (tip, side) => {
+      const back = tip.map(c => 0.82*c);
+      return [[atUV(0, 0, 0), atUV(...tip)],
+              [atUV(...tip), atUV(...back.map((c, i) => c + side[i]))],
+              [atUV(...tip), atUV(...back.map((c, i) => c - side[i]))]];
+    };
+    const tipLabel = tip => [atUV(...tip.map(c => 1.12*c)), atUV(...tip.map(c => 1.12*c))];
+    const triad = [
+      ...arrow([1, 0, 0], [0, 0.09, 0]), tipLabel([1, 0, 0]), "x",
+      ...arrow([0, 1, 0], [0.09, 0, 0]), tipLabel([0, 1, 0]), "y",
+      ...arrow([0, 0, 2.4], [0.09, 0, 0]), tipLabel([0, 0, 2.4]), "e₃"
+    ];
+
+    // A dashed segment from P to its polar, parallel to K's axis: for a
+    // parabola it ends at (x, x²/2 - y), the midpoint of P's two touch points
+    // when they are real. WebGL lines have no dashes, so it is drawn as pieces.
+    const dashes = [...Array(12)].map((_, k) => () => {
+      const { x, y } = state, v1 = x*x/2 - y;
+      const at_ = f => atUV(x, y + f*(v1 - y), 0);
+      return [at_(k/12), at_((k + 0.55)/12)];
+    });
+
+    const scene = [
+      0x9aa3ad, ...floorEdges, ...axes,
+      0x333333, ...triad,
+      0x2e8b57, ...polyline(t => [2*t, t*t, 0], -1.75, 1.75, 70), "K",
+      0x17202e, ...polyline(t => [2*t, t*t, t*t*t], -1.6, 1.6, 90), "c(t)",
+      0xaaaaaa, grey,
+      0xb95600, tangent(0), tangent(1),
+      0x4a7fcf, polar, "lines through P",
+      0xc98a4a, drop(0), drop(1),
+      0xb95600, touch(0), touch(1), onCubic(0), "c(s)", onCubic(1), "c(t)",
+      0x7a3fb0, chord, "P̂",
+      0x888888, pierce,
+      0x2462b8, ...dashes,
+      0x2462b8, P, "P"
+    ];
+    try {
+      const canvas = this.graph(scene, { conformal: true, gl: true, grid: false, htmlText: true, h: 0.6, p: -0.4, z: 5.5,
+                                         lineWidth: 2.5, pointRadius: 1.3 });
+      canvas.style.width = "100%";
+      canvas.style.height = "380px";
+      canvas.style.display = "block";
+      host.appendChild(canvas);
+      window.r202LiftView = (x, y) => { state.x = x; state.y = y; canvas.update(scene); };
+      canvas.update(scene);
+    } catch (e) {
+      host.textContent = "This figure needs WebGL.";
+      console.warn("Figure 2 could not be drawn:", e);
+    }
+  });
+
+  // Figure 7: the lift for a chosen conic K, drawn like Figure 2, and the maps
+  // fixing K moving P and its chord. The geometry is circle_division/k_conics.js
+  // (tested by verification/check_k_conics.js); this draws it with ganja.js's
+  // WebGL graph (in CGA3D, for display only). Curves that change with K or the
+  // slider are fixed pools of segments, the unused ones hidden.
+  Algebra(4, 1, () => {
+    const host = document.getElementById("w-k3d");
+    if (host === null) return;
+    const KC = CircleDivision.kConics;
+    const ni = 1e4 + 1e5, no = 0.5*(1e5 - 1e4);
+    const p3 = (x, y, z) => no + x*1e1 + y*1e2 + z*1e3 + 0.5*(x*x + y*y + z*z)*ni;
+    const hidden = p3(0, -100, 0), hiddenSegment = [hidden, hidden];
+    const kMenu = document.getElementById("w-k-choice"), sideMenu = document.getElementById("w-k-side");
+    const slider = document.getElementById("w-k-move"), sliderLabel = document.getElementById("w-k-slider-label");
+    const kName = () => (kMenu && KC.Ks[kMenu.value]) ? kMenu.value : "parabola";
+    const K = () => KC.Ks[kName()];
+    const side = () => (sideMenu && sideMenu.value === "inside") ? "inside" : "outside";
+    const phi = () => slider ? Number(slider.value) : 0;
+
+    // Display per K: floor scale and centre, and height scale.
+    const look = { parabola: { sc: 0.55, cu: 0, cv: 0.7, hs: 0.22 }, circle: { sc: 0.85, cu: 0, cv: 0, hs: 0.45 },
+                   hyperbola: { sc: 0.55, cu: 0, cv: 0, hs: 0.25 } };
+    const at = (u, v, H) => { const d = look[kName()]; return p3(d.sc*(u - d.cu), d.hs*H, -d.sc*(v - d.cv)); };
+    // A chart point is drawn only inside the floor's frame (a little beyond)
+    // and below a height limit; a segment only if both ends are, and close.
+    const visible = q => {
+      if (q === null) return false;
+      const [u0, u1, v0, v1] = K().frame, mu = 0.25*(u1 - u0), mv = 0.25*(v1 - v0);
+      return q[0] > u0 - mu && q[0] < u1 + mu && q[1] > v0 - mv && q[1] < v1 + mv && Math.abs(look[kName()].hs*q[2]) < 1.8;
+    };
+    const polyline = qs => {
+      const out = [];
+      for (let i = 0; i + 1 < qs.length; i++) {
+        const a = qs[i], b = qs[i + 1];
+        if (visible(a) && visible(b) && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 0.8) out.push([at(...a), at(...b)]);
+      }
+      return out;
+    };
+    const pool = (segments, size) => [...Array(size)].map((_, i) => () => segments()[i] || hiddenSegment);
+    // t = tan θ covers the whole parameter line.
+    const ts = [...Array(600)].map((_, i) => Math.tan(-1.565 + 3.13*i/599));
+
+    // State: P, moved from its base point by the slider, and its σ = (s + t, st).
+    const P = () => KC.movePoint(K(), phi(), K()[side()]) || K()[side()];
+    const sig = () => KC.sigmaOf(K(), P());
+
+    // Fixed per K (recomputed on a change of K): frame, axes, K, the cubic.
+    let cacheKey = null, cache = {};
+    const fixed = () => {
+      if (cacheKey === kName()) return cache;
+      cacheKey = kName();
+      const [u0, u1, v0, v1] = K().frame, corners = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+      cache = {
+        frame: corners.map((c, i) => [at(...c, 0), at(...corners[(i + 1) % 4], 0)]),
+        axes: [[at(u0, 0, 0), at(u1, 0, 0)], [at(0, v0, 0), at(0, v1, 0)]],
+        K: polyline(ts.map(t => KC.touch(K(), t))),
+        cubic: polyline(ts.map(t => KC.cubic(K(), t)))
+      };
+      return cache;
+    };
+    // Cached on the state, since every slot of a pool asks for the whole list.
+    const memo = f => {
+      let key = null, value = null;
+      return () => {
+        const k = kName() + "|" + side() + "|" + phi();
+        if (k === key) return value;
+        key = k;
+        value = f();
+        return value;
+      };
+    };
+    // The orbit of the base point under the whole group (dashed).
+    const orbit = memo(() => {
+      const k = K(), [a, b] = k.slider, wide = kName() === "circle" ? [-Math.PI, Math.PI] : [3*a, 3*b];
+      const qs = [...Array(301)].map((_, i) => { const m = KC.movePoint(k, wide[0] + (wide[1] - wide[0])*i/300, k[side()]); return m ? [m[0], m[1], 0] : null; });
+      return polyline(qs).filter((_, i) => i % 2 === 0);
+    });
+    const chord = memo(() => { const s = sig(); return s ? polyline([...Array(161)].map((_, i) => KC.chordPoint(K(), s, -8 + 16*i/160))) : []; });
+    // The polar of P (the chord's shadow), clipped to the frame.
+    const shadow = () => {
+      const [a, b, c] = KC.polar(K(), P()), [u0, u1, v0, v1] = K().frame, ends = [];
+      if (Math.abs(b) > 1E-9) [u0, u1].forEach(u => { const v = -(a*u + c)/b; if (v >= v0 && v <= v1) ends.push([u, v]); });
+      if (Math.abs(a) > 1E-9) [v0, v1].forEach(v => { const u = -(b*v + c)/a; if (u > u0 && u < u1) ends.push([u, v]); });
+      return ends.length >= 2 ? [at(...ends[0], 0), at(...ends[1], 0)] : hiddenSegment;
+    };
+    // The compass's circle about P (Euclidean, fixed radius), and the same-size
+    // circle about the base point carried by the map (dashed): they coincide
+    // only when the map is a Euclidean motion.
+    const radius = { parabola: 0.45, circle: 0.3, hyperbola: 0.45 };
+    const circleAbout = c => [...Array(121)].map((_, i) => { const a = 2*Math.PI*i/120, r = radius[kName()];
+      return [c[0] + r*Math.cos(a), c[1] + r*Math.sin(a)]; });
+    const compassCircle = memo(() => polyline(circleAbout(P()).map(q => [q[0], q[1], 0])));
+    const movedPoints = () => circleAbout(K()[side()]).map(q => KC.movePoint(K(), phi(), q));
+    const movedCircle = memo(() => polyline(movedPoints().map(m => m ? [m[0], m[1], 0] : null)).filter((_, i) => i % 2 === 0));
+    const rootsNow = () => { const s = sig(); return s ? KC.roots(s) : null; };
+    const onCubic = i => () => { const r = rootsNow(), q = r && KC.cubic(K(), r[i]); return visible(q) ? at(...q) : hidden; };
+    const onFloor = i => () => { const r = rootsNow(), q = r && KC.touch(K(), r[i]); return visible(q) ? at(...q) : hidden; };
+    const drop = i => () => { const r = rootsNow(); if (r === null) return hiddenSegment;
+      const a = KC.cubic(K(), r[i]), b = KC.touch(K(), r[i]); return visible(a) && visible(b) ? [at(...a), at(...b)] : hiddenSegment; };
+    const pierce = () => { const s = sig(), q = s && KC.pierce(K(), s); return visible(q) ? at(...q) : hidden; };
+    const pointP = () => at(...P(), 0);
+    // Labels sit at zero-length segments.
+    const labelAt = f => () => { const q = f(); return visible(q) ? [at(...q), at(...q)] : hiddenSegment; };
+    const chordLabel = labelAt(() => { const s = sig(); return s && KC.chordPoint(K(), s, 0); });
+
+    const scene = [
+      0x9aa3ad, ...[0, 1, 2, 3].map(i => () => fixed().frame[i]), ...[0, 1].map(i => () => fixed().axes[i]),
+      0x2e8b57, ...pool(() => fixed().K, 600), labelAt(() => KC.touch(K(), 0.6)), "K",
+      0x17202e, ...pool(() => fixed().cubic, 600), labelAt(() => KC.cubic(K(), 0.9)), "c(t)",
+      0x4a7fcf, ...pool(orbit, 160),
+      0x4a7fcf, shadow, "polar of P",
+      0xc98a4a, drop(0), drop(1),
+      0xb95600, onFloor(0), onFloor(1), onCubic(0), onCubic(1),
+      0x7a3fb0, ...pool(chord, 161), chordLabel, "P̂",
+      0x888888, pierce,
+      0xb95600, ...pool(compassCircle, 121),
+      0xa0306a, ...pool(movedCircle, 61),
+      0x2462b8, pointP, "P"
+    ];
+
+    const say = text => { const el = document.getElementById("w-k-out"); if (el) el.textContent = text; };
+    const readout = () => {
+      const k = K(), p = P(), r = rootsNow(), d = KC.chordCheck(k, phi(), k[side()]);
+      say("K: " + k.label + ". The maps fixing K act on t as " + k.groupLabel + ", on the plane as " + k.planeMap
+        + "; " + k.sliderLabel + " = " + phi().toFixed(2) + ". P = (" + p[0].toFixed(2) + ", " + p[1].toFixed(2) + "): "
+        + (r ? "two real tangents." : "no real tangents.")
+        + (() => {
+          const ds = movedPoints().filter(m => m).map(m => Math.hypot(m[0] - p[0], m[1] - p[1]));
+          const lo = Math.min(...ds), hi = Math.max(...ds);
+          return " The compass circle about P has radius " + radius[kName()].toFixed(2) + "; the moved circle "
+            + (hi - lo < 1E-6 ? "is the same circle." : "is not a circle: its distance from P runs from " + lo.toFixed(2) + " to " + hi.toFixed(2) + ".");
+        })()
+        + (d === null ? "" : " Λ²G applied to the chord of the base point vs the chord of P: " + d.toExponential(1) + "."));
+    };
+    try {
+      const canvas = this.graph(scene, { conformal: true, gl: true, grid: false, htmlText: true, h: 0.6, p: -0.45, z: 6,
+                                         lineWidth: 2.5, pointRadius: 1.3 });
+      canvas.style.width = "100%";
+      canvas.style.height = "400px";
+      canvas.style.display = "block";
+      host.appendChild(canvas);
+      const redraw = () => { canvas.update(scene); readout(); };
+      // A new K resets the slider to its range.
+      const setSlider = () => {
+        const [a, b] = K().slider;
+        if (slider) { slider.min = String(a); slider.max = String(b); slider.value = "0"; }
+        if (sliderLabel) sliderLabel.textContent = K().sliderLabel;
+      };
+      if (kMenu) kMenu.addEventListener("change", () => { setSlider(); redraw(); });
+      if (sideMenu) sideMenu.addEventListener("change", redraw);
+      if (slider) slider.addEventListener("input", redraw);
+      setSlider();
+      redraw();
+    } catch (e) {
+      host.textContent = "This figure needs WebGL.";
+      console.warn("Figure 7 could not be drawn:", e);
+    }
+  });
+
+  // Inside Algebra(), ! is the dual and | the inner product.
+  Algebra(3, 1, () => {
+    const ni = 1e4 + 1e3, no = 0.5*(1e4 - 1e3);
+    const pt = (x, y) => no + x*1e1 + y*1e2 + 0.5*(x*x + y*y)*ni;
+    const xy = P => { const w = -(P | ni)[0]; return [P[1]/w, P[2]/w]; };
+    const lift = P => R.point(...xy(P));
+    const line = (p, q) => pt(...p) ^ pt(...q) ^ ni;
+    const nowhere = [pt(99, 99), pt(99, 99)];
+    const place = (id, scene, update) => {
+      const host = document.getElementById(id);
+      if (host === null) return;
+      const g = this.graph(scene, { conformal: true, grid: true, scale: 0.85, pointRadius: 2, fontSize: 2, lineWidth: 2 });
+      g.style.width = "100%";
+      g.style.height = "360px";
+      g.style.display = "block";
+      host.appendChild(g);
+      g.addEventListener("input", update);
+      update();
+    };
+    const say = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+
+    // A curve f(x, y) = 0 that changes as points are dragged: ganja draws one
+    // segment per scene item, so the curve is a fixed pool of items, filled
+    // from a contour recomputed whenever the points have moved.
+    const curvePool = (points, f, size, extraKey) => {
+      let key = null, segments = [];
+      const refresh = () => {
+        const k = points.map(P => xy(P).join(",")).join(";") + (extraKey ? "|" + extraKey() : "");
+        if (k === key) return;
+        key = k;
+        // f gives one function, or several (one pool for many curves).
+        const fs = [].concat(f());
+        segments = [].concat(...fs.map(g => N.contour(g, 3.4, 170))).map(([a, b]) => [pt(...a), pt(...b)]);
+      };
+      return [...Array(size)].map((_, i) => () => { refresh(); return segments[i] || nowhere; });
+    };
+    const fixedCurve = f => N.contour(f, 3.4, 170).map(([a, b]) => [pt(...a), pt(...b)]);
+
+    // 1. A point and its tangents to K: y = x²/4.
+    const P = pt(0.8, -0.9);
+    const roots = () => {
+      const [x, y] = xy(P), d = x*x - 4*y;
+      return d >= 0 ? [(x - Math.sqrt(d))/2, (x + Math.sqrt(d))/2] : null;
+    };
+    const tangent = i => () => {
+      const r = roots();
+      if (r === null) return nowhere;
+      const s = r[i];
+      return line([-4, -4*s - s*s], [4, 4*s - s*s]);
+    };
+    const touch = i => () => { const r = roots(); return r === null ? pt(99, 99) : pt(2*r[i], r[i]*r[i]); };
+    const linePart = () => {
+      const [x, y] = xy(P);
+      const [a, b, c] = [-x*y, x*x - y, y*y];
+      const k = a*a + b*b;
+      if (k < 1E-12) return nowhere;
+      const p0 = [-c*a/k, -c*b/k];
+      return line(p0, [p0[0] - b, p0[1] + a]);
+    };
+    // Axis arrows at O, labelled as in Figure 2 (a label follows a
+    // zero-length segment at the tip).
+    const arrow2 = (tip, side) => {
+      const back = tip.map(c => 0.82*c);
+      return [[pt(0, 0), pt(...tip)], [pt(...tip), pt(back[0] + side[0], back[1] + side[1])],
+              [pt(...tip), pt(back[0] - side[0], back[1] - side[1])]];
+    };
+    const triad2 = [
+      ...arrow2([1, 0], [0, 0.09]), [pt(1.12, 0.04), pt(1.12, 0.04)], "x",
+      ...arrow2([0, 1], [0.09, 0]), [pt(0.05, 1.12), pt(0.05, 1.12)], "y"
+    ];
+    place("w-lift", [
+      0x333333, ...triad2,
+      0x2e8b57, ...fixedCurve((x, y) => x*x - 4*y),
+      0xaaaaaa, linePart,
+      0xb95600, tangent(0), tangent(1),
+      0xb95600, touch(0), touch(1),
+      0x2462b8, P, "P"
+    ], () => {
+      const [x, y] = xy(P), Ph = lift(P), r = roots();
+      const blade = R.pairing(Ph, Ph);
+      // Figure 2 follows P.
+      if (window.r202LiftView) window.r202LiftView(x, y);
+      say("w-lift-out", (r === null
+        ? "Inside K: s, t = " + (x/2).toFixed(3) + " ± " + (Math.sqrt(4*y - x*x)/2).toFixed(3) + "i, complex conjugates. "
+        : "s = " + r[0].toFixed(3) + ", t = " + r[1].toFixed(3) + ": s + t = x, st = y. ")
+        + "The lift wedged with itself: " + blade.toExponential(1) + " e0123, a 2-blade. Its e3 part is the line "
+        + (-x*y).toFixed(2) + " X + " + (x*x - y).toFixed(2) + " Y + " + (y*y).toFixed(2) + " = 0.");
+    });
+
+    // 2. The compass, σ(Ĉ) − ⟨σ(Â), B̂⟩ e03, for the point circle of a chosen
+    // form αx² + βy². σ is linear in the lift's coefficients k (for the lift
+    // of (a, b): k12 = 1, k02 = -a, k01 = b, k03 = b², k23 = a² - b), and the
+    // point circle α(x - a)² + β(y - b)² has A = αk12, C = βk12, D = 2αk02,
+    // E = -2βk01, F = α(k23 + k01) + βk03. α = β = 1 is the page's σ.
+    const metrics = { euclidean: [1, 1], minkowski: [1, -1], galilean: [1, 0] };
+    const menu = document.getElementById("w-compass-metric");
+    const metricName = () => (menu && metrics[menu.value]) ? menu.value : "euclidean";
+    const sigmaCoeffs = X => {
+      const [al, be] = metrics[metricName()];
+      const k01 = X[5], k02 = X[6], k03 = X[7], k12 = X[8], k23 = X[10];
+      return [al*k12, 0, be*k12, 2*al*k02, -2*be*k01, al*(k23 + k01) + be*k03];
+    };
+    const C = pt(-0.6, 0.1), A = pt(0.6, -0.9), B = pt(1.5, -0.3);
+    // ⟨σ(Â), B̂⟩: A's point circle, as a bivector, paired with B's lift.
+    const dist2 = () => R.pairing(G.conic(...sigmaCoeffs(lift(A))), lift(B));
+    // The compass curve: σ(Ĉ) with ⟨σ(Â), B̂⟩ taken off its e03 (constant) part.
+    const compassF = () => {
+      const c = sigmaCoeffs(lift(C));
+      c[5] = c[5] - dist2();
+      const m = Math.max(...c.map(Math.abs)) || 1;
+      return (x, y) => (c[0]*x*x + c[2]*y*y + c[3]*x + c[4]*y + c[5])/m;
+    };
+    // The light cone of C, for the Minkowski metric.
+    const cone = k => () => {
+      if (metricName() === "minkowski") { const [cx, cy] = xy(C); return line([cx - 4, cy - 4*k], [cx + 4, cy + 4*k]); }
+      return nowhere;
+    };
+    const compassScene = [
+      0x8888aa, [A, B],
+      0xbbbbbb, cone(1), cone(-1),
+      0xb95600, ...curvePool([C, A, B], compassF, 900, metricName),
+      0x2462b8, C, "C", A, "A", B, "B"
+    ];
+    const compassUpdate = () => {
+      const [ax, ay] = xy(A), [bx, by] = xy(B), [cx] = xy(C), dx = ax - bx, dy = ay - by, d2 = dist2();
+      const name = metricName();
+      let text = "⟨σ(A), B⟩ = " + d2.toFixed(3) + ";  from coordinates ";
+      if (name === "euclidean") {
+        text += "Δx² + Δy² = " + (dx*dx + dy*dy).toFixed(3) + ": a circle of radius " + Math.sqrt(Math.max(0, d2)).toFixed(3) + ".";
+      } else if (name === "minkowski") {
+        text += "Δx² − Δy² = " + (dx*dx - dy*dy).toFixed(3) + ": "
+          + (d2 > 1E-6 ? "A and B are spacelike, a hyperbola opening left and right."
+             : d2 < -1E-6 ? "A and B are timelike, a hyperbola opening up and down."
+             : "A and B are lightlike, the light cone of C.");
+      } else {
+        text += "Δx² = " + (dx*dx).toFixed(3) + ": the vertical lines x = " + (cx - Math.abs(dx)).toFixed(3)
+          + " and x = " + (cx + Math.abs(dx)).toFixed(3) + ".";
+      }
+      say("w-compass-out", text);
+    };
+    place("w-compass", compassScene, compassUpdate);
+    // The graph only redraws on a drag, so a new metric redraws it from scratch.
+    if (menu) menu.addEventListener("change", () => {
+      const host = document.getElementById("w-compass");
+      if (host) host.textContent = "";
+      place("w-compass", compassScene, compassUpdate);
+    });
+
+    // 4. A pencil, the meet of two curves: the members X + λY. X is the circle
+    // about C₁ through P₁; Y the circle about C₂ through P₂, or the parabola
+    // y = x². Curves are coefficient arrays [A, B, C, D, E, F] scaled to A = 1,
+    // so for two circles λ = -1 is the pencil's line, the radical axis.
+    const pencilMenu = document.getElementById("w-pencil-curves");
+    const pencilSlider = document.getElementById("w-pencil-lambda");
+    const pencilMode = () => (pencilMenu && pencilMenu.value === "parabola") ? "parabola" : "circles";
+    const lambda = () => pencilSlider ? Number(pencilSlider.value) : 0.5;
+    // Starting points: two circles meeting away from P₁, and a circle meeting
+    // y = x² in four real points (x² + (y - 0.9)² = 0.72: y ≈ 0.66 and 0.14).
+    const C1 = pt(0, 0.9), P1 = pt(0.6, 1.5), C2 = pt(1.2, 0.2), P2 = pt(2.2, 0.6);
+    const circleXR = () => R.circleCenterThrough(lift(C1), lift(P1));
+    const circleYR = () => R.circleCenterThrough(lift(C2), lift(P2));
+    const scaledA = c => c.map(v => v / c[0]);
+    const coeffX = () => scaledA(G.coefficientsOf(circleXR()));
+    const coeffY = () => pencilMode() === "parabola" ? [1, 0, 0, 0, -1, 0] : scaledA(G.coefficientsOf(circleYR()));
+    const member = l => { const x = coeffX(), y = coeffY(); return x.map((v, i) => v + l*y[i]); };
+    const curveOf = c => {
+      const m = Math.max(...c.map(Math.abs)) || 1;
+      return (x, y) => (c[0]*x*x + c[1]*x*y + c[2]*y*y + c[3]*x + c[4]*y + c[5])/m;
+    };
+    // The grey members: a spread of λ (λ = -1 is drawn apart for two circles).
+    const greyLambdas = () => pencilMode() === "parabola"
+      ? [-5, -2.5, -1.5, -1, -0.6, -0.3, 0.4, 1.2, 3]
+      : [-5, -2.5, -1.5, -0.6, -0.3, 0.4, 1.2, 3];
+    // The common points: for two circles by the pencil's line (R.meet), for the
+    // circle and y = x² by Descartes' quartic t⁴ + (1 + E)t² + Dt + F = 0.
+    const commonPoints = () => {
+      if (pencilMode() === "circles") return R.meet(circleXR(), circleYR()).points.map(P => [R.xOf(P), R.yOf(P)]);
+      const c = coeffX();
+      return N.realRoots([c[5], c[3], 1 + c[4], 0, 1]).map(t => [t, t*t]);
+    };
+    const pencilPoints = () => pencilMode() === "parabola" ? [C1, P1] : [C1, P1, C2, P2];
+    const pencilKey = () => pencilMode() + lambda();
+    const pencilLine = () => {
+      if (pencilMode() === "parabola") return nowhere;
+      const c = member(-1), a = c[3], b = c[4], k = a*a + b*b;
+      if (k < 1E-12) return nowhere;
+      const p0 = [-c[5]*a/k, -c[5]*b/k];
+      return line(p0, [p0[0] - b, p0[1] + a]);
+    };
+    const commonDot = i => () => { const q = commonPoints()[i]; return q ? pt(...q) : pt(99, 99); };
+    const pencilScene = () => [
+      0xbbbbbb, ...curvePool(pencilPoints(), () => greyLambdas().map(l => curveOf(member(l))), 2500, pencilKey),
+      0x2462b8, pencilLine,
+      0xb95600, ...curvePool(pencilPoints(), () => curveOf(coeffX()), 700, pencilKey),
+      0x2e8b57, ...curvePool(pencilPoints(), () => curveOf(coeffY()), 700, pencilKey),
+      0x7a3fb0, ...curvePool(pencilPoints(), () => curveOf(member(lambda())), 700, pencilKey),
+      0x17202e, commonDot(0), commonDot(1), commonDot(2), commonDot(3),
+      0x2462b8, C1, "C₁", P1, "P₁", ...(pencilMode() === "parabola" ? [] : [C2, "C₂", P2, "P₂"])
+    ];
+    const signed = (v, s) => (v < 0 ? " − " : " + ") + Math.abs(v).toFixed(2) + s;
+    const pencilUpdate = () => {
+      const c = member(lambda()), n = commonPoints().length;
+      const eq = c[0].toFixed(2) + "x²" + signed(c[1], "xy") + signed(c[2], "y²") + signed(c[3], "x") + signed(c[4], "y") + signed(c[5], "");
+      say("w-pencil-out", "λ = " + lambda().toFixed(2) + ": X + λY is " + eq + " = 0.  "
+        + (pencilMode() === "circles"
+          ? (n === 2 ? "The circles meet in 2 real points; λ = −1 is their line (blue)."
+                     : "The circles do not meet in real points, but the pencil and its line (λ = −1, blue) still exist.")
+          : n + " real common point" + (n === 1 ? "" : "s") + " (of four, counting complex ones); the pencil has no line."));
+    };
+    const pencilPlace = () => {
+      const host = document.getElementById("w-pencil");
+      if (host) host.textContent = "";
+      place("w-pencil", pencilScene(), pencilUpdate);
+    };
+    pencilPlace();
+    // The graph only redraws on a drag, so the menu and the slider redraw it.
+    if (pencilMenu) pencilMenu.addEventListener("change", pencilPlace);
+    let pencilPending = false;
+    if (pencilSlider) pencilSlider.addEventListener("input", () => {
+      if (pencilPending) return;
+      pencilPending = true;
+      requestAnimationFrame(() => { pencilPending = false; pencilPlace(); });
+    });
+
+    // 3. The conic through five points.
+    const five = [pt(-1.6, 0.9), pt(-0.7, -0.8), pt(0.6, -1.1), pt(1.7, 0.2), pt(0.3, 1.3)];
+    const conic = () => G.conicThrough(...five.map(lift));
+    const conicF = () => {
+      const [a, b, c, d, e, f] = G.coefficientsOf(conic());
+      const m = Math.max(...[a, b, c, d, e, f].map(Math.abs)) || 1;
+      return (x, y) => (a*x*x + b*x*y + c*y*y + d*x + e*y + f)/m;
+    };
+    place("w-conic", [
+      0xb95600, ...curvePool(five, conicF, 900),
+      0x2462b8, ...five.flatMap((Q, i) => [Q, ["P₁", "P₂", "P₃", "P₄", "P₅"][i]])
+    ], () => {
+      // Coefficients scaled so the largest is ±1 (a conic's scale is arbitrary).
+      const X = conic(), coeffs = G.coefficientsOf(X), m = Math.max(...coeffs.map(Math.abs)) || 1;
+      const [a, b, c] = coeffs.map(v => v/m);
+      const disc = b*b - 4*a*c, scale = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
+      const kind = Math.abs(disc) < 1E-9*scale*scale ? "a parabola" : disc < 0 ? "an ellipse" : "a hyperbola";
+      const self = R.pairing(X, X) / Math.pow(Math.hypot(...X), 2);
+      const off = Math.max(...five.map(Q => Math.abs(R.pairing(X, lift(Q))))) / Math.hypot(...X);
+      say("w-conic-out", "B² − 4AC = " + disc.toFixed(3) + " (largest coefficient ±1)" + ": " + kind + ".  ⟨C, C⟩ = " + self.toFixed(3)
+        + " (for unit size)" + (Math.abs(self) < 1E-6 ? ": a 2-blade" : ": not a 2-blade")
+        + ".  Largest |⟨C, Pᵢ⟩| = " + off.toExponential(1) + ".");
+    });
+  });
+</script>
+
+<script src="explainer.js"></script>
+</body>
+</html>

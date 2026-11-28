@@ -1,0 +1,257 @@
+/* Shared style of the explainer pages (index.html, r202.html). */
+  /* Layout: one reading column (~66ch) with demo figures that widen to the
+     viewport; construction orange marks the current step, rotor blue the
+     stepping, as in the demos themselves. */
+  :root {
+    --paper: #f6f7f9;
+    --ink: #17202e;
+    --muted: #586374;
+    --rule: #d8dde5;
+    --panel: #ffffff;
+    --construct: #b95600;
+    --rotor: #2462b8;
+    --caution: #8a5a00;
+    --caution-bg: #fbf3e2;
+    --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+    --body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12161d; --ink: #e4e8ee; --muted: #9aa5b5; --rule: #2c3442; --panel: #1a2029;
+      --construct: #f0a050; --rotor: #7fb0f0; --caution: #e8c070; --caution-bg: #2a2416;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12161d; --ink: #e4e8ee; --muted: #9aa5b5; --rule: #2c3442; --panel: #1a2029;
+    --construct: #f0a050; --rotor: #7fb0f0; --caution: #e8c070; --caution-bg: #2a2416;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2.5rem 4rem;
+  }
+
+  .col { max-width: 66ch; margin-inline: auto; }
+  .wide { max-width: 1180px; margin-inline: auto; }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+    letter-spacing: 0.005em;
+  }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem); margin: 0.2rem 0 1rem; }
+  h2 { font-size: 1.75rem; margin: 3.5rem 0 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+  h2 .no { color: var(--construct); margin-right: 0.4em; }
+
+  .eyebrow {
+    font-family: var(--display);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .lede { font-size: 1.2rem; color: var(--ink); }
+  .byline {
+    font-family: var(--display);
+    font-size: 0.98rem;
+    color: var(--muted);
+    margin: -0.4rem 0 1.2rem;
+  }
+  p, li { hyphens: manual; }  /* no automatic word splitting */
+  a { color: var(--rotor); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--construct); outline-offset: 2px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 0.05em 0.3em;
+    border-radius: 3px;
+  }
+
+  nav.toc {
+    margin: 2rem 0 0;
+    font-family: var(--display);
+    font-size: 0.98rem;
+  }
+  nav.toc ol { margin: 0.4rem 0 0; padding-left: 1.4rem; columns: 2 18rem; column-gap: 2rem; }
+  nav.toc li { break-inside: avoid; margin: 0.15rem 0; }
+
+  .md { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
+  .katex { font-size: 1.04em; }
+  /* Keep each inline formula on one line: a formula that does not fit moves
+     to the next line whole. Only on very narrow screens may it break, so the
+     page never scrolls sideways. */
+  .m .katex { white-space: nowrap; }
+  @media (max-width: 480px) { .m .katex { white-space: normal; } }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+  th { font-family: var(--display); font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+
+  dl.dict { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); gap: 0.4rem 1.2rem; margin: 1rem 0; }
+  dl.dict dt { font-family: var(--display); font-weight: 600; padding-top: 0.15rem; }
+  dl.dict dd { margin: 0; min-width: 0; }
+  @media (max-width: 560px) { dl.dict { grid-template-columns: minmax(0, 1fr); } dl.dict dd { margin-bottom: 0.6rem; } }
+
+  blockquote.quote {
+    margin: 1.4rem 0;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--rotor);
+    background: var(--panel);
+  }
+  blockquote.quote p { margin: 0; }
+
+
+  /* A dated update notice: what a later page changes about this one. */
+  aside.update {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--rotor);
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    margin: 1.4rem 0;
+  }
+  aside.update .eyebrow { color: var(--rotor); margin-bottom: 0.3rem; }
+  aside.update p { margin: 0.4rem 0; }
+
+  /* Controls above an interactive figure (a menu). */
+  .widget-controls { font-family: var(--display); font-size: 0.95rem; color: var(--muted); margin: 0 0 0.4rem; }
+  .widget-controls label { margin-right: 1.2rem; white-space: nowrap; }
+  .widget-controls input[type="range"] { vertical-align: middle; width: 10rem; max-width: 40vw; }
+  .widget-controls select {
+    font: inherit; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 0.1rem 0.3rem;
+  }
+
+  aside.note {
+    font-size: 0.95rem;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0;
+    margin: 1.4rem 0;
+  }
+
+  figure.demo { margin: 2rem auto; }
+  figure.demo .frame {
+    border: 1px solid var(--rule);
+    background: var(--panel);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  figure.demo iframe {
+    display: block;
+    width: 100%;
+    height: clamp(460px, 78vh, 760px);
+    border: 0;
+  }
+  figure.demo figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    font-family: var(--display);
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  figure.demo figcaption b { color: var(--ink); font-weight: 600; }
+
+  button.expand, button.close {
+    font-family: var(--display);
+    font-size: 0.92rem;
+    color: var(--rotor);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.2rem 0.7rem;
+    cursor: pointer;
+    align-self: flex-start;
+  }
+  button.expand:hover, button.close:hover { border-color: var(--rotor); }
+  figure.demo figcaption .actions { display: flex; gap: 0.8rem; align-items: center; white-space: nowrap; }
+
+  /* Full screen: the browser's fullscreen, or (where that is refused) an
+     overlay filling the window. */
+  figure.demo .frame { position: relative; }
+  figure.demo .frame:fullscreen iframe { height: 100%; }
+  figure.demo .frame.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    border: 0;
+    border-radius: 0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    background: var(--paper);
+  }
+  figure.demo .frame.expanded iframe { height: 100%; }
+  figure.demo .frame button.close {
+    position: absolute;
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 2;
+  }
+  .swatch { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; vertical-align: -0.05em; margin-right: 0.25em; }
+
+  figure.widget { margin-block: 1.2rem 1.8rem; }
+  figure.widget .wframe {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--panel);
+    touch-action: none;
+  }
+  figure.widget figcaption {
+    font-family: var(--display);
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  figure.widget figcaption b { color: var(--ink); font-weight: 600; }
+  output.readout {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  section.primer-cont h3:first-child { margin-top: 1.2rem; }
+
+  aside.legend-box {
+    margin-block: 2rem 1rem;
+    padding: 0.4rem 1.1rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  aside.legend-box h3 { margin-top: 0.6rem; }
+
+  nav.toc .toc-extra { margin: 0.3rem 0 0 1.4rem; }
+  ol.refs { padding-left: 1.4rem; font-size: 0.95rem; }
+  ol.refs li { margin: 0.5rem 0; }
+  ol.refs li:target { background: var(--caution-bg); }
+  a.cite { white-space: nowrap; }
+
+  footer { margin-top: 4rem; color: var(--muted); font-size: 0.92rem; }
+
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

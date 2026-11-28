@@ -4,9 +4,11 @@
 //
 //   CGA2.inline(CircleDivision.view)()(K, divisions);
 //
-// K is the object returned by CircleDivision.cga2d; divisions maps n to
-// { tower } (see cga2d_towers.js). viewOptions.scale sets the starting zoom
-// (default 1.15).
+// K is the object returned by CircleDivision.cga2d (or another model with the
+// same helpers, such as CircleDivision.r202); divisions maps n to { tower }
+// (see cga2d_towers.js). viewOptions.scale sets the starting zoom (default
+// 1.15); viewOptions.display maps the scene to CGA2d elements for drawing,
+// when K's elements are of another algebra (see r202_display.js).
 window.CircleDivision = window.CircleDivision || {};
 
 CircleDivision.view = () => (K, divisions, viewOptions = {}) => {
@@ -147,20 +149,17 @@ CircleDivision.view = () => (K, divisions, viewOptions = {}) => {
   // outside a small circle.
   const circleLabelPoints = C => {
     const c = centerOf(C);
-    const s = normalize(!C);
-    const r = Math.sqrt(Math.max(0, (s | s)[0]));
+    const r = K.radiusOf(C);
     const at = (deg, rr) => point(xOf(c) + rr*Math.cos(deg*Math.PI/180), yOf(c) + rr*Math.sin(deg*Math.PI/180));
     return [...[-30, -60, -120, -150, 30, 150].map(deg => at(deg, r)),
             ...[-30, 30, -150, 150, -90].map(deg => at(deg, r + 0.3*unit()))];
   };
 
   // Label position on a line: from its point nearest O, 1.2 along the line
-  // (upwards, or rightwards for a horizontal line). With s = L* = n + δ n∞
-  // and |n| = 1, the line is x·n = δ and its point nearest O is δ n.
+  // (upwards, or rightwards for a horizontal line). The line is n·x = δ with
+  // |n| = 1 (K.lineNormal), and its point nearest O is δ n.
   const lineFrame = L => {
-    const s = !L;
-    const k = Math.hypot(s[1], s[2]);
-    const nx = s[1]/k, ny = s[2]/k, delta = (s[3] + s[4])/2/k;
+    const { nx, ny, delta } = K.lineNormal(L);
     let dx = -ny, dy = nx;
     if (dy < -1E-9 || (Math.abs(dy) < 1E-9 && dx < 0)) { dx = -dx; dy = -dy; }
     return { nx, ny, delta, dx, dy };
@@ -469,6 +468,9 @@ CircleDivision.view = () => (K, divisions, viewOptions = {}) => {
 
   let graphElement = null;
 
+  // The scene as ganja draws it (CGA2d elements).
+  const display = viewOptions.display || (scene => scene);
+
   // One options object for every redraw, so the zoom (ganja's scale) persists.
   const defaultScale = viewOptions.scale || 1.15, minScale = 0.2, maxScale = 40;
   const graphOptions = {
@@ -486,7 +488,7 @@ CircleDivision.view = () => (K, divisions, viewOptions = {}) => {
       graphElement = null;
     }
 
-    graphElement = this.graph(buildScene(), graphOptions);
+    graphElement = this.graph(display(buildScene()), graphOptions);
 
     graphElement.classList.add("graph-panel");
 
