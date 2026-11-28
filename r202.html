@@ -566,6 +566,24 @@
     meet is a genuine conic through the four points, but one chosen by <span class="m">K</span>, not by the problem.
   </p>
   <p>
+    Why the parabola <span class="m">y = x^2/4</span>? It was not chosen for its geometry: it comes out of the simplest way to
+    write the lift down. The chords of a twisted cubic correspond one to one to unordered pairs <span class="m">\{s, t\}</span>,
+    and those pairs form a plane. For the standard cubic <span class="m">(1, t, t^2, t^3)</span>, the chord through
+    <span class="m">c(s)</span> and <span class="m">c(t)</span> has Plücker coordinates that are symmetric polynomials in
+    <span class="m">s, t</span>, so with <span class="m">x = s + t</span> and <span class="m">y = st</span> they are
+    <span class="m">1, x, y, y^2, xy, x^2 - y</span>: the point <span class="m">(x, y)</span> is the quadratic
+    <span class="m">\lambda^2 - x\lambda + y</span> with roots <span class="m">s, t</span>. <span class="m">K</span> is then where the
+    two roots coincide, the discriminant <span class="m">x^2 = 4y</span>, where the chord touches the cubic. With the basis
+    labelled so that the part without <span class="m">e_3</span> is the PGA2D point, the cubic's first three coordinates are the
+    tangents of <span class="m">K</span>, <span class="m">L_t = e_2 - t\,e_1 + t^2 e_0</span>. The choice stayed for three
+    reasons: the lift's coefficients are small integer polynomials; <span class="m">\pi(\hat P)</span> is exactly the PGA2D
+    point, which the straightedge uses; and the cubic's point at infinity is <span class="m">e_3</span> itself, so in
+    <a href="#figure-2">Figure 2</a>'s chart the cubic is finite for every <span class="m">t</span>. The unit circle was the
+    alternative: rotations about <span class="m">O</span> would act on the lifts directly, but the coefficients are messier and
+    <span class="m">\pi(\hat P)</span> is no longer the PGA2D point. That <span class="m">y = x^2</span> is a 2-blade for this
+    <span class="m">K</span> is a coincidence of scale.
+  </p>
+  <p>
     The choice of <span class="m">K</span> also sets the geometry of the maps that act on the model: they are the projective
     maps fixing <span class="m">K</span>, the motions of the hyperbolic plane inside <span class="m">K</span> and of the de Sitter
     plane outside it. Every real conic is projectively equivalent to every other, so each choice gives the same geometry,
