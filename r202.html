@@ -47,6 +47,7 @@
       <li><a href="#polygons">The polygons</a></li>
       <li><a href="#theory">What can be constructed</a></li>
       <li><a href="#compare">Compared with CGA and GAC</a></li>
+      <li><a href="#open">Open questions</a></li>
     </ol>
     <p class="toc-extra"><a href="#references">References</a> · <a href="#further-reading">Further reading</a></p>
   </nav>
@@ -993,6 +994,66 @@
     <span class="m">\ell</span>. The single line <span class="m">x + 2y - 1 = 0</span> is another bivector there, and it translates
     to the conic <span class="m">0.7y^2 + 0.4xy + 1.4x + 1.6y - 1.3 = 0</span>. So the parabola is also the
     <span class="m">K</span> for which the straightedge of PGA2D, translations included, carries over unchanged.
+  </p>
+</section>
+
+<section class="col" id="open">
+  <h2><span class="no">9</span>Open questions</h2>
+  <p>
+    Three directions the model suggests, each with a first check done and the main question still open.
+  </p>
+  <h3>Quadric surfaces in three dimensions</h3>
+  <p>
+    The construction looks like it extends. A quadric surface has 10 coefficients, and the bivectors and the trivectors of
+    a five-dimensional space both have dimension 10. In place of the twisted cubic, take the rational normal quartic
+    <span class="m">c(t) = (1, t, t^2, t^3, t^4)</span> in <span class="m">\mathbb{P}^4</span>, and in place of a chord, the
+    plane through three of its points <span class="m">c(r), c(s), c(t)</span>, a 3-blade. With
+    <span class="m">x = r + s + t</span>, <span class="m">y = rs + rt + st</span> and <span class="m">z = rst</span>, its ten
+    coefficients, divided by <span class="m">(s - r)(t - r)(t - s)</span>, are
+  </p>
+  <div class="md">1,\quad x,\quad y,\quad z,\quad x^2 - y,\quad xy - z,\quad y^2 - xz,\quad xz,\quad yz,\quad z^2 ,</div>
+  <p>
+    all of degree at most 2 in <span class="m">x, y, z</span> and together spanning all ten monomials, so every point of
+    3-space lifts to a real 3-blade, and every quadric is a bivector whose outer product with the lift is its equation
+    times the pseudoscalar. The four coefficients <span class="m">1, x, y, z</span> are exactly a PGA3D point, as the plane
+    lift's part without <span class="m">e_3</span> is a PGA2D point, and <span class="m">K</span> becomes the surface where two of
+    <span class="m">r, s, t</span> coincide, the discriminant of <span class="m">\lambda^3 - x\lambda^2 + y\lambda - z</span>,
+    of degree 4. Open: the compass for spheres, the meet of two quadrics (a pencil again, now meeting in a curve of degree 4), and
+    the maps that act on this model.
+  </p>
+  <h3>Conics as binary quartics</h3>
+  <p>
+    The maps fixing <span class="m">K</span> are Möbius maps of <span class="m">t</span>, and on the cubic's four
+    coordinates they act as <span class="m">SL(2)</span> does on its four-dimensional representation. The bivectors then split into a five-dimensional and a one-dimensional part, and the split is concrete. Restricted to
+    <span class="m">K</span>, a conic's equation <span class="m">q(t) = Q(2t, t^2)</span> is a binary quartic, whose roots are
+    the parameters of the conic's four points on <span class="m">K</span>, real or complex. The one conic with <span class="m">q = 0</span> is
+    <span class="m">K</span> itself, which every map fixing <span class="m">K</span> keeps. Writing
+    <span class="m">\kappa = \langle\mathcal C, K\rangle/\langle K, K\rangle</span> for a conic's component along
+    <span class="m">K</span> and <span class="m">I(q) = ae - 4bd + 3c^2</span> for the classical invariant of
+    <span class="m">q = at^4 + 4bt^3 + 6ct^2 + 4dt + e</span>, the self-pairing is
+  </p>
+  <div class="md">\langle\mathcal C, \mathcal C\rangle = 2\,I(q) - 6\,\kappa^2 ,</div>
+  <p>
+    which holds to rounding error over random conics. So the model's one quadratic invariant is classical invariant theory in disguise.
+    A quartic has one more basic invariant, cubic in its coefficients,
+  </p>
+  <div class="md">J = \det\begin{pmatrix} a & b & c \\ b & c & d \\ c & d & e \end{pmatrix} = ace + 2bcd - c^3 - ad^2 - b^2e ,</div>
+  <p>
+    and every invariant is a polynomial in <span class="m">I</span> and <span class="m">J</span>: the discriminant is
+    <span class="m">256\,(I^3 - 27J^2)</span>, zero exactly when two roots meet, here when the conic touches
+    <span class="m">K</span>, and <span class="m">I^3/J^2</span> depends only on the cross-ratio of the four roots. Open: whether
+    <span class="m">I</span>, <span class="m">J</span> and <span class="m">\kappa</span> classify conics up to the maps fixing
+    <span class="m">K</span>, and how the 2-blades of a pencil read in these terms.
+  </p>
+  <h3>Hyperbolic constructions</h3>
+  <p>
+    The maps that act on the lifts are the motions of the hyperbolic plane inside <span class="m">K</span>
+    (<a href="#compare">section 8</a>), and in that plane, drawn as the Beltrami–Klein model, the hyperbolic circles,
+    horocycles and equidistant curves are all conics. So compass-and-straightedge constructions of hyperbolic geometry,
+    with a compass measuring hyperbolic distance by the cross-ratio, might be the model's native ones: a whole construction
+    would move with the maps fixing <span class="m">K</span>, which the Euclidean constructions here cannot. Open: whether
+    such a hyperbolic compass is linear in the lift, as <span class="m">\sigma</span> is, and what the hyperbolic regular
+    polygons look like in this algebra.
   </p>
 </section>
 
