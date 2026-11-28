@@ -21,8 +21,8 @@
   <p class="lede">
     Projective geometric algebra (<a class="cite" href="#ref-gunn-thesis">Gunn, 2011</a>) handles the straightedge in the
     plane but has no circles. Conformal geometric algebra
-    adds two vectors to get them. This page adds a single vector to PGA2D instead, so the algebra stays four-dimensional,
-    and finds every conic, not only circles, among its bivectors. That is enough to build the same regular polygons as the
+    adds two vectors to get them. Adding a single vector to PGA2D instead keeps the algebra four-dimensional, and every
+    conic, not only circles, is then one of its bivectors. That is enough to build the same regular polygons as the
     <a href="index.html">CGA page</a>, from the 17-gon by Carlyle circles to the 7-, 9-, 13- and 19-gons by Descartes' parabola.
   </p>
   <p>
@@ -67,22 +67,91 @@
   </p>
   <p>
     CGA gets circles by giving each point a fourth coordinate <span class="m">\tfrac12(x^2 + y^2)</span>, so that a circle,
-    whose equation is linear in <span class="m">1, x, y, x^2 + y^2</span>, becomes a vector. A general conic
+    whose equation is linear in <span class="m">1, x, y, x^2 + y^2</span>, becomes a vector. A general conic, of which a circle is one special case,
   </p>
   <div class="md">A x^2 + B xy + C y^2 + D x + E y + F = 0</div>
   <p>
-    has six coefficients, though, and a vector of a four-dimensional space has only four. GAC (<a class="cite"
-    href="#ref-gac">Hrdina, Návrat and Vašík, 2018</a>) solves this by going to eight dimensions. But the bivectors of a
+    has six coefficients, though, and a vector of a four-dimensional space has only four. But the bivectors of a
     four-dimensional space already form a six-dimensional space, the right size, and the outer product of two bivectors is
     a multiple of the pseudoscalar,
   </p>
   <div class="md">X \wedge Y = \langle X, Y\rangle\, e_{0123},</div>
   <p>
-    a symmetric pairing that needs no metric. So in <span class="m">\mathbb{R}(2,0,2)</span> a conic can be a bivector
-    <span class="m">\mathcal C</span>, a point a bivector <span class="m">\hat P</span> whose six coefficients are the six
-    monomials of its coordinates, and incidence the outer product: <span class="m">\langle \mathcal C, \hat P\rangle</span>
-    is the conic's equation evaluated at the point.
+    a symmetric pairing that needs no metric. Despite the angle brackets, <span class="m">\langle X, Y\rangle</span> is not
+    the algebra's inner product of vectors: it is an inner product one level up, on the six-dimensional space whose vectors
+    are the bivectors, and on this page <span class="m">\langle\cdot,\cdot\rangle</span> always means this pairing (the
+    second note below explains it).
   </p>
+  <p>
+    So in <span class="m">\mathbb{R}(2,0,2)</span> conics and points can both be
+    bivectors. A conic is a bivector <span class="m">\mathcal C</span> holding its six coefficients
+    <span class="m">A, \dots, F</span>. A point <span class="m">(x, y)</span> is a bivector <span class="m">\hat P</span> too,
+    whose six coefficients are built from the terms a conic's equation is made of, <span class="m">1, x, y, x^2, xy, y^2</span>
+    (its monomials, the products of powers of <span class="m">x</span> and <span class="m">y</span>; <a href="#points">section 2</a> gives the
+    exact bivector). Incidence is then the outer product: <span class="m">\langle \mathcal C, \hat P\rangle</span> multiplies each
+    coefficient of the conic by one coefficient of the point and adds them up, which is the conic's equation evaluated at
+    the point, so it vanishes exactly when the point is on the conic. The other way to hold every conic is to keep conics as vectors and add
+    dimensions: the geometric algebra for conics, GAC (<a class="cite" href="#ref-gac">Hrdina, Návrat and Vašík, 2018</a>),
+    works in eight. <a href="#compare">Section 8</a> compares the three algebras.
+  </p>
+  <details class="note">
+    <summary>What “needs no metric” means</summary>
+    <p>
+    An algebra's metric is its inner product of vectors, fixed by what each basis vector squares to. Here
+    <span class="m">e_1^2 = e_2^2 = 1</span> and <span class="m">e_0^2 = e_3^2 = 0</span>, which is what the name
+    <span class="m">\mathbb{R}(2,0,2)</span> records: two basis vectors squaring to <span class="m">+1</span>, none to
+    <span class="m">-1</span>, two to <span class="m">0</span>. The metric is what measures: with it
+    <span class="m">(x\,e_1 + y\,e_2)^2 = x^2 + y^2</span>, a squared length. The outer product does not use it.
+    <span class="m">e_i\wedge e_j = \tfrac12(e_ie_j - e_je_i)</span> is the antisymmetric part of the geometric product: for
+    <span class="m">i \ne j</span> it is the blade <span class="m">e_{ij}</span>, and for <span class="m">i = j</span> the square
+    <span class="m">e_i^2</span>, where the metric lives, cancels and leaves zero. So it comes out the same whatever the basis
+    vectors square to. The symmetric part, <span class="m">\tfrac12(e_ie_j + e_je_i) = e_i\cdot e_j</span>, is the inner product:
+    <span class="m">e_i^2</span> when <span class="m">i = j</span> and zero otherwise, since the basis vectors are
+    orthogonal. So the inner product is where the metric enters, and the outer product is free of it. Together the two parts make up the product of two vectors,
+    <span class="m">ab = a\cdot b + a\wedge b</span>. So the pairing depends only on the coefficients: of the
+    products of two basis bivectors, only <span class="m">e_{01}\wedge e_{23} = e_{03}\wedge e_{12} = e_{0123}</span> and
+    <span class="m">e_{02}\wedge e_{13} = -e_{0123}</span> are nonzero, so
+    </p>
+    <div class="md">\langle X, Y\rangle = X_{01}Y_{23} + X_{23}Y_{01} - X_{02}Y_{13} - X_{13}Y_{02} + X_{03}Y_{12} + X_{12}Y_{03}.</div>
+    <p>
+    It is symmetric because exchanging two bivectors moves two vectors past two others, an even number of swaps. In CGA,
+    by contrast, a point lies on a circle when an <em>inner</em> product vanishes, so incidence there does depend on the
+    metric. Here the metric is needed only for measuring: in the compass and in PGA2D's rotations
+    (<a href="#dictionary">section 4</a>).
+    </p>
+  </details>
+  <details class="note">
+    <summary>The pairing as an inner product on six dimensions</summary>
+    <p>
+    The bivectors of <span class="m">\mathbb{R}(2,0,2)</span> form a vector space of their own, six-dimensional, with basis
+    <span class="m">e_{01}, e_{02}, e_{03}, e_{12}, e_{13}, e_{23}</span>: a bivector <span class="m">X = \sum X_{ij}\,e_{ij}</span>
+    is a vector of that space with six coordinates <span class="m">X_{ij}</span>. On that space,
+    <span class="m">\langle X, Y\rangle</span>, the coefficient of <span class="m">e_{0123}</span> in
+    <span class="m">X\wedge Y</span>, behaves like a dot product: it is linear in each argument, symmetric, and
+    nondegenerate (only the zero bivector pairs to zero with every bivector). Unlike the dot product of
+    <span class="m">\mathbb{R}^6</span>, it pairs each coordinate with its complement, as in the formula of the note above,
+    rather than with itself. In the basis <span class="m">e_{01}\pm e_{23}</span>, <span class="m">e_{02}\mp e_{13}</span>,
+    <span class="m">e_{03}\pm e_{12}</span> it becomes diagonal, with three entries <span class="m">+2</span> and three
+    <span class="m">-2</span>: an inner product of signature <span class="m">(3,3)</span>, so the bivectors with it are the space
+    <span class="m">\mathbb{R}^{3,3}</span>. It is built from the outer product alone, so it does not depend on the metric of
+    <span class="m">\mathbb{R}(2,0,2)</span>: it is a metric of its own, on the bivectors, and the same whatever
+    <span class="m">e_0, \dots, e_3</span> square to.
+    </p>
+    <p>
+    Being indefinite, it has null vectors, nonzero bivectors with <span class="m">\langle X, X\rangle = 0</span>; these are
+    exactly the 2-blades, the lines of <span class="m">\mathbb{P}^3</span> (the Plücker relation). The lifted points are null
+    vectors of this kind, and a point lies on a conic when <span class="m">\langle\mathcal C, \hat P\rangle = 0</span>, when the
+    two are orthogonal. That is the same picture as CGA, where points are null vectors of <span class="m">\mathbb{R}^{3,1}</span>
+    and a point lies on a circle when it is orthogonal to the circle's vector, one level down: there in the algebra's own
+    vectors, here in its bivectors.
+    </p>
+    <p>
+    The algebra's own inner product is a different thing. Applied to two bivectors it uses the metric, and here it is
+    almost entirely zero: of the basis bivectors only <span class="m">e_{12}\cdot e_{12} = -1</span> is nonzero, since every
+    other one contains <span class="m">e_0</span> or <span class="m">e_3</span>. It could not express incidence, which is why the
+    page never uses it.
+    </p>
+  </details>
   <p>
     One tempting shortcut does not work: a bivector cannot act as a quadratic form through
     <span class="m">P\cdot\mathcal C\cdot P</span> with <span class="m">P</span> a vector, since
