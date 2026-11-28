@@ -162,6 +162,16 @@
   details.note summary { cursor: pointer; color: var(--ink); }
   details.note .md-live { overflow-x: auto; margin: 0.6rem 0; color: var(--ink); }
   details.note output.readout { display: block; }
+  /* A small copy of a figure, pinned at the top of an open note while the
+     note scrolls past. */
+  details.note .minors-pin {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--paper);
+    padding: 0.4rem 0 0.3rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 0.6rem;
+  }
+  details.note .pin-label { font-family: var(--display); font-size: 0.85rem; margin-top: 0.2rem; }
   details.note[open] summary { margin-bottom: 0.4rem; }
 
   figure.demo { margin: 2rem auto; }

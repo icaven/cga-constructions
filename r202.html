@@ -482,6 +482,10 @@
   </p>
   <details class="note" id="minors">
     <summary>How the minors give the conic</summary>
+    <div class="minors-pin">
+      <div id="w-conic-mini"></div>
+      <div class="pin-label">The points of <a href="#figure-5">Figure 5</a>: drag them here or there, and the matrices below follow.</div>
+    </div>
     <p>
       <b>A smaller case first: the line through two points.</b> The same method works with three columns instead of six. A line
       <span class="m">ax + by + c = 0</span> through two points satisfies one equation per point, with the row
@@ -1647,13 +1651,32 @@
         + " (for unit size)" + (Math.abs(self) < 1E-6 ? ": a 2-blade" : ": not a 2-blade")
         + ".  Largest |⟨C, Pᵢ⟩| = " + off.toExponential(1) + ".");
     };
+    // Figure 5, and a small copy pinned in the note under section 5. Both
+    // graphs hold the same point elements, so a drag in one moves the points
+    // of both; the other is then drawn again (ganja's graph redraws itself
+    // on a zero wheel step).
+    let graphs = [];
+    const redraw = g => g.onwheel({ preventDefault: () => {}, deltaY: 0 });
     const conicPlace = () => {
-      const host = document.getElementById("w-conic");
-      if (host) host.textContent = "";
-      place("w-conic", [
-        0xb95600, ...curvePool(five, conicF, 900),
-        0x2462b8, ...five.flatMap((Q, i) => [Q, ["P₁", "P₂", "P₃", "P₄", "P₅"][i]])
-      ], conicUpdate);
+      graphs = [["w-conic", 0.85, "360px"], ["w-conic-mini", 1.05, "220px"]].map(([id, scale, height]) => {
+        const host = document.getElementById(id);
+        if (host === null) return null;
+        host.textContent = "";
+        const g = this.graph([
+          0xb95600, ...curvePool(five, conicF, 900),
+          0x2462b8, ...five.flatMap((Q, i) => [Q, ["P₁", "P₂", "P₃", "P₄", "P₅"][i]])
+        ], { conformal: true, grid: true, scale, pointRadius: 2, fontSize: 2, lineWidth: 2 });
+        g.style.width = "100%";
+        g.style.height = height;
+        g.style.display = "block";
+        host.appendChild(g);
+        return g;
+      }).filter(g => g !== null);
+      graphs.forEach(g => g.addEventListener("input", () => {
+        graphs.forEach(h => { if (h !== g) redraw(h); });
+        conicUpdate();
+      }));
+      conicUpdate();
     };
     conicPlace();
     // The note's buttons: P1–P4 onto the line y = 0.4x + 0.3, or back. The
