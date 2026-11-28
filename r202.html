@@ -418,13 +418,37 @@
     \langle\mathcal P, \mathcal P\rangle + 2\lambda\langle\mathcal P, \hat C\rangle + \lambda^2\langle\hat C, \hat C\rangle = 0,</div>
   <p>
     a quadratic in <span class="m">\lambda</span>. As lines of <span class="m">\mathbb{P}^3</span>, a point lies on both conics exactly
-    when its chord meets both of those lines. Since <span class="m">y = x^2</span> is a 2-blade, <span class="m">\lambda = 0</span> is
+    when its chord meets both of those lines (<a href="#figure-6">Figure 6</a>). Since <span class="m">y = x^2</span> is a 2-blade, <span class="m">\lambda = 0</span> is
     always one root; the demo draws the other, <span class="m">m_1</span>, a second conic through the same four points (for the
     7-gon, the ellipse <span class="m">x^2 + 3y^2 + 3x - 10y + 3 = 0</span>). The four points themselves are found as in GAC:
     along the parabola, <span class="m">\langle\hat C, \hat P(t, t^2)\rangle = 0</span> is Descartes' quartic, and its known root
     leaves the cubic to solve.
   </p>
 </section>
+
+<figure class="widget col" id="figure-6" aria-label="Interactive figure: the meet of two conics in projective 3-space">
+  <div class="widget-controls">
+    <label>Curves:
+      <select id="w-meet3d-preset">
+        <option value="ellipse" selected>a circle and an ellipse</option>
+        <option value="circles">two circles</option>
+      </select>
+    </label>
+  </div>
+  <div class="wframe" id="w-meet3d"></div>
+  <figcaption>
+    <b>Figure 6.</b> The meet of two conics in <span class="m">\mathbb{P}^3</span>, in <a href="#figure-2">Figure 2</a>'s chart:
+    the floor is the plane, with <span class="m">K</span> (light green) and the twisted cubic above it.
+    <span class="m">X</span> (orange) and <span class="m">Y</span> (teal) meet in the dark points. Their pencil
+    <span class="m">X + \lambda Y</span> holds two 2-blades, <span class="m">m_1</span> (red) and <span class="m">m_2</span> (blue),
+    lines of <span class="m">\mathbb{P}^3</span>, and the chord of each common point (purple) meets both of them, at the small
+    dots: a point lies on <span class="m">X</span> and <span class="m">Y</span> exactly when its chord does. For two circles one
+    2-blade is their radical axis, a line of the plane, which as <span class="m">\ell\wedge e_3</span> is the vertical line above
+    the axis's pole. (Descartes' pencil is not shown: one of its 2-blades is <span class="m">y = x^2</span>, the line
+    <span class="m">e_0\wedge e_1</span>, which lies at infinity in this chart.) Drag in this view to turn it.
+    <output id="w-meet3d-out" class="readout"></output>
+  </figcaption>
+</figure>
 
 <section class="col" id="polygons">
   <h2><span class="no">6</span>The polygons</h2>
@@ -454,10 +478,10 @@
   </dl>
 </aside>
 
-<figure class="demo wide" id="figure-6" aria-label="Live demo: regular polygons in R(2,0,2)">
+<figure class="demo wide" id="figure-7" aria-label="Live demo: regular polygons in R(2,0,2)">
   <div class="frame"><button type="button" class="close" hidden>Close</button><iframe src="r202-polygons.html#n17" title="Regular polygons in R(2,0,2)" loading="lazy"></iframe></div>
   <figcaption>
-    <span><b>Figure 6.</b> Demo · <span class="m">\mathbb{R}(2,0,2)</span>. Opens on the 17-gon; choose any of the fourteen polygons,
+    <span><b>Figure 7.</b> Demo · <span class="m">\mathbb{R}(2,0,2)</span>. Opens on the 17-gon; choose any of the fourteen polygons,
       step through the construction, and read the recorded operations on the right. Zoom out for the parabola's larger circles.</span>
     <span class="actions"><button type="button" class="expand">Full screen</button> <a href="r202-polygons.html#n17">Open page</a></span>
   </figcaption>
@@ -518,7 +542,7 @@
   <p>
     Among those are the rotations about <span class="m">O</span> and the reflections in lines through <span class="m">O</span>,
     the Euclidean motions that fix the circle, and a compass construction moves with exactly these
-    (<a href="#figure-7">Figure 7</a>). No <span class="m">K</span> does better: a translation fixes no nondegenerate conic, so
+    (<a href="#figure-8">Figure 8</a>). No <span class="m">K</span> does better: a translation fixes no nondegenerate conic, so
     in this model a compass construction can move with at most the rotations and reflections about one point, where CGA's
     versors give it every Euclidean motion. For constructing points this does not matter, since every step gives the same
     points whatever maps act on the model. It would matter only for moving a finished construction as a whole instead of
@@ -545,11 +569,11 @@
     The choice of <span class="m">K</span> also sets the geometry of the maps that act on the model: they are the projective
     maps fixing <span class="m">K</span>, the motions of the hyperbolic plane inside <span class="m">K</span> and of the de Sitter
     plane outside it. Every real conic is projectively equivalent to every other, so each choice gives the same geometry,
-    drawn in a different picture. <a href="#figure-7">Figure 7</a> draws the lift for three choices, with the maps fixing each.
+    drawn in a different picture. <a href="#figure-8">Figure 8</a> draws the lift for three choices, with the maps fixing each.
   </p>
 </section>
 
-<figure class="widget col" id="figure-7" aria-label="Interactive figure: the lift for a chosen conic K, and the maps fixing K">
+<figure class="widget col" id="figure-8" aria-label="Interactive figure: the lift for a chosen conic K, and the maps fixing K">
   <div class="widget-controls">
     <label>K:
       <select id="w-k-choice">
@@ -568,7 +592,7 @@
   </div>
   <div class="wframe" id="w-k3d"></div>
   <figcaption>
-    <b>Figure 7.</b> The lift of <a href="#figure-2">Figure 2</a> for a chosen <span class="m">K</span>. As there, the floor is
+    <b>Figure 8.</b> The lift of <a href="#figure-2">Figure 2</a> for a chosen <span class="m">K</span>. As there, the floor is
     the plane, each line drawn at its pole with respect to <span class="m">K</span>; <span class="m">K</span> is green, and the
     twisted cubic of its tangents rises above it. P's chord is purple, its shadow, the polar of P, blue, and it crosses the
     floor at the grey point. The slider moves P by the maps fixing <span class="m">K</span>, a Möbius map of the cubic's
@@ -769,7 +793,109 @@
     }
   });
 
-  // Figure 7: the lift for a chosen conic K, drawn like Figure 2, and the maps
+  // Figure 6: the meet of two conics in ℙ³: the 2-blades m1, m2 of their
+  // pencil as lines, and the chords of the common points meeting both. The
+  // geometry is circle_division/k_conics.js (tested by
+  // verification/check_k_conics.js), drawn in Figure 2's chart with ganja.js's
+  // WebGL graph (in CGA3D, for display only).
+  Algebra(4, 1, () => {
+    const host = document.getElementById("w-meet3d");
+    if (host === null) return;
+    const KC = CircleDivision.kConics, KP = KC.Ks.parabola;
+    const ni = 1e4 + 1e5, no = 0.5*(1e5 - 1e4);
+    const p3 = (x, y, z) => no + x*1e1 + y*1e2 + z*1e3 + 0.5*(x*x + y*y + z*z)*ni;
+    const hidden = p3(0, -100, 0), hiddenSegment = [hidden, hidden];
+    const menu = document.getElementById("w-meet3d-preset");
+    const presetName = () => (menu && KC.pencilPresets[menu.value]) ? menu.value : "ellipse";
+
+    // Figure 2's chart and display.
+    const atUV = (u, v, H) => p3(0.55*u, 0.22*H, -0.55*(v - 0.7));
+    const [u0, u1, v0, v1] = [-3.4, 3.4, -1.6, 3.2];
+    const visible = q => q !== null && q[0] > u0 - 1.7 && q[0] < u1 + 1.7 && q[1] > v0 - 1.2 && q[1] < v1 + 1.2
+      && Math.abs(0.22*q[2]) < 1.8;
+    const polyline = qs => {
+      const out = [];
+      for (let i = 0; i + 1 < qs.length; i++) {
+        const a = qs[i], b = qs[i + 1];
+        if (visible(a) && visible(b) && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 0.8) out.push([atUV(...a), atUV(...b)]);
+      }
+      return out;
+    };
+    const pool = (segments, size) => [...Array(size)].map((_, i) => () => segments()[i] || hiddenSegment);
+    const tanSweep = (n, f) => [...Array(n + 1)].map((_, i) => f(Math.tan(-1.565 + 3.13*i/n)));
+    const corners = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+    const frameEdges = corners.map((c, i) => [atUV(...c, 0), atUV(...corners[(i + 1) % 4], 0)]);
+    const axes = [[atUV(u0, 0, 0), atUV(u1, 0, 0)], [atUV(0, v0, 0), atUV(0, v1, 0)]];
+    const curveK = polyline(tanSweep(600, t => KC.touch(KP, t)));
+    const cubic = polyline(tanSweep(600, t => KC.cubic(KP, t)));
+
+    // Everything that depends on the preset, computed once per preset.
+    let key = null, data = null;
+    const state = () => {
+      if (key === presetName()) return data;
+      key = presetName();
+      const pre = KC.pencilPresets[key], Yc = KC.shapeConic(pre.Y);
+      const X = KC.conicBivector(KC.shapeConic(pre.X)), Y = KC.conicBivector(Yc);
+      const pb = KC.pencilBlades(X, Y), pts = KC.circleMeets(pre.X.circle, Yc);
+      const lines = pb ? pb.blades.map(KC.bladeLine) : [];
+      const spans = pts.map(KC.chordSpan).filter(c => c !== null);
+      const along = ([a, d]) => polyline(tanSweep(800, l => KC.vectorChart(a.map((c, k) => c + l*d[k]))));
+      const shape = sh => polyline([...Array(181)].map((_, i) => [...KC.shapePoint(sh, 2*Math.PI*i/180), 0]));
+      const meets = [[], []];
+      let worst = 0;
+      spans.forEach(([a, d]) => lines.forEach(([u, w], j) => {
+        const m = KC.meetLines(a, d, u, w);
+        if (m === null) return;
+        worst = Math.max(worst, m.residual);
+        meets[j].push(KC.vectorChart(m.point));
+      }));
+      data = { X: shape(pre.X), Y: shape(pre.Y), pts: pts.map(P => [P[0], P[1], 0]), lines: lines.map(along),
+               chords: [].concat(...spans.map(along)), meets, worst, lambdas: pb ? pb.lambdas : null };
+      return data;
+    };
+    const dot = q => visible(q) ? atUV(...q) : hidden;
+    const labelOn = segs => () => { const s = segs(); if (s.length === 0) return hiddenSegment;
+      const q = s[Math.floor(s.length/3)][1]; return [q, q]; };
+
+    const scene = [
+      0x9aa3ad, ...frameEdges, ...axes,
+      0x7cbf8a, ...curveK, [atUV(...KC.touch(KP, 1.2)), atUV(...KC.touch(KP, 1.2))], "K",
+      0x17202e, ...cubic,
+      0xb95600, ...pool(() => state().X, 181), labelOn(() => state().X), "X",
+      0x1f8a8a, ...pool(() => state().Y, 181), labelOn(() => state().Y), "Y",
+      0x7a3fb0, ...pool(() => state().chords, 3300),
+      0xc0392b, ...pool(() => state().lines[0] || [], 800), labelOn(() => state().lines[0] || []), "m₁",
+      0x2462b8, ...pool(() => state().lines[1] || [], 800), labelOn(() => state().lines[1] || []), "m₂",
+      0xc0392b, ...[0, 1, 2, 3].map(i => () => dot(state().meets[0][i] || null)),
+      0x2462b8, ...[0, 1, 2, 3].map(i => () => dot(state().meets[1][i] || null)),
+      0x17202e, ...[0, 1, 2, 3].map(i => () => dot(state().pts[i] || null))
+    ];
+    const readout = () => {
+      const d = state(), el = document.getElementById("w-meet3d-out");
+      if (el === null) return;
+      el.textContent = (d.lambdas
+        ? "The 2-blades of X + λY: λ = " + d.lambdas.map(l => l === Infinity ? "∞" : l.toFixed(3)).join(" (m₁) and ") + " (m₂). "
+        : "The pencil's 2-blades are complex. ")
+        + d.pts.length + " real common points; each chord meets m₁ and m₂ (largest residual "
+        + d.worst.toExponential(1) + ").";
+    };
+    try {
+      const canvas = this.graph(scene, { conformal: true, gl: true, grid: false, htmlText: true, h: 0.6, p: -0.4, z: 5.5,
+                                         lineWidth: 2.5, pointRadius: 1.3 });
+      canvas.style.width = "100%";
+      canvas.style.height = "400px";
+      canvas.style.display = "block";
+      host.appendChild(canvas);
+      const redraw = () => { canvas.update(scene); readout(); };
+      if (menu) menu.addEventListener("change", redraw);
+      redraw();
+    } catch (e) {
+      host.textContent = "This figure needs WebGL.";
+      console.warn("Figure 6 could not be drawn:", e);
+    }
+  });
+
+  // Figure 8: the lift for a chosen conic K, drawn like Figure 2, and the maps
   // fixing K moving P and its chord. The geometry is circle_division/k_conics.js
   // (tested by verification/check_k_conics.js); this draws it with ganja.js's
   // WebGL graph (in CGA3D, for display only). Curves that change with K or the
@@ -924,7 +1050,7 @@
       redraw();
     } catch (e) {
       host.textContent = "This figure needs WebGL.";
-      console.warn("Figure 7 could not be drawn:", e);
+      console.warn("Figure 8 could not be drawn:", e);
     }
   });
 

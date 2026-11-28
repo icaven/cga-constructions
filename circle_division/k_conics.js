@@ -1,5 +1,5 @@
 // The fixed conic K of the ℝ(2,0,2) lift, for three choices of K, and the
-// geometry Figure 7 of r202.html draws for each. Plain numbers, no algebra:
+// geometry Figure 8 of r202.html draws for each. Plain numbers, no algebra:
 // loaded as a plain script, and tested in verification/check_k_conics.js.
 //
 // A K is given by its tangents, L(t) = b0 + t b1 + t² b2, as coefficients
@@ -156,6 +156,106 @@ CircleDivision.kConics = (() => {
     return Math.min(Math.hypot(...a.map((v, i) => v - b[i])), Math.hypot(...a.map((v, i) => v + b[i])));
   };
 
+  // ---------------------------------------------------------------------------
+  // Pencils in the parabola lift (r202.html's lift and conic map, Figure 6)
+  // ---------------------------------------------------------------------------
+  //
+  // Vectors of ℝ⁴ here are coefficient lists [e0, e1, e2, e3]; the line part
+  // a e1 + b e2 + c e0 is the line (a, b, c). Bivectors are
+  // [e01, e02, e03, e12, e13, e23].
+
+  // The conic A x² + B xy + C y² + D x + E y + F as a bivector, the pairing
+  // X ∧ Y = ⟨X, Y⟩ e0123, and the lift of a point.
+  const conicBivector = ([A, B, C, D, E, F]) => [A, B, F, C, D, A + E];
+  const pairing = (X, Y) => X[0]*Y[5] - X[1]*Y[4] + X[2]*Y[3] + X[3]*Y[2] - X[4]*Y[1] + X[5]*Y[0];
+  const liftBivector = ([x, y]) => [y, -x, y*y, 1, -x*y, x*x - y];
+
+  // The 2-blades of the pencil X + λY: the roots of
+  // ⟨X, X⟩ + 2λ⟨X, Y⟩ + λ²⟨Y, Y⟩ = 0 (null when complex).
+  const pencilBlades = (X, Y) => {
+    const a = pairing(X, X), b = pairing(X, Y), c = pairing(Y, Y), d = b*b - a*c;
+    if (d < 0) return null;
+    const lambdas = Math.abs(c) < 1E-12 ? [Infinity, -a/(2*b)] : [(-b - Math.sqrt(d))/c, (-b + Math.sqrt(d))/c];
+    return { lambdas, blades: lambdas.map(l => l === Infinity ? Y.slice() : X.map((v, i) => v + l*Y[i])) };
+  };
+
+  // A 2-blade B = u ∧ w as a line of ℙ³: two vectors spanning it, from the
+  // columns of its antisymmetric matrix (each is u (w·f) - w (u·f)).
+  const bladeLine = B => {
+    const M = [[0, B[0], B[1], B[2]], [-B[0], 0, B[3], B[4]], [-B[1], -B[3], 0, B[5]], [-B[2], -B[4], -B[5], 0]];
+    const cols = [0, 1, 2, 3].map(j => M.map(r => r[j]));
+    const norm = v => Math.hypot(...v);
+    const v1 = cols.reduce((p, q) => norm(q) > norm(p) ? q : p);
+    const u1 = v1.map(c => c/norm(v1));
+    const rest = cols.map(v => { const k = v.reduce((s, c, i) => s + c*u1[i], 0); return v.map((c, i) => c - k*u1[i]); });
+    const v2 = rest.reduce((p, q) => norm(q) > norm(p) ? q : p);
+    return [u1, v2.map(c => c/norm(v2))];
+  };
+
+  // The chord of a point (the parabola K) as two vectors of ℝ⁴, A and D.
+  const chordSpan = P => {
+    const s = sigmaOf(Ks.parabola, P);
+    if (s === null) return null;
+    const { Al, Ah, Dl, Dh } = chordVectors(Ks.parabola, s);
+    return [[Al[2], Al[0], Al[1], Ah], [Dl[2], Dl[0], Dl[1], Dh]];
+  };
+  // A vector of ℝ⁴ in Figure 2's chart (the parabola's): [u, v, H] or null.
+  const vectorChart = v => chart(Ks.parabola, [v[1], v[2], v[0]], v[3]);
+
+  // Where the lines spanned by (p, q) and (u, w) meet: α p + β q = γ u + δ w,
+  // solved from three of the four equations (the best determined), with the
+  // residual of the fourth. Returns the vector and the relative residual.
+  const det3 = m => m[0][0]*(m[1][1]*m[2][2] - m[1][2]*m[2][1]) - m[0][1]*(m[1][0]*m[2][2] - m[1][2]*m[2][0])
+    + m[0][2]*(m[1][0]*m[2][1] - m[1][1]*m[2][0]);
+  const meetLines = (p, q, u, w) => {
+    const rows = [0, 1, 2, 3].map(i => [p[i], q[i], -u[i], -w[i]]);
+    let best = null;
+    for (let skip = 0; skip < 4; skip++) {
+      const R = rows.filter((_, i) => i !== skip);
+      const x = [0, 1, 2, 3].map(j => (j % 2 ? -1 : 1) * det3(R.map(r => r.filter((_, k) => k !== j))));
+      const n = Math.hypot(...x);
+      if (n < 1E-14) continue;
+      const res = Math.abs(rows[skip].reduce((s, c, k) => s + c*x[k], 0)) / (n * Math.hypot(...rows[skip]) + 1E-300);
+      if (best === null || res < best.res) best = { x: x.map(c => c/n), res };
+    }
+    if (best === null) return null;
+    const [al, be] = best.x;
+    return { point: p.map((c, i) => al*c + be*q[i]), residual: best.res };
+  };
+
+  // The presets of Figure 6: X a circle, Y an ellipse or a circle, each as a
+  // shape (for drawing and for the circle's meets) and as coefficients.
+  const shapeConic = sh => {
+    if (sh.circle) { const [cx, cy, r] = sh.circle; return [1, 0, 1, -2*cx, -2*cy, cx*cx + cy*cy - r*r]; }
+    const [cx, cy, a, b] = sh.ellipse;
+    return [1/(a*a), 0, 1/(b*b), -2*cx/(a*a), -2*cy/(b*b), cx*cx/(a*a) + cy*cy/(b*b) - 1];
+  };
+  const shapePoint = (sh, th) => sh.circle
+    ? [sh.circle[0] + sh.circle[2]*Math.cos(th), sh.circle[1] + sh.circle[2]*Math.sin(th)]
+    : [sh.ellipse[0] + sh.ellipse[2]*Math.cos(th), sh.ellipse[1] + sh.ellipse[3]*Math.sin(th)];
+  const pencilPresets = {
+    // (Chosen so that every point where a chord meets m1 or m2 is in view.)
+    ellipse: { label: "a circle and an ellipse", X: { circle: [-0.05, 0.4, 0.95] }, Y: { ellipse: [-0.3, 0.7, 1.6, 0.45] } },
+    circles: { label: "two circles", X: { circle: [0.5, 0, 1.25] }, Y: { circle: [0, 1, 1.3] } }
+  };
+
+  // The real points of a circle (cx, cy, r) on the conic Y, by bisection
+  // around the circle.
+  const circleMeets = ([cx, cy, r], Y) => {
+    const at = th => [cx + r*Math.cos(th), cy + r*Math.sin(th)];
+    const f = th => { const [x, y] = at(th); return Y[0]*x*x + Y[1]*x*y + Y[2]*y*y + Y[3]*x + Y[4]*y + Y[5]; };
+    const out = [];
+    for (let i = 0; i < 720; i++) {
+      let a = 2*Math.PI*i/720, b = 2*Math.PI*(i + 1)/720;
+      if ((f(a) < 0) === (f(b) < 0)) continue;
+      for (let k = 0; k < 60; k++) { const m = (a + b)/2; if ((f(a) < 0) === (f(m) < 0)) a = m; else b = m; }
+      out.push(at((a + b)/2));
+    }
+    return out;
+  };
+
   return { Ks, tangent, chart, cubic, touch, sigmaOf, pointOf, roots, chordVectors, chordPoint, pierce, polar,
-           moveSigma, movePoint, plucker, mobiusMatrix, lambda2, chordCheck };
+           moveSigma, movePoint, plucker, mobiusMatrix, lambda2, chordCheck,
+           conicBivector, pairing, liftBivector, pencilBlades, bladeLine, chordSpan, vectorChart, meetLines, circleMeets,
+           shapeConic, shapePoint, pencilPresets };
 })();

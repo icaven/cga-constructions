@@ -10,7 +10,7 @@ constructions built on it. None of them is needed to view the pages.
 | `check_r202_claims.js` | `circle_division/r202_constructions.js`: meet points lie on both objects, σ gives squared distances, rotors and the lift |
 | `check_sigma_span.py` | That σ, the point-circle map, is not in the algebra of maps made from products, grade projections and reversion (the null factor e0 cannot be removed), and that adding the dual makes every linear map expressible |
 | `check_sigma_metrics.js` | The point-circle map σ for the Euclidean, Minkowski and Galilean forms of `r202.html`'s Figure 3: squared distances by the pairing, the compass curve, and the Euclidean case against `r202_constructions.js` |
-| `check_k_conics.js` | `circle_division/k_conics.js`, the geometry of `r202.html`'s Figure 7 for each choice of K: touch points and tangents, the chord's Plücker formula and its shadow, and the maps fixing K, including that Λ²G takes chords to chords |
+| `check_k_conics.js` | `circle_division/k_conics.js`, the geometry of `r202.html`'s Figures 6 and 8: for each choice of K, touch points and tangents, the chord's Plücker formula and its shadow, and the maps fixing K (Λ²G takes chords to chords); and the pencils' 2-blades with the common points' chords meeting them |
 | `dump_constructions.js` | Dumps every construction (titles, ops, points) for `cga`, `gac` or `r202`, for before/after comparisons of shared code |
 | `compare_models.js` | Every point of every ℝ(2,0,2) construction against the CGA2d and GAC ones, and no CGA in the ℝ(2,0,2) trace |
 

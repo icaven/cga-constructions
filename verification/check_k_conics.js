@@ -1,4 +1,4 @@
-// Checks of circle_division/k_conics.js, the geometry of Figure 7 in r202.html,
+// Checks of circle_division/k_conics.js, the geometry of Figures 6 and 8 in r202.html,
 // for each choice of K (parabola, unit circle, hyperbola):
 //
 //   - the touch points lie on K, and each tangent is the polar of its touch point;
@@ -9,7 +9,9 @@
 //   - the Möbius maps act on the plane as described, keep the level sets of
 //     K's equation, and Λ²G takes P's chord to the chord of the moved point;
 //   - points inside K have no real tangents, points outside have two;
-//   - a Euclidean circle moved by the maps stays a circle only for the circle K.
+//   - a Euclidean circle moved by the maps stays a circle only for the circle K;
+//   - for the pencils of Figure 6, the 2-blades m1, m2 and the chords of the
+//     common points meeting both (and a chord that does not).
 //
 //   node verification/check_k_conics.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -102,6 +104,32 @@ for (const [name, K] of Object.entries(KC.Ks)) {
   }
   const sIn = KC.sigmaOf(K, K.inside), sOut = KC.sigmaOf(K, K.outside);
   ok(name + ': the inside point has no real tangents, the outside point two', KC.roots(sIn) === null && KC.roots(sOut) !== null);
+}
+// Pencils (Figure 6): the 2-blades m1, m2 of X + λY, and the chords of the
+// common points meeting both, against the chord of a point on neither curve.
+const wedge = (u, w) => [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].map(([i, j]) => u[i]*w[j] - u[j]*w[i]);
+for (const [name, pre] of Object.entries(KC.pencilPresets)) {
+  const Xc = KC.shapeConic(pre.X), Yc = KC.shapeConic(pre.Y), X = KC.conicBivector(Xc), Y = KC.conicBivector(Yc);
+  const pts = KC.circleMeets(pre.X.circle, Yc), pb = KC.pencilBlades(X, Y);
+  ok('pencil ' + name + ': real 2-blades and ' + pts.length + ' real common points', pb !== null && pts.length >= 2);
+  const scale = Math.hypot(...X) * Math.hypot(...Y);
+  ok('pencil ' + name + ': m1, m2 are 2-blades', pb.blades.every(B => Math.abs(KC.pairing(B, B)) < 1e-9*scale));
+  let incid = 0, span = 0, meet = 0, line = 0;
+  pb.blades.forEach(B => { const [u, w] = KC.bladeLine(B); line = Math.max(line, unitDiff(wedge(u, w), B)); });
+  for (const P of pts) {
+    const L = KC.liftBivector(P);
+    [X, Y, ...pb.blades].forEach(B => { incid = Math.max(incid, Math.abs(KC.pairing(B, L)) / (Math.hypot(...B)*Math.hypot(...L))); });
+    const [a, d] = KC.chordSpan(P);
+    span = Math.max(span, unitDiff(wedge(a, d), L));
+    pb.blades.forEach(B => { const [u, w] = KC.bladeLine(B); meet = Math.max(meet, KC.meetLines(a, d, u, w).residual); });
+  }
+  ok('pencil ' + name + ': the common points lie on X, Y, m1 and m2', incid < 1e-9, incid.toExponential(1));
+  ok('pencil ' + name + ': chordSpan spans the lift', span < 1e-9, span.toExponential(1));
+  ok('pencil ' + name + ': bladeLine spans each 2-blade', line < 1e-9, line.toExponential(1));
+  ok('pencil ' + name + ': each common point\'s chord meets m1 and m2', meet < 1e-9, meet.toExponential(1));
+  const [a, d] = KC.chordSpan([1.9, -1.7]);
+  const miss = Math.min(...pb.blades.map(B => { const [u, w] = KC.bladeLine(B); return KC.meetLines(a, d, u, w).residual; }));
+  ok('pencil ' + name + ': the chord of a point on neither curve misses them', miss > 1e-3, miss.toExponential(1));
 }
 console.log(fails ? fails + ' FAILED' : 'all passed');
 process.exitCode = fails ? 1 : 0;
