@@ -32,8 +32,8 @@
     straightedge is PGA2D's, the compass is a bivector built from a distance, and two circles meet on a line of their <a href="#pencils">pencil</a>.
   </p>
   <p>
-    As on the CGA page, every construction starts from two given points, <span class="m">O</span> and
-    <span class="m">V_0</span>, coordinates are read only to choose a point of an intersection, and each demo step lists the
+    As on the CGA page, every construction starts from two given points, <span class="m">O = (0, 0)</span> and
+    <span class="m">V_0 = (1, 0)</span>, coordinates are read only to choose a point of an intersection, and each demo step lists the
     operations it ran. This page assumes the geometric algebra of <a href="index.html#primer">section 1 of the CGA page</a>.
   </p>
   <nav class="toc" aria-label="Contents">
@@ -83,6 +83,25 @@
     monomials of its coordinates, and incidence the outer product: <span class="m">\langle \mathcal C, \hat P\rangle</span>
     is the conic's equation evaluated at the point.
   </p>
+  <p>
+    One tempting shortcut does not work: a bivector cannot act as a quadratic form through
+    <span class="m">P\cdot\mathcal C\cdot P</span> with <span class="m">P</span> a vector, since
+    <span class="m">(P\cdot B)\cdot P = \pm B\cdot(P\wedge P) = 0</span> for every bivector <span class="m">B</span>.
+  </p>
+  <details class="note">
+    <summary>Why it vanishes, in basis vectors</summary>
+    With <span class="m">P = p_0 e_0 + p_1 e_1 + p_2 e_2 + p_3 e_3</span>,
+    <span class="m">a\cdot(b\wedge c) = (a\cdot b)\,c - (a\cdot c)\,b</span>, and only
+    <span class="m">e_1\cdot e_1 = e_2\cdot e_2 = 1</span> nonzero:
+    <span class="m">P\cdot e_{12} = p_1 e_2 - p_2 e_1</span>, a quarter turn of <span class="m">P</span>, so
+    <span class="m">(P\cdot e_{12})\cdot P = p_1p_2 - p_2p_1 = 0</span>; and
+    <span class="m">P\cdot e_{01} = -p_1 e_0</span> is null, so <span class="m">(P\cdot e_{01})\cdot P = 0</span>
+    (likewise for <span class="m">e_{02}, e_{13}, e_{23}</span>, while <span class="m">P\cdot e_{03} = 0</span>).
+    In matrix terms, <span class="m">P\mapsto P\cdot B</span> is antisymmetric, and
+    <span class="m">P^{\mathsf T}BP = 0</span> for any antisymmetric <span class="m">B</span>; a conic needs a symmetric
+    form. The model sidesteps this by pairing two bivectors, <span class="m">\mathcal C\wedge\hat P</span>, with the
+    point's lift quadratic in its coordinates.
+  </details>
 </section>
 
 <section class="col" id="points">
@@ -117,6 +136,20 @@
     <span class="m">\mathbb{P}^3</span>, where the plane's lines are points of the floor <span class="m">e_3 = 0</span> and
     <span class="m">\hat P</span> is a chord of the cubic above them.
   </p>
+  <details class="note">
+    <summary>Pole and polar</summary>
+    A conic with symmetric matrix <span class="m">M</span>, the equation <span class="m">v^{\mathsf T}Mv = 0</span> for
+    <span class="m">v = (x, y, 1)</span>, pairs each point <span class="m">p</span> with the line <span class="m">Mp</span>, its
+    <a href="https://en.wikipedia.org/wiki/Pole_and_polar">polar</a>; the point is the line's pole. For
+    <span class="m">K: x^2 = 4y</span>, the polar of <span class="m">(p, q)</span> is <span class="m">px - 2y - 2q = 0</span>. For a
+    point on <span class="m">K</span> the polar is the tangent there; for a point outside, it is the line through the two
+    touch points of its tangents (the polar of <span class="m">(0, -1)</span> is <span class="m">y = 1</span>, through
+    <span class="m">(\pm 2, 1)</span>); for a point inside, it is a line that misses <span class="m">K</span>. The pairing is
+    symmetric: <span class="m">p</span> lies on the polar of <span class="m">q</span> exactly when <span class="m">q</span> lies on
+    the polar of <span class="m">p</span>. Since it is linear and one to one, it can draw lines as points, which is how the
+    floor of <a href="#figure-2">Figure 2</a> shows the plane: the lines through P are drawn at their poles, which lie on
+    the polar of P.
+  </details>
 </section>
 
 <figure class="widget col" id="figure-1" aria-label="Interactive figure: a point and its two tangents to K">
@@ -163,18 +196,6 @@
     Every bivector is a conic (up to scale), degenerate ones included, and a point lies on it exactly when
     <span class="m">\mathcal C\wedge\hat P = 0</span>.
   </p>
-  <p>
-    The <span class="m">A + E</span> comes from the lift's coordinates, not from the conic. In
-    <span class="m">\mathcal C\wedge\hat P</span>, each coefficient of <span class="m">\mathcal C</span> multiplies the lift's
-    coefficient on the complementary pair of indices, and the lift's <span class="m">e_{23}</span> coefficient is
-    <span class="m">x^2 - y</span>, not <span class="m">x^2</span>. So <span class="m">A\,e_{01}</span> contributes
-    <span class="m">A(x^2 - y)</span>, and an extra <span class="m">A</span> on <span class="m">e_{23}</span>, which pairs with the
-    lift's <span class="m">y</span>, restores <span class="m">Ax^2</span>. Some such mixing is unavoidable: the lift must be a
-    2-blade, so its coefficients satisfy the Plücker relation <span class="m">p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} = 0</span>,
-    and no pairing of the six monomials <span class="m">1, x, y, x^2, xy, y^2</span> into three products makes it hold
-    (<span class="m">1\cdot xy = x\cdot y</span> leaves <span class="m">x^2\cdot y^2</span> over). A different
-    <span class="m">K</span> moves the mixing elsewhere, but cannot remove it.
-  </p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Conic</th><th>Equation</th><th>Bivector</th></tr></thead>
@@ -187,6 +208,32 @@
       </tbody>
     </table>
   </div>
+  <p>
+    The <span class="m">A + E</span> in the formula, which gives <span class="m">K</span> its <span class="m">-3e_{23}</span>,
+    comes from the lift's coordinates, not from the conic. In
+    <span class="m">\mathcal C\wedge\hat P</span>, each coefficient of <span class="m">\mathcal C</span> multiplies the lift's
+    coefficient on the complementary pair of indices, and the lift's <span class="m">e_{23}</span> coefficient is
+    <span class="m">x^2 - y</span>, not <span class="m">x^2</span>. So <span class="m">A\,e_{01}</span> contributes
+    <span class="m">A(x^2 - y)</span>, and an extra <span class="m">A</span> on <span class="m">e_{23}</span>, which pairs with the
+    lift's <span class="m">y</span>, restores <span class="m">Ax^2</span>. Some such mixing is unavoidable: the lift must be a
+    2-blade, so its coefficients satisfy the Plücker relation <span class="m">p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} = 0</span>,
+    and no pairing of the six monomials <span class="m">1, x, y, x^2, xy, y^2</span> into three products makes it hold
+    (<span class="m">1\cdot xy = x\cdot y</span> leaves <span class="m">x^2\cdot y^2</span> over). A different
+    <span class="m">K</span> moves the mixing elsewhere, but cannot remove it.
+  </p>
+  <details class="note">
+    <summary>Plücker coordinates</summary>
+    A line of <span class="m">\mathbb{P}^3</span> through the points <span class="m">a</span> and <span class="m">b</span> has the six
+    coordinates <span class="m">p_{ij} = a_i b_j - a_j b_i</span>, <span class="m">0 \le i &lt; j \le 3</span>. Other points of the
+    line change them only by a common factor, so they belong to the line itself. In geometric algebra they are just the
+    coefficients of the 2-blade <span class="m">a\wedge b = \sum p_{ij}\,e_{ij}</span>. Not every bivector is a line: a
+    bivector <span class="m">B</span> is a 2-blade exactly when <span class="m">B\wedge B = 2(p_{01}p_{23} - p_{02}p_{13} +
+    p_{03}p_{12})\,e_{0123}</span> vanishes, the Plücker relation. And two lines meet exactly when
+    <span class="m">\langle L, M\rangle = 0</span>, the condition behind the chords meeting <span class="m">m_1</span> and
+    <span class="m">m_2</span> in <a href="#figure-6">Figure 6</a>. See
+    <a href="https://en.wikipedia.org/wiki/Pl%C3%BCcker_coordinates">Plücker coordinates</a> (Wikipedia), or
+    <a class="cite" href="#ref-gunn-thesis">Gunn (2011)</a>, which treats lines as bivectors in the same way.
+  </details>
   <p>
     A line of the plane is its own PGA2D vector wedged with <span class="m">e_3</span>, and incidence with it reduces to
     PGA2D's <span class="m">p\wedge\ell = 0</span>. The self-pairing
@@ -357,11 +404,21 @@
 </figure>
 
 <section class="col primer-cont">
-  <h3>Rotors: PGA2D, then lift again</h3>
+  <h3 id="rotors">Rotors: PGA2D, then lift again</h3>
   <p>
-    The rotor taking <span class="m">V_0</span> to <span class="m">V_1</span> about <span class="m">O</span> is a PGA2D rotor, the
-    product of the reflections in the x-axis and in the line through <span class="m">O</span> perpendicular to
-    <span class="m">V_0V_1</span>. That second line is the PGA2D dual of the ideal point <span class="m">\pi(V_0) - \pi(V_1)</span>:
+    Every polygon is inscribed in the unit circle about its centre <span class="m">O = (0, 0)</span>, starting from the given
+    vertex <span class="m">V_0 = (1, 0)</span> on the x-axis. Once the construction has found the next vertex
+    <span class="m">V_1</span>, the rest can be reached by turning <span class="m">V_0</span> step by step about
+    <span class="m">O</span>. The rotor taking <span class="m">V_0</span> to <span class="m">V_1</span> about
+    <span class="m">O</span> is a PGA2D rotor, the product of the reflections in the x-axis, the line
+    <span class="m">OV_0</span>, and in the perpendicular bisector of <span class="m">V_0V_1</span>, which passes through
+    <span class="m">O</span> because <span class="m">V_0</span> and <span class="m">V_1</span> are the same distance from it. The
+    first reflection fixes <span class="m">V_0</span> and the second takes it to <span class="m">V_1</span>, so the product turns
+    the plane about <span class="m">O</span> by the angle <span class="m">V_0OV_1</span>, a step of the polygon. (The 15-gon is the
+    one exception: its construction finds the edge <span class="m">V_5V_6</span> first, so its rotor is built from that edge,
+    with the line <span class="m">OV_5</span> in place of the x-axis; it is the same rotation, by
+    <span class="m">2\pi/15</span>.) The bisector is the
+    PGA2D dual of the ideal point <span class="m">\pi(V_0) - \pi(V_1)</span>, the direction of <span class="m">V_0V_1</span>:
   </p>
   <div class="md">R = \big(\pi(V_0) - \pi(V_1)\big)^{*}\,\ell(L_x), \qquad \hat V_{k+1} = {\uparrow}\big(R\,\pi(\hat V_k)\,\tilde R\big).</div>
   <p>
@@ -369,6 +426,26 @@
     but it is the chord of the <em>rotated</em> cubic, not the lift of the rotated point: the lift is built on
     <span class="m">K</span>, and a rotation moves <span class="m">K</span>. Section 8 says which maps do act on lifts directly.
   </p>
+  <details class="note">
+    <summary>What a translator does to a conic</summary>
+    The PGA2D translator <span class="m">T = 1 + \tfrac12(d_y e_{20} - d_x e_{01})</span> fixes <span class="m">e_0</span>
+    and <span class="m">e_3</span> and adds multiples of <span class="m">e_0</span> to <span class="m">e_1, e_2</span>. On the
+    bivectors it fixes <span class="m">e_{01}, e_{02}, e_{03}</span> and takes
+    <span class="m">e_{13} \mapsto e_{13} - d_x e_{03}</span>, <span class="m">e_{23} \mapsto e_{23} - d_y e_{03}</span>,
+    <span class="m">e_{12} \mapsto e_{12} + d_x e_{20} + d_y e_{01}</span>. In a conic's equation this is
+    <span class="m">x \mapsto x - d_x</span>, <span class="m">y \mapsto y - d_y</span>, <span class="m">x^2 \mapsto x^2 - d_y</span>,
+    <span class="m">xy \mapsto xy</span>, <span class="m">y^2 \mapsto y^2 - d_x\,xy + d_y(x^2 - y)</span>: the linear terms move as a
+    translation would, the quadratic ones do not. So <span class="m">T(\ell\wedge e_3)\tilde T = (T\ell\tilde T)\wedge e_3</span>
+    is the translated line, but with <span class="m">d = (0.7, -0.4)</span> the unit circle becomes the tilted ellipse
+    <span class="m">0.6x^2 - 0.7xy + y^2 + 0.4y - 0.6 = 0</span>, <span class="m">y = x^2</span> (the blade
+    <span class="m">e_{01}</span>) does not move, and <span class="m">K</span> only shifts to <span class="m">x^2 - 4y = 1.2</span>.
+    Incidence is kept, <span class="m">\langle T\mathcal C\tilde T, T\hat P\tilde T\rangle = \langle\mathcal C, \hat P\rangle</span>,
+    and <span class="m">T\hat P\tilde T</span> has the translated point as its shadow, but it is the lift built on the
+    translated <span class="m">K</span>, not on <span class="m">K</span>. Points are translated as rotated, by
+    <span class="m">{\uparrow}(T\pi(\hat P)\tilde T)</span>; a conic's translation is linear in its six coefficients but is
+    not a sandwich, and is computed outside the products, like <span class="m">\sigma</span>, or by refitting through five
+    translated points.
+  </details>
 </section>
 
 <aside class="col legend-box" id="legend-dictionary" aria-label="The dictionary at a glance">
@@ -390,17 +467,85 @@
   <p>
     Circles are not special here: every conic is a bivector, so Descartes' parabola <span class="m">\mathcal P: y = x^2</span>,
     with which a circle solves a cubic (<a href="index.html#parabola">section 7 of the CGA page</a>), needs no second algebra. The conic
-    through five points is the bivector whose pairing with each of them vanishes. Pair the five lifts with the six basis
-    bivectors <span class="m">E_j</span>; the signed <span class="m">5\times 5</span> minors of that matrix are the conic's
-    coefficients,
+    through five points is the bivector whose pairing with each of them vanishes. Writing it as
+    <span class="m">\mathcal C = \sum_j \mathcal C_j E_j</span> over the six basis bivectors <span class="m">E_1, \dots, E_6</span>,
+    these are five linear equations in six unknowns, with the <span class="m">5\times 6</span> matrix
+    <span class="m">M_{ij} = \langle\hat P_i, E_j\rangle</span>, one row per point, and the solution comes from its
+    <span class="m">5\times 5</span> minors: delete column <span class="m">j</span>, take the determinant of what is left, and
+    alternate the sign,
   </p>
-  <div class="md">\mathcal C_j = (-1)^j \det\big(\langle\hat P_i, E_k\rangle\big)_{k \ne j},</div>
+  <div class="md">\mathcal C_j = (-1)^{j+1} \det\big(\langle\hat P_i, E_k\rangle\big)_{k \ne j}.</div>
   <p>
-    since pairing <span class="m">\mathcal C</span> with any <span class="m">\hat P_i</span> gives a determinant with a repeated row.
     With the bivectors taken as the vectors of <span class="m">\mathbb{R}^{3,3}</span>, this is the dual of
     <span class="m">\hat P_1\wedge\dots\wedge\hat P_5</span> there; in the four-dimensional algebra it is a small linear solve,
     where GAC needs one outer product.
   </p>
+  <details class="note" id="minors">
+    <summary>How the minors give the conic</summary>
+    <p>
+      <b>A smaller case first: the line through two points.</b> The same method works with three columns instead of six. A line
+      <span class="m">ax + by + c = 0</span> through two points satisfies one equation per point, with the row
+      <span class="m">(x_i, y_i, 1)</span>: two equations in three unknowns. The answer is the cross product of the two rows.
+      The cross product of <span class="m">u, v \in \mathbb{R}^3</span> is the vector
+    </p>
+    <div class="md">u\times v = (u_2v_3 - u_3v_2,\ \ u_3v_1 - u_1v_3,\ \ u_1v_2 - u_2v_1),</div>
+    <p>
+      orthogonal to both. Each entry is a <span class="m">2\times 2</span> minor of the matrix with rows
+      <span class="m">u, v</span>: delete column <span class="m">j</span>, take the determinant of what is left, and give it the
+      sign <span class="m">(-1)^{j+1}</span>. Here it is for <span class="m">P_1</span> and <span class="m">P_2</span> of
+      <a href="#figure-5">Figure 5</a>:
+    </p>
+    <div class="widget-controls">
+      <label>Column deleted, <span class="m">j</span>: <input id="w-cross-j" type="range" min="1" max="3" step="1" value="1"></label>
+    </div>
+    <div class="md-live" id="w-cross"></div>
+    <p>
+      <b>The conic through five points</b> is the same with five rows and six columns. Each pairing
+      <span class="m">\langle\hat P_i, E_j\rangle</span> picks out one coefficient of the lift, so the rows hold the five points'
+      monomials, in the order of the basis <span class="m">e_{01}, e_{02}, e_{03}, e_{12}, e_{13}, e_{23}</span>:
+    </p>
+    <div class="md">M = \begin{pmatrix} x_1^2 - y_1 & x_1y_1 & 1 & y_1^2 & x_1 & y_1 \\ \vdots & \vdots & \vdots & \vdots & \vdots & \vdots \\
+      x_5^2 - y_5 & x_5y_5 & 1 & y_5^2 & x_5 & y_5 \end{pmatrix}.</div>
+    <p>
+      Below it is filled in for the points of <a href="#figure-5">Figure 5</a>, and follows them as they are dragged. The
+      slider deletes column <span class="m">j</span> (grey); the determinant of the <span class="m">5\times 5</span> matrix
+      <span class="m">M^{(j)}</span> left over, with the sign <span class="m">(-1)^{j+1}</span>, is <span class="m">\mathcal C_j</span>.
+    </p>
+    <div class="widget-controls">
+      <label>Column deleted, <span class="m">j</span>: <input id="w-minors-j" type="range" min="1" max="6" step="1" value="1"></label>
+      <output id="w-minors-jout"></output>
+    </div>
+    <div class="md-live" id="w-minors-matrix"></div>
+    <div class="md-live" id="w-minors-coef"></div>
+    <p>
+      <b>Why it solves the equations.</b> Put a copy of row <span class="m">i</span> on top of <span class="m">M</span>. The
+      <span class="m">6\times 6</span> matrix that makes has two equal rows, so its determinant is zero. Expanding it along the
+      top row gives exactly the pairing with <span class="m">P_i</span>:
+    </p>
+    <div class="md">0 = \det\begin{pmatrix} M_{i1} \;\cdots\; M_{i6} \\ M \end{pmatrix}
+      = \sum_{j=1}^{6} (-1)^{1+j} M_{ij}\,\det M^{(j)} = \sum_{j=1}^{6} M_{ij}\,\mathcal C_j
+      = \langle\mathcal C, \hat P_i\rangle.</div>
+    <p>
+      The slider picks the row; the copy and the row it repeats are blue, and the six terms of the expansion sum to zero.
+      For the cross product the same argument reads <span class="m">u\cdot(u\times v) = \det(u;\, u;\, v) = 0</span>.
+    </p>
+    <div class="widget-controls">
+      <label>Row copied, <span class="m">i</span>: <input id="w-expand-i" type="range" min="1" max="5" step="1" value="1"></label>
+    </div>
+    <div class="md-live" id="w-expand-matrix"></div>
+    <div class="md-live" id="w-expand-sum"></div>
+    <p>
+      <b>When it fails.</b> Five points fix one conic only if no four of them are on a line. If four are, the conics through
+      all five are that line together with any line through the fifth point, a whole family, and every minor vanishes:
+      <span class="m">M</span> has only four independent rows, so every <span class="m">5\times 5</span> determinant is zero.
+      The button moves <span class="m">P_1, \dots, P_4</span> of <a href="#figure-5">Figure 5</a> onto a line.
+    </p>
+    <div class="widget-controls">
+      <button type="button" id="w-minors-line">Put P₁–P₄ on a line</button>
+      <button type="button" id="w-minors-restore">Restore the points</button>
+    </div>
+    <output class="readout" id="w-minors-check"></output>
+  </details>
 </section>
 
 <figure class="widget col" id="figure-5" aria-label="Interactive figure: the conic through five points">
@@ -416,19 +561,19 @@
 <section class="col primer-cont">
   <h3>Two conics meet in a pencil too</h3>
   <p>
-    The meet of Descartes' parabola <span class="m">\mathcal P</span> and a circle <span class="m">\hat C</span> is again their
+    The meet of Descartes' parabola <span class="m">\mathcal P</span> and a circle <span class="m">\mathcal C</span> is again their
     pencil, now with four common points (the second choice in <a href="#figure-4">Figure 4</a>). Its 2-blades
     <span class="m">m_1, m_2</span> solve
   </p>
-  <div class="md">(\mathcal P + \lambda\hat C)\wedge(\mathcal P + \lambda\hat C) = 0 \iff
-    \langle\mathcal P, \mathcal P\rangle + 2\lambda\langle\mathcal P, \hat C\rangle + \lambda^2\langle\hat C, \hat C\rangle = 0,</div>
+  <div class="md">(\mathcal P + \lambda\mathcal C)\wedge(\mathcal P + \lambda\mathcal C) = 0 \iff
+    \langle\mathcal P, \mathcal P\rangle + 2\lambda\langle\mathcal P, \mathcal C\rangle + \lambda^2\langle\mathcal C, \mathcal C\rangle = 0,</div>
   <p>
     a quadratic in <span class="m">\lambda</span>. As lines of <span class="m">\mathbb{P}^3</span>, a point lies on both conics exactly
     when its chord meets both of those lines (<a href="#figure-6">Figure 6</a>). Since <span class="m">y = x^2</span> is a 2-blade,
     one of the two is <span class="m">\mathcal P</span> itself, at <span class="m">\lambda = 0</span>. The demo draws the other,
     which its panel calls <span class="m">m_1</span>: a second conic through the same four points (for the 7-gon, the ellipse
     <span class="m">x^2 + 3y^2 + 3x - 10y + 3 = 0</span>). The four points themselves are found as in GAC:
-    along the parabola, <span class="m">\langle\hat C, \hat P(t, t^2)\rangle = 0</span> is Descartes' quartic, and its known root
+    along the parabola, <span class="m">\langle\mathcal C, \hat P(t, t^2)\rangle = 0</span> is Descartes' quartic, and its known root
     leaves the cubic to solve.
   </p>
 </section>
@@ -541,13 +686,30 @@
     <span class="m">t \mapsto t + a</span> gives <span class="m">(x, y) \mapsto (x + 2a,\ y + ax + a^2)</span>,
     <span class="m">t \mapsto kt</span> gives <span class="m">(x, y) \mapsto (kx,\ k^2 y)</span>, and
     <span class="m">t \mapsto 1/t</span> gives <span class="m">(x, y) \mapsto (x/y,\ 1/y)</span>. Euclidean translations and rotations
-    do not preserve the pairing, so they are not outermorphisms; on a conic they act as a <span class="m">6\times 6</span> linear map of
+    do not preserve the pairing, so they are not outermorphisms (a translator's sandwich is one, but, as the note under
+    <a href="#rotors">Rotors</a> shows, it is not the translation); on a conic they act as a <span class="m">6\times 6</span> linear map of
     its coefficients, and the demo applies rotations to the PGA2D point and lifts again.
   </p>
   <p>
     In return, incidence never uses the metric: <span class="m">e_3</span> could as well square to <span class="m">\pm 1</span>.
     The metric enters only through <span class="m">\sigma</span> and through PGA2D's rotors.
   </p>
+  <details class="note">
+    <summary>Möbius maps and outermorphisms</summary>
+    A Möbius map of a real parameter is <span class="m">t \mapsto (\alpha t + \beta)/(\gamma t + \delta)</span> with
+    <span class="m">\alpha\delta - \beta\gamma \ne 0</span>, allowing <span class="m">t = \infty</span>; it is the real case of a
+    <a href="https://en.wikipedia.org/wiki/M%C3%B6bius_transformation">Möbius transformation</a>, also called a
+    <a href="https://en.wikipedia.org/wiki/Linear_fractional_transformation">linear fractional transformation</a>, and these
+    maps form a group with three parameters. Put into the cubic's coordinates <span class="m">(1, t, t^2, t^3)</span> and
+    multiplied by <span class="m">(\gamma t + \delta)^3</span>, each coordinate becomes a cubic polynomial in
+    <span class="m">t</span> again, so the map is a linear map <span class="m">G</span> of <span class="m">\mathbb{R}^4</span> that
+    carries the cubic onto itself. The
+    <a href="https://en.wikipedia.org/wiki/Outermorphism">outermorphism</a> of a linear map extends it to all grades by
+    <span class="m">G(a\wedge b) = G(a)\wedge G(b)</span>; on bivectors it is <span class="m">\Lambda^2 G</span>. It takes the
+    chord through <span class="m">c(s)</span> and <span class="m">c(t)</span> to the chord through their images, and
+    multiplies every pairing by <span class="m">\det G</span>, so it moves lifts to lifts and conics to conics with incidence
+    kept.
+  </details>
   <p>
     The lift itself is a choice, and it does not change what is constructed. Any lift is a linear change of coordinates on
     the monomials, <span class="m">\hat P = M\,m(x, y)</span> with <span class="m">m = (1, x, y, x^2, xy, y^2)</span>, and a
@@ -585,17 +747,37 @@
     hyperbolic plane in the Beltrami–Klein model. <a href="#figure-8">Figure 8</a> draws the lift for three choices, with the
     maps fixing each.
   </p>
-  <p>
-    Among the unit circle's maps are the rotations about <span class="m">O</span> and the reflections in lines through <span class="m">O</span>,
-    the Euclidean motions that fix the circle, and a compass construction moves with exactly these
-    (<a href="#figure-8">Figure 8</a>). No <span class="m">K</span> does better: a translation fixes no nondegenerate conic, so
-    in this model a compass construction can move with at most the rotations and reflections about one point, where CGA's
-    versors give it every Euclidean motion. For constructing points this does not matter, since every step gives the same
-    points whatever maps act on the model. It would matter only for moving a finished construction as a whole instead of
-    recomputing it. The one place the polygons come close is rotor stepping about <span class="m">O</span>: with
-    <span class="m">K</span> the unit circle, the rotations could act on the lifts directly, instead of on
-    <span class="m">\pi(\hat P)</span> lifted again, and give the same vertices.
-  </p>
+  <details class="note">
+    <summary>The hyperbolic and de Sitter planes</summary>
+    The projective maps that fix a conic act on its inside as the rigid motions of the hyperbolic plane. In the
+    <a href="https://en.wikipedia.org/wiki/Beltrami%E2%80%93Klein_model">Beltrami–Klein model</a> the plane is the inside of
+    the conic, its lines are the chords, and the distance between <span class="m">P</span> and <span class="m">Q</span> is
+    <span class="m">\tfrac12\lvert\ln (A, B; P, Q)\rvert</span>, the cross-ratio with the points <span class="m">A, B</span> where
+    the line <span class="m">PQ</span> meets the conic; the conic itself is infinitely far away. The same maps act on the
+    outside of the conic too, where the geometry is like that of a spacetime: through each outside point, the lines that
+    cut the conic and those that miss it are two kinds of direction, and the two tangents between them play the part of
+    the light cone. That geometry is the two-dimensional
+    <a href="https://en.wikipedia.org/wiki/De_Sitter_space">de Sitter space</a>, seen projectively. Both are examples of a
+    <a href="https://en.wikipedia.org/wiki/Cayley%E2%80%93Klein_metric">Cayley–Klein metric</a>, the general recipe of a
+    distance from a fixed conic, which <a class="cite" href="#ref-gunn-thesis">Gunn (2011)</a> develops for the
+    hyperbolic, Euclidean and elliptic cases.
+  </details>
+  <details class="note">
+    <summary>Circles, horocycles and equidistant curves</summary>
+    A motion of the hyperbolic plane that is not a reflection fixes either a point inside, or one point of the boundary
+    conic, or two. The three kinds have different orbits. A rotation about a point moves points along circles about it. A
+    motion fixing one boundary point moves them along
+    <a href="https://en.wikipedia.org/wiki/Horocycle">horocycles</a>, circles whose centre has gone to that boundary point;
+    in the projective picture they are conics touching <span class="m">K</span> there. A motion fixing two boundary points
+    slides points along the line joining them, and every other point along an
+    <a href="https://en.wikipedia.org/wiki/Hypercycle_(geometry)">equidistant curve</a> (or hypercycle), at a fixed distance
+    from that line; projectively, a conic touching <span class="m">K</span> at both fixed points. In <a href="#figure-8">Figure 8</a> the orbits are
+    the level sets of <span class="m">K</span>'s equation: circles <span class="m">x^2 + y^2 = c</span> about
+    <span class="m">O</span> for the circle; parabolas <span class="m">x^2 - 4y = c</span>, which touch <span class="m">K</span> at its
+    point at infinity, fixed by <span class="m">t \mapsto t + a</span>, for the parabola; and hyperbolas
+    <span class="m">x^2 - y^2 = c</span>, which touch <span class="m">K</span> at its two points at infinity (along the asymptotes),
+    fixed by the boosts, for the hyperbola.
+  </details>
 </section>
 
 <figure class="widget col" id="figure-8" aria-label="Interactive figure: the lift for a chosen conic K, and the maps fixing K">
@@ -635,6 +817,41 @@
     <output id="w-k-out" class="readout"></output>
   </figcaption>
 </figure>
+
+<section class="col primer-cont">
+  <p>
+    Among the unit circle's maps are the rotations about <span class="m">O</span> and the reflections in lines through <span class="m">O</span>,
+    the Euclidean motions that fix the circle, and a compass construction moves with exactly these
+    (<a href="#figure-8">Figure 8</a>). No <span class="m">K</span> does better: a translation fixes no nondegenerate conic, so
+    in this model a compass construction can move with at most the rotations and reflections about one point, where CGA's
+    versors give it every Euclidean motion. For constructing points this does not matter, since every step gives the same
+    points whatever maps act on the model. It would matter only for moving a finished construction as a whole instead of
+    recomputing it. The one place the polygons come close is rotor stepping about <span class="m">O</span>: with
+    <span class="m">K</span> the unit circle, the rotations could act on the lifts directly, instead of on
+    <span class="m">\pi(\hat P)</span> lifted again, and give the same vertices.
+  </p>
+  <p>
+    A PGA2D translator shows the same limit from the side of the algebra (the note under <a href="#rotors">Rotors</a> in
+    section 4). The sandwich <span class="m">T\mathcal C\tilde T</span> does not depend on <span class="m">K</span>, but which
+    conic a bivector stands for does, so each <span class="m">K</span> gives a different conic, and none gives the translate.
+    Moving <span class="m">x^2 + y^2 = 1</span> by <span class="m">(0.7, -0.4)</span> should give
+    <span class="m">x^2 + y^2 - 1.4x + 0.8y - 0.35 = 0</span>; the sandwich gives
+    <span class="m">0.6x^2 - 0.7xy + y^2 + 0.4y - 0.6 = 0</span> with <span class="m">K</span> the parabola,
+    <span class="m">x^2 - 0.2xy + 0.65y^2 - 0.7x + 0.2y - 1.35 = 0</span> with the unit circle, and the same with constant
+    <span class="m">-2.05</span> with the hyperbola of <a href="#figure-8">Figure 8</a>. <span class="m">T</span> takes the lifts
+    built on <span class="m">K</span> to those built on the translated <span class="m">K</span>, and these agree only if the
+    translation fixes <span class="m">K</span>. Lines are where the parabola stands out. <span class="m">\langle\ell\wedge e_3,
+    \hat P\rangle</span> is <span class="m">\ell</span>'s equation times that of <span class="m">K</span>'s tangent at
+    <span class="m">t = \infty</span>. For the parabola that tangent is the line at infinity, so <span class="m">\ell\wedge e_3</span>
+    is the line <span class="m">\ell</span>, and since translations fix the line at infinity it translates as a line. For the
+    unit circle the tangent at <span class="m">t = \infty</span> is <span class="m">x = -1</span>, and
+    <span class="m">\langle\ell\wedge e_3, \hat P\rangle = 4\,\ell(x, y)(x + 1)</span>: <span class="m">\ell\wedge e_3</span> is the
+    line pair <span class="m">\ell</span> and <span class="m">x = -1</span>, and the translator moves only
+    <span class="m">\ell</span>. The single line <span class="m">x + 2y - 1 = 0</span> is another bivector there, and it translates
+    to the conic <span class="m">0.7y^2 + 0.4xy + 1.4x + 1.6y - 1.3 = 0</span>. So the parabola is also the
+    <span class="m">K</span> for which the straightedge of PGA2D, translations included, carries over unchanged.
+  </p>
+</section>
 
 <section class="col" id="references">
   <h2>References</h2>
@@ -686,6 +903,94 @@
 <script src="circle_division/pga2d_conics.js"></script>
 <script src="circle_division/r202_constructions.js"></script>
 <script src="circle_division/k_conics.js"></script>
+<script>
+  // The note under section 5, driven by Figure 5's points: the cross product
+  // of two rows (the line through P1, P2), the 5 × 6 matrix of the five points
+  // with a column deleted, and the expansion of the 6 × 6 matrix with row i
+  // repeated. Figure 5 calls window.r202Minors with its points' coordinates.
+  window.r202Minors = (() => {
+    let points = null;
+    const names = ["e_{01}", "e_{02}", "e_{03}", "e_{12}", "e_{13}", "e_{23}"];
+    const det = M => {
+      const A = M.map(r => r.slice()), n = A.length;
+      let d = 1;
+      for (let c = 0; c < n; c++) {
+        let p = c;
+        for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+        if (A[p][c] === 0) return 0;
+        if (p !== c) { [A[c], A[p]] = [A[p], A[c]]; d = -d; }
+        d *= A[c][c];
+        for (let r = c + 1; r < n; r++) {
+          const k = A[r][c] / A[c][c];
+          for (let q = c; q < n; q++) A[r][q] -= k * A[c][q];
+        }
+      }
+      return d;
+    };
+    // Entry k (from 0) of the vector of signed minors: (-1)^{j+1} with j = k + 1.
+    const minors = M => M[0].map((_, k) => (k % 2 === 0 ? 1 : -1) * det(M.map(r => r.filter((_, c) => c !== k))));
+    const num = (v, tiny) => { const t = (Math.abs(v) < (tiny || 0.005) ? 0 : v).toFixed(2); return t === "-0.00" ? "0.00" : t.replace("-", "{-}"); };
+    const color = (c, t) => c ? "\\textcolor{" + c + "}{" + t + "}" : t;
+    const GREY = "#9a9a9a", BLUE = "#2462b8";
+    const value = id => { const el = document.getElementById(id); return el ? Number(el.value) : 1; };
+    const show = (id, tex) => {
+      const el = document.getElementById(id);
+      if (el === null) return;
+      try { window.katex.render(tex, el, { displayMode: true, throwOnError: false }); } catch (e) { /* keep */ }
+    };
+    const table = (head, rows, colorOf) =>
+      "\\begin{array}{c|" + "c".repeat(rows[0][1].length) + "} & " + head.map((h, k) => colorOf(-1, k, h)).join(" & ")
+      + " \\\\ \\hline " + rows.map(([label, r], i) => colorOf(i, -1, label) + " & " + r.map((v, k) => colorOf(i, k, num(v))).join(" & ")).join(" \\\\ ")
+      + " \\end{array}";
+
+    const render = () => {
+      if (points === null || window.katex === undefined) return;
+      // 1. The line through P1 and P2: rows (x, y, 1), and their cross product.
+      {
+        const j = value("w-cross-j");
+        const U = points.slice(0, 2).map(([x, y]) => [x, y, 1]), L = minors(U);
+        const t = table(["x", "y", "1"], U.map((r, i) => ["P_" + (i + 1), r]), (i, k, s) => color(k === j - 1 ? GREY : "", s));
+        show("w-cross", t + "\\qquad (-1)^{" + (j + 1) + "}\\det = " + num(L[j - 1]) + ", \\quad (a, b, c) = ("
+          + L.map((v, k) => k === j - 1 ? "\\mathbf{" + num(v) + "}" : num(v)).join(",\\ ") + ")");
+      }
+      // 2. The five points' 5 × 6 matrix, a column deleted, the signed minor.
+      const M = points.map(([x, y]) => [x*x - y, x*y, 1, y*y, x, y]), C = minors(M);
+      const size = Math.max(...M.flat().map(Math.abs)), degenerate = Math.max(...C.map(Math.abs)) < 1e-5 * Math.pow(size, 5);
+      {
+        const j = value("w-minors-j");
+        const out = document.getElementById("w-minors-jout");
+        if (out) out.textContent = "j = " + j + ", the " + ["e01", "e02", "e03", "e12", "e13", "e23"][j - 1] + " column";
+        show("w-minors-matrix", table(names, M.map((r, i) => ["\\hat P_" + (i + 1), r]), (i, k, s) => color(k === j - 1 ? GREY : "", s)));
+        show("w-minors-coef", "\\mathcal C_" + j + " = (-1)^{" + (j + 1) + "} \\det M^{(" + j + ")} = " + num(C[j - 1], 1e-9) + ", \\qquad \\mathcal C = ("
+          + C.map((v, k) => k === j - 1 ? "\\mathbf{" + num(v, 1e-9) + "}" : num(v, 1e-9)).join(",\\ ") + ")");
+      }
+      // 3. Row i copied on top: the 6 × 6 matrix and its expansion.
+      {
+        const i = value("w-expand-i");
+        const rows = [["\\text{copy}", M[i - 1]], ...M.map((r, k) => ["\\hat P_" + (k + 1), r])];
+        show("w-expand-matrix", table(names, rows, (r, k, s) => color(r === 0 || r === i ? BLUE : "", s)));
+        const terms = M[i - 1].map((v, k) => v * C[k]), sum = terms.reduce((a, b) => a + b, 0);
+        show("w-expand-sum", "\\sum_j M_{" + i + "j}\\,\\mathcal C_j = " + terms.map(v => num(v, 1e-9)).join(" + ").replace(/\+ \{-\}/g, "- ")
+          + " = " + num(sum, 1e-6 * Math.max(1, ...terms.map(Math.abs))));
+      }
+      const check = document.getElementById("w-minors-check");
+      if (check) {
+        if (degenerate) check.textContent = "P₁–P₄ are on a line: all six minors vanish (largest " + Math.max(...C.map(Math.abs)).toExponential(0)
+          + "), and the five points fix no single conic.";
+        else {
+          const scale = Math.max(...C.map(Math.abs)) * size;
+          check.textContent = "⟨C, P̂ᵢ⟩ for the five points, relative to the sizes of M and C: "
+            + M.map(r => (r.reduce((a, v, k) => a + v * C[k], 0) / scale).toExponential(0)).join(", ") + ".";
+        }
+      }
+    };
+    ["w-cross-j", "w-minors-j", "w-expand-i"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", render);
+    });
+    return xys => { points = xys; render(); };
+  })();
+</script>
 <script>
   // Live figures. The geometry is computed in ℝ(2,0,2) (R: the construction
   // helpers, G: the conic helpers); each figure is a ganja.js conformal 2D
@@ -1310,19 +1615,29 @@
     });
 
     // 3. The conic through five points.
-    const five = [pt(-1.6, 0.9), pt(-0.7, -0.8), pt(0.6, -1.1), pt(1.7, 0.2), pt(0.3, 1.3)];
+    const fiveAt = [[-1.6, 0.9], [-0.7, -0.8], [0.6, -1.1], [1.7, 0.2], [0.3, 1.3]];
+    const five = fiveAt.map(([x, y]) => pt(x, y));
     const conic = () => G.conicThrough(...five.map(lift));
+    // With four points on a line every minor vanishes and there is no single
+    // conic: the size of the minors against that of the points' monomials,
+    // with room for the graph's single-precision coordinates.
+    const noConic = X => {
+      const size = Math.max(...five.map(Q => { const [x, y] = xy(Q); return Math.max(1, x*x + y*y); }));
+      return Math.hypot(...X) < 1E-5 * Math.pow(size, 5);
+    };
     const conicF = () => {
-      const [a, b, c, d, e, f] = G.coefficientsOf(conic());
+      const X = conic();
+      if (noConic(X)) return () => 1;
+      const [a, b, c, d, e, f] = G.coefficientsOf(X);
       const m = Math.max(...[a, b, c, d, e, f].map(Math.abs)) || 1;
       return (x, y) => (a*x*x + b*x*y + c*y*y + d*x + e*y + f)/m;
     };
-    place("w-conic", [
-      0xb95600, ...curvePool(five, conicF, 900),
-      0x2462b8, ...five.flatMap((Q, i) => [Q, ["P₁", "P₂", "P₃", "P₄", "P₅"][i]])
-    ], () => {
+    const conicUpdate = () => {
+      const X = conic();
+      if (window.r202Minors) window.r202Minors(five.map(xy));
+      if (noConic(X)) { say("w-conic-out", "Four of the points are on a line: every minor vanishes, and no single conic passes through the five."); return; }
       // Coefficients scaled so the largest is ±1 (a conic's scale is arbitrary).
-      const X = conic(), coeffs = G.coefficientsOf(X), m = Math.max(...coeffs.map(Math.abs)) || 1;
+      const coeffs = G.coefficientsOf(X), m = Math.max(...coeffs.map(Math.abs)) || 1;
       const [a, b, c] = coeffs.map(v => v/m);
       const disc = b*b - 4*a*c, scale = Math.max(Math.abs(a), Math.abs(b), Math.abs(c));
       const kind = Math.abs(disc) < 1E-9*scale*scale ? "a parabola" : disc < 0 ? "an ellipse" : "a hyperbola";
@@ -1331,7 +1646,25 @@
       say("w-conic-out", "B² − 4AC = " + disc.toFixed(3) + " (largest coefficient ±1)" + ": " + kind + ".  ⟨C, C⟩ = " + self.toFixed(3)
         + " (for unit size)" + (Math.abs(self) < 1E-6 ? ": a 2-blade" : ": not a 2-blade")
         + ".  Largest |⟨C, Pᵢ⟩| = " + off.toExponential(1) + ".");
-    });
+    };
+    const conicPlace = () => {
+      const host = document.getElementById("w-conic");
+      if (host) host.textContent = "";
+      place("w-conic", [
+        0xb95600, ...curvePool(five, conicF, 900),
+        0x2462b8, ...five.flatMap((Q, i) => [Q, ["P₁", "P₂", "P₃", "P₄", "P₅"][i]])
+      ], conicUpdate);
+    };
+    conicPlace();
+    // The note's buttons: P1–P4 onto the line y = 0.4x + 0.3, or back. The
+    // points are moved in place, so the graph is drawn again.
+    const moveTo = coords => {
+      coords.forEach(([x, y], i) => { const N = pt(x, y); N.forEach((v, k) => { five[i][k] = v; }); });
+      conicPlace();
+    };
+    const onLine = document.getElementById("w-minors-line"), restore = document.getElementById("w-minors-restore");
+    if (onLine) onLine.addEventListener("click", () => moveTo([-1.6, -0.7, 0.6, 1.7].map(x => [x, 0.4*x + 0.3])));
+    if (restore) restore.addEventListener("click", () => moveTo(fiveAt));
   });
 </script>
 
