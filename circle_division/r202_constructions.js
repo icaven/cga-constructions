@@ -6,7 +6,7 @@
 //   const PC = Algebra({ metric: [0, 1, 1, 0], graded: false, baseType: Float64Array });
 //   const K = PC.inline(CircleDivision.r202)();
 //
-// See articles/description of conics in Cl(2,0,2).md for the model. In short:
+// See r202.html for the model. In short:
 //
 //   point   P̂(x, y) = (e12 + x e20 + y e01) + (y² e0 - xy e1 + (x² - y) e2) ∧ e3,
 //           a 2-blade whose e3-free part π(P̂) is the PGA2d point (x, y);

@@ -1,5 +1,5 @@
 // Conics as bivectors of PGA2d plus one vector, ℝ(2,0,2). See
-// articles/description of conics in Cl(2,0,2).md for the derivation.
+// r202.html (sections 2 and 3) for the derivation.
 //
 //   const PC = Algebra({ metric: [0, 1, 1, 0], graded: false, baseType: Float64Array });
 //   const G = PC.inline(CircleDivision.pgaConics)();

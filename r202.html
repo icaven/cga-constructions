@@ -33,8 +33,7 @@
   <p>
     As on the CGA page, every construction starts from two given points, <span class="m">O</span> and
     <span class="m">V_0</span>, coordinates are read only to choose a point of an intersection, and each demo step lists the
-    operations it ran. The derivations are in <a href="articles/description%20of%20conics%20in%20Cl(2,0,2).md">the note on this
-    model</a>; this page assumes the geometric algebra of <a href="index.html#primer">section 1 of the CGA page</a>.
+    operations it ran. This page assumes the geometric algebra of <a href="index.html#primer">section 1 of the CGA page</a>.
   </p>
   <nav class="toc" aria-label="Contents">
     <div class="eyebrow">Contents</div>
@@ -197,7 +196,10 @@
     PGA2D's <span class="m">p\wedge\ell = 0</span>. The self-pairing
     <span class="m">\langle \mathcal C, \mathcal C\rangle = 2(A^2 + AE - BD + CF)</span> tells which conics are 2-blades
     themselves: every line, and also Descartes' parabola <span class="m">y = x^2</span> (<span class="m">A = 1, E = -1</span>),
-    but not <span class="m">K</span>.
+    but not <span class="m">K</span>. A 2-blade conic is a line <span class="m">m</span> of <span class="m">\mathbb{P}^3</span>, and its
+    points are those whose chords meet <span class="m">m</span>. For a line of the plane this is classical: the pairs of
+    tangent parameters <span class="m">\{s, t\}</span> of its points, with <span class="m">D(s + t) + E\,st + F = 0</span>, form an
+    involution on the cubic, and the chords joining such pairs all meet one line, the involution's axis.
   </p>
 </section>
 
@@ -504,9 +506,12 @@
   <p>
     The last row is the price of the small dimension. A Möbius map <span class="m">t \mapsto (\alpha t + \beta)/(\gamma t + \delta)</span>
     of the cubic's parameter is a linear map of <span class="m">\mathbb{R}^4</span>, and its outermorphism moves lifts to lifts and
-    conics to conics. On the plane these are exactly the projective maps that preserve <span class="m">K</span>, for example
-    <span class="m">(x, y) \mapsto (x + 2a,\ y + ax + a^2)</span>. Euclidean translations and rotations do not preserve the pairing,
-    so they are not outermorphisms; the demo applies rotations to the PGA2D point and lifts again. With <span class="m">K</span>
+    conics to conics. On the plane these are exactly the projective maps that preserve <span class="m">K</span>:
+    <span class="m">t \mapsto t + a</span> gives <span class="m">(x, y) \mapsto (x + 2a,\ y + ax + a^2)</span>,
+    <span class="m">t \mapsto kt</span> gives <span class="m">(x, y) \mapsto (kx,\ k^2 y)</span>, and
+    <span class="m">t \mapsto 1/t</span> gives <span class="m">(x, y) \mapsto (x/y,\ 1/y)</span>. Euclidean translations and rotations
+    do not preserve the pairing, so they are not outermorphisms; on a conic they act as a <span class="m">6\times 6</span> linear map of
+    its coefficients, and the demo applies rotations to the PGA2D point and lifts again. With <span class="m">K</span>
     chosen as the unit circle instead, the maps acting on the model would be the motions of the hyperbolic plane in the
     Beltrami–Klein model.
   </p>
@@ -607,9 +612,8 @@
   <h2>Further reading</h2>
   <p>
     <a href="index.html">Compass constructions in conformal geometric algebra</a>, the CGA and GAC version of these
-    constructions, with a primer on geometric algebra. <a href="articles/description%20of%20conics%20in%20Cl(2,0,2).md">The note on
-    this model</a> derives the lift and the conic map, and the scripts in <code>verification/</code> check them, symbolically
-    and against the CGA and GAC constructions.
+    constructions, with a primer on geometric algebra. The scripts in <code>verification/</code> check this page's claims,
+    symbolically and against the CGA and GAC constructions.
   </p>
 </section>
 </main>
