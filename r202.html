@@ -369,21 +369,34 @@
 
   <h3>Compass: a point circle and a distance</h3>
   <p>
-    The point circle <span class="m">\lvert x - p\rvert^2 = 0</span> of a point is linear in its lift, because
-    <span class="m">\lvert p\rvert^2 = x^2 + y^2</span> is a sum of the lift's coefficients
-    (<span class="m">y + y^2 + (x^2 - y)</span>). Call this linear map <span class="m">\sigma</span>; on coefficients
-    <span class="m">X_{ij}</span> of a bivector <span class="m">X</span>,
+    The compass draws a circle about a centre <span class="m">M</span> with a radius taken from two other points
+    <span class="m">A</span> and <span class="m">B</span> (<a href="#figure-3">Figure 3</a>, where the orange circle is about
+    <span class="m">M</span> with radius <span class="m">\lvert AB\rvert</span>). Both the circle and the radius come from one conic attached to each point
+    <span class="m">p = (p_x, p_y)</span>: its <em>point circle</em>, the circle of radius zero about it,
+  </p>
+  <div class="md">\lvert x - p\rvert^2 = x^2 + y^2 - 2p_x\,x - 2p_y\,y + \lvert p\rvert^2 = 0 .</div>
+  <p>
+    As a real curve it is only the point <span class="m">p</span> (it factors into two complex lines through
+    <span class="m">p</span>), but as a conic it is an ordinary bivector. Every circle about <span class="m">p</span> is the same
+    equation with a different constant term, <span class="m">\lvert x - p\rvert^2 - r^2 = 0</span>, and evaluated at another
+    point <span class="m">q</span> it gives the squared distance <span class="m">\lvert q - p\rvert^2</span>. Its coefficients
+    are linear in the coefficients of <span class="m">p</span>'s lift, even <span class="m">\lvert p\rvert^2</span>, which is the sum
+    <span class="m">p_y + p_y^2 + (p_x^2 - p_y)</span> of three of them. So taking a point to its point circle is a linear map of bivectors; call it
+    <span class="m">\sigma</span>. On the coefficients <span class="m">X_{ij}</span> of a bivector <span class="m">X</span>,
   </p>
   <div class="md">\sigma(X) = X_{12}\,(e_{01} + e_{12} + e_{23}) + (X_{01} + X_{03} + X_{23})\,e_{03} + 2X_{02}\,e_{13} - 2X_{01}\,e_{23}.</div>
   <p>
-    Pairing a point circle with a point evaluates it there, so a squared distance is a pairing, and the circle centred at
-    <span class="m">C</span> with radius <span class="m">\lvert P_1P_2\rvert</span> follows:
+    Pairing a conic with a point evaluates its equation there, so pairing the point circle of <span class="m">A</span> with
+    <span class="m">B</span> gives their squared distance. Taking that off the constant term of
+    <span class="m">M</span>'s point circle (<span class="m">e_{03}</span> is the constant conic 1) gives the circle about
+    <span class="m">M</span> with radius <span class="m">\lvert AB\rvert</span>, written <span class="m">C_M(\lvert AB\rvert)</span>:
+    the letter <span class="m">C</span> for circle, its centre as the subscript, and its radius in brackets.
   </p>
-  <div class="md">\langle\sigma(\hat P_1), \hat P_2\rangle = \lvert p_1 - p_2\rvert^2, \qquad
-    C_C(\lvert P_1P_2\rvert) = \sigma(\hat C) - \langle\sigma(\hat P_1), \hat P_2\rangle\, e_{03}.</div>
+  <div class="md">\langle\sigma(\hat A), \hat B\rangle = \lvert AB\rvert^2, \qquad
+    C_M(\lvert AB\rvert) = \sigma(\hat M) - \langle\sigma(\hat A), \hat B\rangle\, e_{03}.</div>
   <p>
-    This is CGA's <span class="m">\big(C + (P_1\cdot P_2)\,n_\infty\big)^{*}</span> term for term: <span class="m">\sigma(\hat C)</span>
-    plays the point <span class="m">C</span>, the pairing plays <span class="m">-2P_1\cdot P_2</span>, and
+    This is CGA's <span class="m">\big(M + (A\cdot B)\,n_\infty\big)^{*}</span> term for term: <span class="m">\sigma(\hat M)</span>
+    plays the point <span class="m">M</span>, the pairing plays <span class="m">-2A\cdot B</span>, and
     <span class="m">e_{03}</span>, the constant conic 1, plays <span class="m">n_\infty</span>. As <span class="m">n_\infty</span>
     and <span class="m">n_o</span> carry the Euclidean metric in CGA, <span class="m">\sigma</span> carries it here; it is built
     from <span class="m">x^2 + y^2</span>.
@@ -415,12 +428,12 @@
   </div>
   <div class="wframe" id="w-compass"></div>
   <figcaption>
-    <b>Figure 3.</b> Drag C, A and B, and choose the metric. The orange curve is the bivector
-    <span class="m">\sigma(\hat C) - \langle\sigma(\hat A), \hat B\rangle\, e_{03}</span>, drawn from its coefficients,
+    <b>Figure 3.</b> Drag M, A and B, and choose the metric. The orange curve is the bivector
+    <span class="m">\sigma(\hat M) - \langle\sigma(\hat A), \hat B\rangle\, e_{03}</span>, drawn from its coefficients,
     with <span class="m">\sigma</span> the point circle of the chosen form <span class="m">\alpha x^2 + \beta y^2</span>, which
     is linear in the lift for every <span class="m">\alpha, \beta</span>. Euclidean: circles. Minkowski: rectangular
     hyperbolas, opening left and right when A and B are spacelike (<span class="m">\Delta x^2 &gt; \Delta y^2</span>), up and
-    down when they are timelike, and the light cone of C (grey) when they are lightlike. Galilean: a pair of vertical
+    down when they are timelike, and the light cone of M (grey) when they are lightlike. Galilean: a pair of vertical
     lines, since the distance is then <span class="m">\lvert\Delta x\rvert</span>. Only <span class="m">\sigma</span>
     changes; the pairing, the meets and the straightedge stay the same.
     <output id="w-compass-out" class="readout"></output>
@@ -528,7 +541,7 @@
   <dl class="dict">
     <dt>Point</dt><dd><span class="m">\hat P(x, y)</span>, a 2-blade; <span class="m">{\downarrow}(\hat P)</span> its PGA2D point.</dd>
     <dt>Line through A, B</dt><dd><span class="m">({\downarrow}(A)\vee{\downarrow}(B))\wedge e_3</span>.</dd>
-    <dt>Circle</dt><dd><span class="m">\sigma(\hat C) - \langle\sigma(\hat P_1), \hat P_2\rangle\, e_{03}</span>.</dd>
+    <dt>Circle</dt><dd><span class="m">C_M(\lvert AB\rvert) = \sigma(\hat M) - \langle\sigma(\hat A), \hat B\rangle\, e_{03}</span>.</dd>
     <dt>On</dt><dd><span class="m">X\wedge\hat P = 0</span>.</dd>
     <dt>Meet</dt><dd>the pencil <span class="m">X + \lambda Y</span>; <span class="m">\operatorname{line}(T)</span> its line;
       <span class="m">\operatorname{split}(T)</span> its points, by a square root.</dd>
@@ -1582,7 +1595,7 @@
       const m = Math.max(...c.map(Math.abs)) || 1;
       return (x, y) => (c[0]*x*x + c[2]*y*y + c[3]*x + c[4]*y + c[5])/m;
     };
-    // The light cone of C, for the Minkowski metric.
+    // The light cone of the centre, for the Minkowski metric.
     const cone = k => () => {
       if (metricName() === "minkowski") { const [cx, cy] = xy(C); return line([cx - 4, cy - 4*k], [cx + 4, cy + 4*k]); }
       return nowhere;
@@ -1591,7 +1604,7 @@
       0x8888aa, [A, B],
       0xbbbbbb, cone(1), cone(-1),
       0xb95600, ...curvePool([C, A, B], compassF, 900, metricName),
-      0x2462b8, C, "C", A, "A", B, "B"
+      0x2462b8, C, "M", A, "A", B, "B"
     ];
     const compassUpdate = () => {
       const [ax, ay] = xy(A), [bx, by] = xy(B), [cx] = xy(C), dx = ax - bx, dy = ay - by, d2 = dist2();
@@ -1603,7 +1616,7 @@
         text += "Δx² − Δy² = " + (dx*dx - dy*dy).toFixed(3) + ": "
           + (d2 > 1E-6 ? "A and B are spacelike, a hyperbola opening left and right."
              : d2 < -1E-6 ? "A and B are timelike, a hyperbola opening up and down."
-             : "A and B are lightlike, the light cone of C.");
+             : "A and B are lightlike, the light cone of M.");
       } else {
         text += "Δx² = " + (dx*dx).toFixed(3) + ": the vertical lines x = " + (cx - Math.abs(dx)).toFixed(3)
           + " and x = " + (cx + Math.abs(dx)).toFixed(3) + ".";
