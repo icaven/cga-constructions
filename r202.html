@@ -506,9 +506,37 @@
     one exception: its construction finds the edge <span class="m">V_5V_6</span> first, so its rotor is built from that edge,
     with the line <span class="m">OV_5</span> in place of the x-axis; it is the same rotation, by
     <span class="m">2\pi/15</span>.) The bisector is the
-    PGA2D dual of the ideal point <span class="m">{\downarrow}(V_0) - {\downarrow}(V_1)</span>, the direction of <span class="m">V_0V_1</span>:
+    PGA2D dual of the ideal point <span class="m">{\downarrow}(V_0) - {\downarrow}(V_1)</span> (the two weights cancel, leaving a
+    point at infinity in the direction of <span class="m">V_0V_1</span>):
   </p>
   <div class="md">R = \big({\downarrow}(V_0) - {\downarrow}(V_1)\big)^{*}\,\ell(L_x), \qquad \hat V_{k+1} = {\uparrow}\big(R\,{\downarrow}(\hat V_k)\,\tilde R\big).</div>
+  <details class="note">
+    <summary>Ideal points and their duals, in basis vectors</summary>
+    <p>
+    A PGA2D point is <span class="m">P = w\,e_{12} + x\,e_{20} + y\,e_{01}</span>, with weight <span class="m">w</span>, the
+    <span class="m">e_{12}</span> coefficient; an ordinary point is normalized to <span class="m">w = 1</span>, and stands for
+    <span class="m">(x, y)</span>. A point with <span class="m">w = 0</span> is ideal, a point at infinity. Its two remaining terms
+    both contain <span class="m">e_0</span>, and it lies on the line at infinity, the vector <span class="m">e_0</span>:
+    <span class="m">e_0\wedge(x\,e_{20} + y\,e_{01}) = 0</span>, while <span class="m">e_0\wedge e_{12} = e_{012} \ne 0</span>.
+    (In homogeneous coordinates <span class="m">(x : y : w)</span> this is the familiar <span class="m">(x : y : 0)</span>; the
+    0 is the weight, not the <span class="m">e_0</span> part.)
+    </p>
+    <p>
+    For <span class="m">V_0 = (x_0, y_0)</span> and <span class="m">V_1 = (x_1, y_1)</span>, both of weight 1,
+    </p>
+    <div class="md">{\downarrow}(V_0) - {\downarrow}(V_1) = (1 - 1)\,e_{12} + (x_0 - x_1)\,e_{20} + (y_0 - y_1)\,e_{01},</div>
+    <p>
+    the ideal point in the direction <span class="m">(x_0 - x_1, y_0 - y_1)</span> of <span class="m">V_0V_1</span>. PGA2D's dual
+    takes <span class="m">e_{20} \mapsto e_1</span>, <span class="m">e_{01} \mapsto e_2</span> and <span class="m">e_{12} \mapsto e_0</span>, so
+    </p>
+    <div class="md">\big({\downarrow}(V_0) - {\downarrow}(V_1)\big)^{*} = (x_0 - x_1)\,e_1 + (y_0 - y_1)\,e_2,</div>
+    <p>
+    the line <span class="m">(x_0 - x_1)\,x + (y_0 - y_1)\,y = 0</span>. It has no <span class="m">e_0</span> term, so it passes
+    through <span class="m">O</span>, and its normal is the direction of <span class="m">V_0V_1</span>, so it is perpendicular to
+    <span class="m">V_0V_1</span>. Since <span class="m">V_0</span> and <span class="m">V_1</span> are the same distance from
+    <span class="m">O</span>, it is their perpendicular bisector. The rotor's code builds exactly this line.
+    </p>
+  </details>
   <p>
     The rotor acts on the PGA2D point, which is then lifted again. <span class="m">R\hat P\tilde R</span> is still a 2-blade,
     but it is the chord of the <em>rotated</em> cubic, not the lift of the rotated point: the lift is built on
@@ -933,7 +961,13 @@
     <span class="m">x^2 - 0.2xy + 0.65y^2 - 0.7x + 0.2y - 1.35 = 0</span> with the unit circle, and the same with constant
     <span class="m">-2.05</span> with the hyperbola of <a href="#figure-8">Figure 8</a>. <span class="m">T</span> takes the lifts
     built on <span class="m">K</span> to those built on the translated <span class="m">K</span>, and these agree only if the
-    translation fixes <span class="m">K</span>. Lines are where the parabola stands out. <span class="m">\langle\ell\wedge e_3,
+    translation fixes <span class="m">K</span>. Fixing <span class="m">K</span> is not quite enough either, since the lift is
+    built on the cubic over <span class="m">K</span>, and a map must keep the cubic too. The reflection in
+    <span class="m">K</span>'s axis <span class="m">x = 0</span> fixes <span class="m">K</span>, but its sandwich
+    <span class="m">e_1\hat P e_1</span> has the right PGA2D point and the opposite <span class="m">e_3</span> part: it is the
+    lift on the mirrored cubic, with heights <span class="m">-t^3</span>. The map that does act on lifts here, the Möbius map
+    <span class="m">t \mapsto -t</span>, also sends <span class="m">e_3</span> to <span class="m">-e_3</span>; it is an
+    outermorphism, but not a sandwich, since that would take a reflection in the null vector <span class="m">e_3</span>. Lines are where the parabola stands out. <span class="m">\langle\ell\wedge e_3,
     \hat P\rangle</span> is <span class="m">\ell</span>'s equation times that of <span class="m">K</span>'s tangent at
     <span class="m">t = \infty</span>. For the parabola that tangent is the line at infinity, so <span class="m">\ell\wedge e_3</span>
     is the line <span class="m">\ell</span>, and since translations fix the line at infinity it translates as a line. For the
