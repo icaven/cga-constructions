@@ -142,7 +142,7 @@ CircleDivision.pgaConics = () => {
     fromCGA2: (lhs, cgaName) => lhs + " = \\kappa\\big(" + cgaName + "^{*}\\big)",
     meet: (lhs, a, b, M, note) => [
       lhs + " = " + a + " \\vee " + b + " \\qquad \\text{the pencil; " + note + "}",
-      "(" + a + " + \\lambda\\, " + b + ")^{\\wedge 2} = 0 \\iff "
+      "(" + a + " + \\lambda\\, " + b + ") \\wedge (" + a + " + \\lambda\\, " + b + ") = 0 \\iff "
         + (M.all ? "\\text{every } \\lambda"
            : M.real ? "\\lambda = " + lambdaTex(M, a, b)
            : "\\lambda = " + fmt(M.mus[0]) + " \\pm " + fmt(M.mus[1]) + "\\, i"),

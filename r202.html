@@ -752,11 +752,11 @@
 </aside>
 
 <figure class="demo wide" id="figure-7" aria-label="Live demo: regular polygons in R(2,0,2)">
-  <div class="frame"><button type="button" class="close" hidden>Close</button><iframe src="r202-polygons.html#n17" title="Regular polygons in R(2,0,2)" loading="lazy"></iframe></div>
+  <div class="frame"><button type="button" class="close" hidden>Close</button><iframe src="r202-polygons.html#n3" title="Regular polygons in R(2,0,2)" loading="lazy"></iframe></div>
   <figcaption>
-    <span><b>Figure 7.</b> Demo · <span class="m">\mathbb{R}(2,0,2)</span>. Opens on the 17-gon; choose any of the fourteen polygons,
+    <span><b>Figure 7.</b> Demo · <span class="m">\mathbb{R}(2,0,2)</span>. Opens on the 3-gon; choose any of the fourteen polygons,
       step through the construction, and read the recorded operations on the right. Zoom out for the parabola's larger circles.</span>
-    <span class="actions"><button type="button" class="expand">Full screen</button> <a href="r202-polygons.html#n17">Open page</a></span>
+    <span class="actions"><button type="button" class="expand">Full screen</button> <a href="r202-polygons.html#n3">Open page</a></span>
   </figcaption>
 </figure>
 
@@ -833,8 +833,10 @@
   </details>
   <p>
     The lift itself is a choice, and it does not change what is constructed. Any lift is a linear change of coordinates on
-    the monomials, <span class="m">\hat P = M\,m(x, y)</span> with <span class="m">m = (1, x, y, x^2, xy, y^2)</span>, and a
-    conic's bivector changes by the dual matrix, so <span class="m">\langle\mathcal C, \hat P\rangle</span> stays the conic's
+    the monomials, <span class="m">\hat P = \Phi\,m(x, y)</span>, with <span class="m">\Phi</span> an invertible
+    <span class="m">6\times 6</span> matrix and <span class="m">m = (1, x, y, x^2, xy, y^2)</span> the column of monomials; each
+    conic's bivector changes to match, by the inverse transpose of <span class="m">\Phi</span> taken with respect to the
+    pairing, so <span class="m">\langle\mathcal C, \hat P\rangle</span> stays the conic's
     equation and every constructed point is the same for any lift, or any <span class="m">K</span>. What the choice does change
     is how the steps are described: the formula for <span class="m">\sigma</span>; the PGA2D shortcuts, which work because
     this lift's part without <span class="m">e_3</span> is the PGA2D point; and which conics are 2-blades (here every line and
@@ -856,9 +858,23 @@
     reasons: the lift's coefficients are small integer polynomials; <span class="m">{\downarrow}(\hat P)</span> is exactly the PGA2D
     point, which the straightedge uses; and the cubic's point at infinity is <span class="m">e_3</span> itself, so in
     <a href="#figure-2">Figure 2</a>'s chart the cubic is finite for every <span class="m">t</span>. The unit circle was the
-    alternative: rotations about <span class="m">O</span> would act on the lifts directly, but the coefficients are messier and
-    <span class="m">{\downarrow}(\hat P)</span> is no longer the PGA2D point. That <span class="m">y = x^2</span> is a 2-blade for this
-    <span class="m">K</span> is a coincidence of scale.
+    alternative: rotations about <span class="m">O</span> would act on the lifts directly, but the lift is less simple. Built
+    the same way from the circle's tangents and cleared of fractions, it is
+  </p>
+  <div class="md">\begin{aligned} \hat P(x, y) &= 4(x + 1)\big(e_{12} + x\,e_{20} + y\,e_{01}\big) \\
+    &\quad - 2(x^2 - x + 2y^2)\,e_{03} + 2(x + 2y^2 - 1)\,e_{13} - 4y(x - 1)\,e_{23} . \end{aligned}</div>
+  <p>
+    Its part without <span class="m">e_3</span> is the PGA2D point only up to the weight <span class="m">4(x + 1)</span>, which
+    changes from point to point and is zero on the line <span class="m">x = -1</span>, the circle's tangent at
+    <span class="m">t = \infty</span>; and the weight cannot be divided out, since the <span class="m">e_{03}</span> coefficient
+    does not share the factor <span class="m">x + 1</span>. So <span class="m">{\downarrow}(\hat P)</span> would need
+    normalizing at every step, and each <span class="m">e_3</span> coefficient mixes several monomials, where the parabola's lift
+    has <span class="m">y^2</span>, <span class="m">-xy</span> and <span class="m">x^2 - y</span>. One more feature of this
+    <span class="m">K</span> is luck rather than design: Descartes' parabola <span class="m">y = x^2</span> is a 2-blade. The
+    parabolas <span class="m">y = cx^2</span> differ only in scale, and their self-pairing is
+    <span class="m">\langle\mathcal C, \mathcal C\rangle = 2c(c - 1)</span>, so <span class="m">c = 1</span> is the only nondegenerate
+    one that is a 2-blade (<span class="m">K</span> itself, <span class="m">c = \tfrac14</span>, is not). Descartes' method works
+    with any <span class="m">c</span>; it just happens to use the one this <span class="m">K</span> makes simplest.
   </p>
   <p>
     The choice of <span class="m">K</span> also sets the geometry of the maps that act on the model: they are the projective
@@ -1606,7 +1622,7 @@
         + (-x*y).toFixed(2) + " X + " + (x*x - y).toFixed(2) + " Y + " + (y*y).toFixed(2) + " = 0.");
     });
 
-    // 2. The compass, σ(Ĉ) − ⟨σ(Â), B̂⟩ e03, for the point circle of a chosen
+    // 2. The compass, σ(M̂) − ⟨σ(Â), B̂⟩ e03, for the point circle of a chosen
     // form αx² + βy². σ is linear in the lift's coefficients k (for the lift
     // of (a, b): k12 = 1, k02 = -a, k01 = b, k03 = b², k23 = a² - b), and the
     // point circle α(x - a)² + β(y - b)² has A = αk12, C = βk12, D = 2αk02,
@@ -1622,7 +1638,7 @@
     const C = pt(-0.6, 0.1), A = pt(0.6, -0.9), B = pt(1.5, -0.3);
     // ⟨σ(Â), B̂⟩: A's point circle, as a bivector, paired with B's lift.
     const dist2 = () => R.pairing(G.conic(...sigmaCoeffs(lift(A))), lift(B));
-    // The compass curve: σ(Ĉ) with ⟨σ(Â), B̂⟩ taken off its e03 (constant) part.
+    // The compass curve: σ(M̂) with ⟨σ(Â), B̂⟩ taken off its e03 (constant) part.
     const compassF = () => {
       const c = sigmaCoeffs(lift(C));
       c[5] = c[5] - dist2();

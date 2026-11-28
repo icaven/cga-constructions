@@ -56,6 +56,9 @@ CircleDivision.cubicTowers = () => (K, G) => {
   // construction's circles are already conics: G.fromK, G.toK).
   const fromConic = P => G.toK ? G.toK(P) : normalize(vector(G.toCGA2(P)));
   const toConic = X => G.fromK ? G.fromK(X) : G.conicFromDual(coeffs(!X));
+  // The conic's name: hatted when it lives in another algebra (GAC); in
+  // ℝ(2,0,2) it is the same circle or line, so it keeps the plain name.
+  const conicName = n => G.fromK ? n : "\\hat " + n;
   // A conic model's point taken back to the construction, as LaTeX: π into
   // CGA2d, unless the model words it otherwise (G.tex.toK).
   const backTex = (lhs, rhs, note, big) => G.tex.toK ? G.tex.toK(lhs, rhs)
@@ -113,7 +116,7 @@ CircleDivision.cubicTowers = () => (K, G) => {
   // that meet is linear.
   const aboveOnParabola = (F, par, Gx, n) => {
     const vert = perpendicularAt(F, Gx, F.xAxis, "x", "L_{" + nameOf(Gx) + "}");
-    const Lhat = named(toConic(vert.line), "\\hat L_{" + nameOf(Gx) + "}");
+    const Lhat = named(toConic(vert.line), conicName("L_{" + nameOf(Gx) + "}"));
     record(G.tex.fromCGA2(nameOf(Lhat), nameOf(vert.line)));
     const pairHat = named(G.meet(par.P, Lhat), "\\hat T_{" + nameOf(Gx) + "}");
     G.tex.meet(nameOf(pairHat), "\\mathcal{P}", nameOf(Lhat), pairHat, "one point, and one at infinity").forEach(record);
@@ -138,19 +141,20 @@ CircleDivision.cubicTowers = () => (K, G) => {
   //         t, as LaTeX), cubicTex, root }
   const descartes = (par, M, Pa, spec) => {
     const circle = circleCenterThrough(M, Pa);
-    const C = named(toConic(circle), "\\hat C_{" + nameOf(M) + "}");
-    record(G.tex.fromCGA2(nameOf(C), nameOf(circle)) + " \\qquad \\text{the same circle, as a " + G.name + " conic}");
+    const C = named(toConic(circle), conicName("C_{" + nameOf(M) + "}"));
+    record(G.tex.fromCGA2(nameOf(C), nameOf(circle)) + (G.fromK ? " \\qquad \\text{for short}"
+      : " \\qquad \\text{the same circle, as a " + G.name + " conic}"));
     const Q4 = named(G.meet(par.P, C), spec.quad);
     G.tex.meet(spec.quad, "\\mathcal{P}", nameOf(C), Q4, G.tex.fourPoints).forEach(record);
     // Further conics of the meet, where the model has them: in ℝ(2,0,2), the
-    // 2-blades of the pencil 𝒫 + λĈ other than 𝒫 and Ĉ, which pass through
+    // 2-blades of the pencil 𝒫 + λC other than 𝒫 and C, which pass through
     // the same four points. They are drawn with the parabola.
     const extras = (G.extraBlades ? G.extraBlades(Q4) : []).map((B, i) => {
       const name = "m_{" + (i + 1) + "}";
       record(name + " \\wedge \\hat P = 0 \\ \\text{also at the four points (drawn)}");
       return N.contour(N.quadraticFit(G.incidence(B)), 6.4, 640);
     });
-    // split₄: the points P̂(t, t²) of 𝒫 that also lie on Ĉ. P_a is one of
+    // split₄: the points P̂(t, t²) of 𝒫 that also lie on C. P_a is one of
     // them; the other three are the roots of the cubic.
     const quartic = N.polyFit(t => G.incidence(C)(t, t*t), 4).map((c, i, a) => c / a[4]);
     const a = xOf(Pa);
